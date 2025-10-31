@@ -1,9 +1,14 @@
 import express from "express";
-// import AuthController from "../controllers/AuthController.js";
+import AuthController from "../controllers/AuthController.js";
 import UserService from "../services/UserService.js";
+import validate from "../middlewares/validate.js";
+import {
+  userLoginValidator,
+  userSignupValidator,
+} from "../validators/userValidator.js";
 
 const userService = new UserService();
-// const authController = new AuthController(userService);
+const authController = new AuthController(userService);
 const authRouter = express.Router();
 
 authRouter.post(
@@ -11,11 +16,7 @@ authRouter.post(
   validate(userSignupValidator),
   authController.signup
 );
-authRouter.post(
-  "/login",
-  validateUser(userLoginValidator),
-  authController.login
-);
+authRouter.post("/login", validate(userLoginValidator), authController.login);
 authRouter.post("/verify", authController.verify);
 authRouter.post("/forgot-password", authController.resetPassword);
 authRouter.post("/send-otp", authController.sendOtp);
