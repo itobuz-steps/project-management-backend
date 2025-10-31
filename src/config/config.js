@@ -11,4 +11,5 @@ export const env = {
   JWT_REFRESH_EXPIRATION: process.env.JWT_SECRET_REFRESH_EXPIRATION,
   MAIL_SENDER: process.env.MAIL_SENDER,
   APP_PASSWORD: process.env.APP_PASSWORD,
+  OTP_EXPIRATION: process.env.OTP_EXPIRATION,
 }

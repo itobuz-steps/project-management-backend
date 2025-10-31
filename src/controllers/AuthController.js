@@ -1,0 +1,144 @@
+import bcrypt from 'bcrypt';
+// import nodemailer from 'nodemailer';
+import tokenGenerator from '../utils/tokenGenerator.js';
+import { env } from '../config/config.js';
+import { sendVerificationMail } from '../services/sendVerificationMail.js';
+
+export default class AuthController {
+  constructor(userService) {
+    this.userService = userService;
+  }
+
+  signup = async (req, res, next) => {
+    try {
+      const { name, email, password } = req.body;
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      let user;
+
+      try {
+        user = await this.userService.getUserByEmail(email);
+
+        if (user.verified) {
+          return next(new Error('User with the given email already exist'));
+        }
+
+        this.userService.updatePassword(email, hashedPassword);
+      } catch {
+        user = await this.userService.createUser(name, email, hashedPassword);
+      }
+
+      const otp = await this.userService.generateOtp(user._id);
+
+      await sendVerificationMail(email, otp);
+
+      res.status(200).json({
+        success: true,
+      });
+    } catch (err) {
+      res.status(400);
+      next(err);
+    }
+  };
+
+  login = async (req, res, next) => {
+    try {
+      const { email, password } = req.body;
+      const user = await this.userService.getUserByEmail(email);
+      const userVerified = user.verified;
+      const isPasswordVerified = await bcrypt.compare(password, user.password);
+      console.log({ user });
+
+      if (!user) {
+        return next(new Error('Account not found'));
+      }
+
+      if (!userVerified) {
+        res.status(400);
+        return next(new Error('Account not found'));
+      }
+
+      if (!isPasswordVerified) {
+        res.status(401);
+        return next(new Error('Wrong password'));
+      }
+
+      res.json({
+        success: true,
+        accessToken: tokenGenerator(user._id, env.JWT_ACCESS_KEY, env.JWT_ACCESS_EXPIRATION),
+        refreshToken: tokenGenerator(user._id, env.JWT_REFRESH_KEY, env.JWT_REFRESH_EXPIRATION),
+      });
+    } catch (err) {
+      res.status(404);
+      next(err);
+    }
+  };
+
+  sendOtp = async (req, res, next) => {
+    try {
+      const { email } = req.body;
+      const user = await this.userService.getUserByEmail(email);
+      const newOtp = await this.userService.generateOtp(user._id);
+
+      await sendVerificationMail(email, newOtp);
+
+      res.json({ success: true });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  verify = async (req, res, next) => {
+    try {
+      const { email, otp } = req.body;
+
+      if (!otp || !email) {
+        res.status(400);
+        return next(new Error('Email or Otp is missing'));
+      }
+
+      await this.userService.verifyUser(email, otp);
+
+      res.json({ success: true, message: 'User Verified' });
+    } catch (err) {
+      res.status(401);
+      next(err);
+    }
+  };
+
+  refreshToken = async (req, res, next) => {
+    try {
+      const newAccessToken = tokenGenerator(req.user._id, env.JWT_ACCESS_KEY, env.JWT_ACCESS_EXPIRATION);
+      const newRefreshToken = tokenGenerator(req.user._id, env.JWT_REFRESH_KEY, env.JWT_REFRESH_EXPIRATION);
+
+      res.json({
+        success: true,
+        accessToken: newAccessToken,
+        refreshToken: newRefreshToken,
+      });
+    } catch (err) {
+      res.status(401);
+      next(err);
+    }
+  };
+
+  resetPassword = async (req, res, next) => {
+    try {
+      const { email, otp, password } = req.body;
+
+      if (!email || !otp || !password) {
+        res.status(400);
+        return next(new Error('One or more parameters are missing'));
+      }
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      await this.userService.resetPassword(email, otp, hashedPassword);
+
+      res.json({ success: true });
+    } catch (err) {
+      res.status(404);
+      next(err);
+    }
+  };
+}

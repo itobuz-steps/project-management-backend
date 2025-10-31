@@ -1,5 +1,7 @@
-import User from "../models/User";
-import Otp from "../models/Otp";
+import User from "../models/User.js";
+import Otp from "../models/Otp.js";
+import otpGenerator from "otp-generator";
+import { env } from "../config/config.js";
 
 class UserService {
   async createUser(name, email, password) {
@@ -64,14 +66,20 @@ class UserService {
   }
 
   async generateOtp(userId) {
+    const value = otpGenerator.generate(6, {
+      upperCaseAlphabets: false,
+      lowerCaseAlphabets: false,
+      specialChars: false,
+    })
+
     const otp = await Otp.findOneAndUpdate(
       { userId },
       {
         userId: userId,
-        value: Math.floor(100000 + Math.random() * 900000),
-        expiry: new Date(Date.now() + 300 * 1000),
+        value: value,
+        expiry: new Date(Date.now() + +env.OTP_EXPIRATION * 60 * 1000),
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { new: true, setDefaultsOnInsert: true } // removed upsert: true,
     );
 
     return otp.value;
