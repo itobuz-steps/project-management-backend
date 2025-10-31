@@ -7,7 +7,6 @@ const userSignupValidator = object({
 });
 
 const userLoginValidator = object({
-  name: string().min(1).required(),
   email: string().email().required(),
   password: string().min(1).required(),
 });

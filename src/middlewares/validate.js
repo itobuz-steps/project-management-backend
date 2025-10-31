@@ -1,4 +1,4 @@
-export default function validateTodo(schema) {
+export default function validate(schema) {
   return async (req, res, next) => {
     try {
       if (!req.body) {
