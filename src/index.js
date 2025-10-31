@@ -1,8 +1,16 @@
 import Express from "express";
 import cors from "cors";
+import connectDB from "./config/db.js";
+import { env } from "./config/config.js";
+import loggerMiddleware from "./middlewares/logger.js";
+import errorHandler from "./middlewares/errorHandler.js";
+
+connectDB();
 
 const app = Express();
-const port = 3000;
+const port = env.PORT;
+
+app.use(loggerMiddleware);
 
 app.use(cors());
 app.use(Express.json());
@@ -10,6 +18,14 @@ app.use(Express.json());
 app.get("/", (req, res) => {
   res.json({ status: "running" });
 });
+
+app.use((req, res) => {
+  res.status(404).json({
+    error: 'Route not found'
+  })
+})
+
+app.use(errorHandler);
 
 app.listen(port, () => {
   console.log(`Listening on port ${port}`);
