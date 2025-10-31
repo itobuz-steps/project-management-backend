@@ -1,7 +1,7 @@
-import User from "../models/User.js";
-import Otp from "../models/Otp.js";
-import otpGenerator from "otp-generator";
-import { env } from "../config/config.js";
+import User from '../models/User.js';
+import Otp from '../models/Otp.js';
+import otpGenerator from 'otp-generator';
+import { env } from '../config/config.js';
 
 class UserService {
   async createUser(name, email, password) {
@@ -15,7 +15,7 @@ class UserService {
     const user = await User.findById(userId);
 
     if (!user) {
-      throw new Error("User not found");
+      throw new Error('User not found');
     }
     return user;
   }
@@ -24,7 +24,7 @@ class UserService {
     const user = await User.findOne({ email: email });
 
     if (!user) {
-      throw new Error("User not found");
+      throw new Error('User not found');
     }
     return user;
   }
@@ -33,7 +33,7 @@ class UserService {
     const user = await User.findById(userId);
 
     if (!user) {
-      throw new Error("User not found");
+      throw new Error('User not found');
     }
     return user.verified;
   }
@@ -56,7 +56,7 @@ class UserService {
     const actualOtp = await Otp.findOne({ userId: user._id });
 
     if (Number(otp) !== actualOtp.value || actualOtp.expiry < Date.now()) {
-      throw new Error("Invalid Otp");
+      throw new Error('Invalid Otp');
     }
   }
 
@@ -70,7 +70,7 @@ class UserService {
       upperCaseAlphabets: false,
       lowerCaseAlphabets: false,
       specialChars: false,
-    })
+    });
 
     const otp = await Otp.findOneAndUpdate(
       { userId },
@@ -79,7 +79,7 @@ class UserService {
         value: value,
         expiry: new Date(Date.now() + +env.OTP_EXPIRATION * 60 * 1000),
       },
-      { new: true, setDefaultsOnInsert: true } // removed upsert: true,
+      { upsert: true, new: true, setDefaultsOnInsert: true }
     );
 
     return otp.value;
