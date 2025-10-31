@@ -19,6 +19,7 @@ export default async function mailSender(email, title, body) {
       html: body,
     });
     console.log("Email info: ", info);
+
     return info;
   } catch (error) {
     console.log(error.message);
