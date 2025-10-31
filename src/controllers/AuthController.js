@@ -1,8 +1,8 @@
-import bcrypt from 'bcrypt';
+import bcrypt from "bcrypt";
 // import nodemailer from 'nodemailer';
-import tokenGenerator from '../utils/tokenGenerator.js';
-import { env } from '../config/config.js';
-import { sendVerificationMail } from '../services/sendVerificationMail.js';
+import tokenGenerator from "../utils/tokenGenerator.js";
+import { env } from "../config/config.js";
+import { sendVerificationMail } from "../services/sendVerificationMail.js";
 
 export default class AuthController {
   constructor(userService) {
@@ -20,7 +20,7 @@ export default class AuthController {
         user = await this.userService.getUserByEmail(email);
 
         if (user.verified) {
-          return next(new Error('User with the given email already exist'));
+          return next(new Error("User with the given email already exist"));
         }
 
         this.userService.updatePassword(email, hashedPassword);
@@ -50,23 +50,33 @@ export default class AuthController {
       console.log({ user });
 
       if (!user) {
-        return next(new Error('Account not found'));
+        return next(new Error("Account not found"));
       }
 
       if (!userVerified) {
         res.status(400);
-        return next(new Error('Account not found'));
+        return next(new Error("Account not found"));
       }
 
       if (!isPasswordVerified) {
         res.status(401);
-        return next(new Error('Wrong password'));
+        return next(new Error("Wrong password"));
       }
+
+      console.log(user);
 
       res.json({
         success: true,
-        accessToken: tokenGenerator(user._id, env.JWT_ACCESS_KEY, env.JWT_ACCESS_EXPIRATION),
-        refreshToken: tokenGenerator(user._id, env.JWT_REFRESH_KEY, env.JWT_REFRESH_EXPIRATION),
+        accessToken: tokenGenerator(
+          user._id,
+          env.JWT_ACCESS_KEY,
+          env.JWT_ACCESS_EXPIRATION
+        ),
+        refreshToken: tokenGenerator(
+          user._id,
+          env.JWT_REFRESH_KEY,
+          env.JWT_REFRESH_EXPIRATION
+        ),
       });
     } catch (err) {
       res.status(404);
@@ -94,12 +104,12 @@ export default class AuthController {
 
       if (!otp || !email) {
         res.status(400);
-        return next(new Error('Email or Otp is missing'));
+        return next(new Error("Email or Otp is missing"));
       }
 
       await this.userService.verifyUser(email, otp);
 
-      res.json({ success: true, message: 'User Verified' });
+      res.json({ success: true, message: "User Verified" });
     } catch (err) {
       res.status(401);
       next(err);
@@ -108,8 +118,16 @@ export default class AuthController {
 
   refreshToken = async (req, res, next) => {
     try {
-      const newAccessToken = tokenGenerator(req.user._id, env.JWT_ACCESS_KEY, env.JWT_ACCESS_EXPIRATION);
-      const newRefreshToken = tokenGenerator(req.user._id, env.JWT_REFRESH_KEY, env.JWT_REFRESH_EXPIRATION);
+      const newAccessToken = tokenGenerator(
+        req.user._id,
+        env.JWT_ACCESS_KEY,
+        env.JWT_ACCESS_EXPIRATION
+      );
+      const newRefreshToken = tokenGenerator(
+        req.user._id,
+        env.JWT_REFRESH_KEY,
+        env.JWT_REFRESH_EXPIRATION
+      );
 
       res.json({
         success: true,
@@ -128,7 +146,7 @@ export default class AuthController {
 
       if (!email || !otp || !password) {
         res.status(400);
-        return next(new Error('One or more parameters are missing'));
+        return next(new Error("One or more parameters are missing"));
       }
 
       const hashedPassword = await bcrypt.hash(password, 10);

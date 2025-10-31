@@ -11,4 +11,4 @@ const userLoginValidator = object({
   password: string().min(1).required(),
 });
 
-export default { userSignupValidator, userLoginValidator };
+export { userSignupValidator, userLoginValidator };

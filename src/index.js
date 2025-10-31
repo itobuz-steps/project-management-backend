@@ -4,6 +4,7 @@ import connectDB from "./config/db.js";
 import { env } from "./config/config.js";
 import loggerMiddleware from "./middlewares/logger.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import authRouter from "../src/routers/authRouter.js";
 
 connectDB();
 
@@ -19,11 +20,13 @@ app.get("/", (req, res) => {
   res.json({ status: "running" });
 });
 
+app.use("/auth", authRouter);
+
 app.use((req, res) => {
   res.status(404).json({
-    error: 'Route not found'
-  })
-})
+    error: "Route not found",
+  });
+});
 
 app.use(errorHandler);
 
