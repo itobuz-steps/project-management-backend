@@ -2,6 +2,11 @@ import mongoose from 'mongoose';
 
 const tasksSchema = new mongoose.Schema(
   {
+    projectId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Project',
+      required: true,
+    },
     title: {
       type: String,
       required: true,
@@ -11,11 +16,12 @@ const tasksSchema = new mongoose.Schema(
     description: {
       type: String,
       trim: true,
+      default: null,
       maxlength: 1000,
     },
     type: {
       type: String,
-      enum: ['bug', 'feature', 'task', 'story'],
+      enum: ['bug', 'feature', 'task'],
       required: true,
     },
     key: {
@@ -38,29 +44,18 @@ const tasksSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
-    blocks: {
-      type: [String],
-      default: [],
-    },
-    blockedBy: {
-      type: [String],
-      default: [],
-    },
-    relatesTo: {
-      type: [String],
-      default: [],
-    },
     dueDate: {
       type: Date,
+      default: null,
     },
     reporter: {
-      type: String,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
       required: true,
-      trim: true,
     },
     assignee: {
-      type: String,
-      trim: true,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
     },
   },
   { timestamps: true }
