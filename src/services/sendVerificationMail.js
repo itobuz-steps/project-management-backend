@@ -8,18 +8,6 @@ export async function sendVerificationMail(email, otpValue) {
       `<h1>Please confirm your OTP</h1>
        <p>Here is your OTP code: ${otpValue}</p>`
     );
-    // await Otp.findOneAndUpdate(
-    //   { email },
-    //   {
-    //     $push: {
-    //       otp: {
-    //         otp: otpValue,
-    //         createdAt: new Date(),
-    //       },
-    //     },
-    //   },
-    //   { upsert: true, new: true }
-    // )
 
     console.log("Email sent successfully: ", mailResponse);
   } catch (error) {

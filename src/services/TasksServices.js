@@ -1,4 +1,3 @@
-import connectDB from '../config/db.js';
 import Tasks from '../models/Tasks.js';
 
 export default class TasksService {
@@ -33,10 +32,22 @@ export default class TasksService {
     return task;
   }
 
+  async getAllTasks() {
+    const tasks = await Tasks.find();
+
+    return tasks;
+  }
+
   async getTasksByProjectId(projectId) {
     const tasks = await Tasks.find({ projectId: projectId });
 
     return tasks;
+  }
+
+  async getTaskById(id) {
+    const task = await Tasks.findById(id);
+
+    return task;
   }
 
   async updateTask(id, taskUpdate = {}) {
