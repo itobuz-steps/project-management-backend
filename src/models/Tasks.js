@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-const ticketSchema = new mongoose.Schema(
+const tasksSchema = new mongoose.Schema(
   {
     title: {
       type: String,
@@ -66,6 +66,6 @@ const ticketSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const Ticket = mongoose.model('Ticket', ticketSchema);
+const Tasks = mongoose.model('Tasks', tasksSchema);
 
-export default Ticket;
+export default Tasks;
