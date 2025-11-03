@@ -1,9 +1,9 @@
+import connectDB from '../config/db.js';
 import Tasks from '../models/Tasks.js';
-import User from '../models/User.js';
-import { env } from '../config/config.js';
 
-class TasksService {
+export default class TasksService {
   async createTask({
+    projectId,
     title,
     description,
     type,
@@ -16,6 +16,7 @@ class TasksService {
     assignee,
   }) {
     const task = new Tasks({
+      projectId,
       title,
       description,
       type,
@@ -32,18 +33,8 @@ class TasksService {
     return task;
   }
 
-  async getAllTasks() {
-    const tasks = await Tasks.find();
-
-    return tasks;
-  }
-
-  async getTasksById(id) {
-    const tasks = await Tasks.findById(id);
-
-    if (!tasks) {
-      throw new Error('Task not found');
-    }
+  async getTasksByProjectId(projectId) {
+    const tasks = await Tasks.find({ projectId: projectId });
 
     return tasks;
   }
@@ -62,3 +53,4 @@ class TasksService {
     await Tasks.findByIdAndDelete({ _id: id });
   }
 }
+
