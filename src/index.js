@@ -5,6 +5,7 @@ import { env } from "./config/config.js";
 import loggerMiddleware from "./middlewares/logger.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import authRouter from "../src/routers/authRouter.js";
+import taskRouter from "./routers/tasksRouter.js";
 
 connectDB();
 
@@ -21,6 +22,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/auth", authRouter);
+app.use('/tasks', taskRouter);
 
 app.use((req, res) => {
   res.status(404).json({
