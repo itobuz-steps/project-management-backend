@@ -1,6 +1,6 @@
 import * as yup from 'yup';
 
-export const tasksValidationSchema = yup.object().shape({
+export const tasksCreateValidator = yup.object().shape({
   title: yup
     .string()
     .trim()
@@ -35,5 +35,19 @@ export const tasksValidationSchema = yup.object().shape({
 
   reporter: yup.string().trim().required('Reporter is required'),
 
+  assignee: yup.string().trim().nullable(),
+});
+
+export const tasksUpdateValidator = yup.object().shape({
+  title: yup.string().trim().max(100, 'Title must be under 100 characters'),
+  description: yup.string().trim().max(1000, 'Description too long'),
+  type: yup.string().oneOf(['bug', 'feature', 'task', 'story'], 'Invalid type'),
+  status: yup.string().oneOf(['todo', 'in-progress', 'done', 'review']),
+  priority: yup.string().oneOf(['low', 'medium', 'high', 'critical']),
+  tags: yup.array().of(yup.string().trim()),
+  blocks: yup.array().of(yup.string().trim()),
+  blockedBy: yup.array().of(yup.string().trim()),
+  relatesTo: yup.array().of(yup.string().trim()),
+  dueDate: yup.date().nullable().typeError('Invalid date format'),
   assignee: yup.string().trim().nullable(),
 });
