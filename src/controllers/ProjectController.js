@@ -31,7 +31,7 @@ export default class ProjectController {
     try {
       await this.projectService.updateProject(req.params.id, req.body);
     } catch (error) {
-      res.status(401);
+      res.status(400);
       next(error);
     }
   }
