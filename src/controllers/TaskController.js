@@ -1,4 +1,3 @@
-
 export default class TaskController {
   constructor(taskService) {
     this.taskService = taskService;
@@ -40,7 +39,7 @@ export default class TaskController {
 
       const result = await this.taskService.createTask(newTask);
 
-      res.json({ success: true, result: result });
+      res.json({ success: true, result: result, message: "Task created successfully!" });
     } catch (error) {
       next(error);
     }
@@ -56,7 +55,7 @@ export default class TaskController {
 
       const result = await this.taskService.updateTask(id, updatedTask);
 
-      res.json({ success: true, result: result });
+      res.json({ success: true, result: result, message: "Task updated successfully!" });
     } catch (error) {
       next(error);
     }
@@ -68,7 +67,7 @@ export default class TaskController {
 
       const result = await this.taskService.deleteTask(id);
 
-      res.json({ success: true, result: result });
+      res.json({ success: true, result: result, message: "Task deleted successfully!" });
     } catch (error) {
       next(error);
     }
