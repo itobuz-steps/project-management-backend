@@ -3,7 +3,7 @@ import { config } from "../config/config.js";
 
 export default async function mailSender(email, title, body) {
   try {
-    // Create a Transporter to send emails
+
     let transporter = nodemailer.createTransport({
       service: 'Gmail',
       auth: {
@@ -11,7 +11,7 @@ export default async function mailSender(email, title, body) {
         pass: config.APP_PASSWORD,
       }
     });
-    // Send emails to users
+
     let info = await transporter.sendMail({
       from: config.MAIL_SENDER,
       to: email,

@@ -1,5 +1,4 @@
 import bcrypt from "bcrypt";
-// import nodemailer from 'nodemailer';
 import tokenGenerator from "../utils/tokenGenerator.js";
 import { config } from "../config/config.js";
 import { sendVerificationMail } from "../services/sendVerificationMail.js";
@@ -34,6 +33,7 @@ export default class AuthController {
 
       res.status(200).json({
         success: true,
+        message: "User successfully registered",
       });
     } catch (err) {
       res.status(400);
@@ -67,6 +67,7 @@ export default class AuthController {
 
       res.json({
         success: true,
+        message: "Login successful",
         accessToken: tokenGenerator(
           user._id,
           config.JWT_ACCESS_KEY,
@@ -92,7 +93,7 @@ export default class AuthController {
 
       await sendVerificationMail(email, newOtp);
 
-      res.json({ success: true });
+      res.json({ success: true, message: "Otp sent successfully" });
     } catch (err) {
       next(err);
     }
@@ -131,6 +132,7 @@ export default class AuthController {
 
       res.json({
         success: true,
+        message: "tokens refreshed",
         accessToken: newAccessToken,
         refreshToken: newRefreshToken,
       });
@@ -153,7 +155,7 @@ export default class AuthController {
 
       await this.userService.resetPassword(email, otp, hashedPassword);
 
-      res.json({ success: true });
+      res.json({ success: true, message: "Password reset successful" });
     } catch (err) {
       res.status(404);
       next(err);
