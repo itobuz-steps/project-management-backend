@@ -1,7 +1,7 @@
 import User from '../models/User.js';
 import Otp from '../models/Otp.js';
 import otpGenerator from 'otp-generator';
-import { env } from '../config/config.js';
+import { config } from '../config/config.js';
 
 class UserService {
   async createUser(name, email, password) {
@@ -77,7 +77,7 @@ class UserService {
       {
         userId: userId,
         value: value,
-        expiry: new Date(Date.now() + +env.OTP_EXPIRATION * 60 * 1000),
+        expiry: new Date(Date.now() + +config.OTP_EXPIRATION * 60 * 1000),
       },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );

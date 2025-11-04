@@ -1,10 +1,10 @@
 import mongoose from 'mongoose'
-import { env } from './config.js';
+import { config } from './config.js';
 
 //mongodb connection
 const connectDB = async () => {
   try {
-    await mongoose.connect(env.MONGO_URI, {
+    await mongoose.connect(config.MONGO_URI, {
       dbName: 'project-management-test',
     });
     console.log('MongoDB connected successfully')
