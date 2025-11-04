@@ -1,7 +1,7 @@
 import Express from "express";
 import cors from "cors";
 import connectDB from "./config/db.js";
-import { env } from "./config/config.js";
+import { config } from "./config/config.js";
 import loggerMiddleware from "./middlewares/logger.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import authRouter from "../src/routers/authRouter.js";
@@ -10,7 +10,7 @@ import taskRouter from "./routers/tasksRouter.js";
 connectDB();
 
 const app = Express();
-const port = env.PORT;
+const port = config.PORT;
 
 app.use(loggerMiddleware);
 

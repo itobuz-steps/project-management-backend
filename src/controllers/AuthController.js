@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 // import nodemailer from 'nodemailer';
 import tokenGenerator from "../utils/tokenGenerator.js";
-import { env } from "../config/config.js";
+import { config } from "../config/config.js";
 import { sendVerificationMail } from "../services/sendVerificationMail.js";
 
 export default class AuthController {
@@ -69,13 +69,13 @@ export default class AuthController {
         success: true,
         accessToken: tokenGenerator(
           user._id,
-          env.JWT_ACCESS_KEY,
-          env.JWT_ACCESS_EXPIRATION
+          config.JWT_ACCESS_KEY,
+          config.JWT_ACCESS_EXPIRATION
         ),
         refreshToken: tokenGenerator(
           user._id,
-          env.JWT_REFRESH_KEY,
-          env.JWT_REFRESH_EXPIRATION
+          config.JWT_REFRESH_KEY,
+          config.JWT_REFRESH_EXPIRATION
         ),
       });
     } catch (err) {
@@ -120,13 +120,13 @@ export default class AuthController {
     try {
       const newAccessToken = tokenGenerator(
         req.user._id,
-        env.JWT_ACCESS_KEY,
-        env.JWT_ACCESS_EXPIRATION
+        config.JWT_ACCESS_KEY,
+        config.JWT_ACCESS_EXPIRATION
       );
       const newRefreshToken = tokenGenerator(
         req.user._id,
-        env.JWT_REFRESH_KEY,
-        env.JWT_REFRESH_EXPIRATION
+        config.JWT_REFRESH_KEY,
+        config.JWT_REFRESH_EXPIRATION
       );
 
       res.json({
