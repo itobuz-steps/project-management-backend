@@ -1,24 +1,38 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const projectSchema = new mongoose.Schema(
   {
-    type: {
+    name: {
       type: String,
-      enum: ["kanban", "scrum", "bug-tracker"],
       required: true,
     },
-    priority: {
+    type: {
       type: String,
-      default: "medium",
-      trim: true,
+      enum: ['kanban', 'scrum'],
+      required: true,
+    },
+    columns: {
+      type: [String],
+      default: ['todo', 'in-progress', 'done', 'review'],
     },
     members: {
-      type: [String], 
+      type: [
+        {
+          user: {
+            type: mongoose.Types.ObjectId,
+            ref: 'User',
+          },
+          role: { type: String, enum: ['member', 'admin'] },
+        },
+      ],
       default: [],
     },
     memberLead: {
-      type: String,
-      required: true, 
+      type: {
+        type: mongoose.Types.ObjectId,
+        ref: 'User',
+      },
+      required: true,
       trim: true,
     },
     lastKey: {
@@ -26,10 +40,16 @@ const projectSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
+    tasks: [
+      {
+        type: mongoose.Types.ObjectId,
+        ref: 'Tasks',
+      },
+    ],
   },
   { timestamps: true }
 );
 
-const Project = mongoose.model("Project", projectSchema);
+const Project = mongoose.model('Project', projectSchema);
 
 export default Project;
