@@ -1,25 +1,25 @@
-import * as yup from "yup";
+import * as yup from 'yup';
 
-export const projectValidationSchema = yup.object().shape({
+const projectCreateValidator = yup.object().shape({
+  name: yup.string().required('Name is required').trim(),
   type: yup
     .string()
-    .oneOf(["kanban", "scrum", "bug-tracker"], "Invalid project type")
-    .required("Type is required"),
-
-  priority: yup.string().trim().default("medium"),
-
-  members: yup
+    .oneOf(['kanban', 'scrum', 'bug-tracker'], 'Invalid project type')
+    .required('Type is required'),
+  columns: yup
     .array()
     .of(yup.string().trim())
-    .default([]),
-
-  memberLead: yup
-    .string()
-    .trim()
-    .required("Project lead is required"),
-
-  lastKey: yup
-    .number()
-    .min(0, "Last key must be non-negative")
-    .default(0),
+    .default(['todo', 'in-progress', 'done']),
+  members: yup.array().of(yup.string().trim()).default([]),
+  memberLead: yup.string().trim().required('Project lead is required'),
 });
+
+const projectUpdateValidator = yup.object().shape({
+  type: yup
+    .string()
+    .oneOf(['kanban', 'scrum', 'bug-tracker'], 'Invalid project type'),
+  columns: yup.array().of(yup.string().trim()),
+  members: yup.array().of(yup.string().trim()),
+});
+
+export { projectCreateValidator, projectUpdateValidator };
