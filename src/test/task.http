@@ -1,0 +1,16 @@
+post http://localhost:3001/tasks/
+Content-Type: application/json
+
+{
+      "projectId":"abcd",
+      "title":"resume builder",
+      "description":"resume create",
+      "type":"bug",
+      "key":"RB",
+      "status":"todo",
+      "priority":"medium",
+      "dueDate":"7-11-2025",
+      "reporter":"ab",
+      "assignee":"def",
+      "tags":[ "a", "b"]
+}

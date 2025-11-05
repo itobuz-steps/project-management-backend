@@ -1,0 +1,14 @@
+post http://localhost:3001/project/
+Content-Type: application/json
+
+{
+    "name":"Project Management",
+    "projectType":"kanban",
+    "columns":["todo","in-progress","done"],
+    "memberLead":"6909fa3687f03877367010d0",
+    "tasks":"690881df2449d985dede9b20"
+}
+
+###
+get http://localhost:3001/tasks/
+Content-Type: application/json

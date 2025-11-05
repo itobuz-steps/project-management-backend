@@ -1,11 +1,11 @@
 import express from 'express';
-import ProjectController from '../controllers/ProjectController';
-import ProjectService from '../services/ProjectService';
+import ProjectController from '../controllers/ProjectController.js';
+import ProjectService from '../services/ProjectService.js';
 import {
   projectCreateValidator,
   projectUpdateValidator,
-} from '../validators/projectValidator';
-import validate from '../middlewares/validate';
+} from '../validators/projectValidator.js';
+import validate from '../middlewares/validate.js';
 
 const projectRouter = express.Router();
 const projectService = new ProjectService();

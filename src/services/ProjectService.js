@@ -1,4 +1,4 @@
-import Project from '../models/Project';
+import Project from '../models/Project.js';
 
 class ProjectService {
   async getAllProjects() {
