@@ -5,45 +5,46 @@ export default class TaskController {
 
   getAllTasks = async (req, res, next) => {
     try {
-      const result = await this.taskService.getAllTasks();
-
+      let result;
+      if (req.query?.projectId) {
+        result = await this.taskService.getTasksByProjectId(
+          req.query?.projectId
+        );
+      } else {
+        result = await this.taskService.getAllTasks();
+      }
       res.json({ success: true, result: result });
     } catch (error) {
       next(error);
     }
-  }
+  };
 
   getTaskById = async (req, res, next) => {
     try {
       const { id } = req.params;
-      let result;
-
-      if (req.query) {
-        result = await this.taskService.getTasksByProjectId(id);
-      } else {
-        result = await this.taskService.getTaskById(id);
-      }
+      const result = await this.taskService.getTaskById(id);
 
       res.json({ success: true, result: result });
     } catch (error) {
       next(error);
     }
-  }
+  };
 
   createTask = async (req, res, next) => {
     try {
-      const newTask = {
-        ...req.body,
-        tags: JSON.parse(req.body.tags),
-      };
+      const newTask = req.body;
 
       const result = await this.taskService.createTask(newTask);
 
-      res.json({ success: true, result: result, message: "Task created successfully!" });
+      res.json({
+        success: true,
+        result: result,
+        message: 'Task created successfully!',
+      });
     } catch (error) {
       next(error);
     }
-  }
+  };
 
   updateTask = async (req, res, next) => {
     try {
@@ -51,15 +52,19 @@ export default class TaskController {
 
       const updatedTask = {
         ...req.body,
-      }
+      };
 
       const result = await this.taskService.updateTask(id, updatedTask);
 
-      res.json({ success: true, result: result, message: "Task updated successfully!" });
+      res.json({
+        success: true,
+        result: result,
+        message: 'Task updated successfully!',
+      });
     } catch (error) {
       next(error);
     }
-  }
+  };
 
   deleteTask = async (req, res, next) => {
     try {
@@ -67,9 +72,13 @@ export default class TaskController {
 
       const result = await this.taskService.deleteTask(id);
 
-      res.json({ success: true, result: result, message: "Task deleted successfully!" });
+      res.json({
+        success: true,
+        result: result,
+        message: 'Task deleted successfully!',
+      });
     } catch (error) {
       next(error);
     }
-  }
+  };
 }

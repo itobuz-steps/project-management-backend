@@ -3,7 +3,7 @@ export default class ProjectController {
     this.projectService = projectService;
   }
 
-  async getAllProjects(_req, res, next) {
+  getAllProjects = async (_req, res, next) => {
     try {
       const projects = await this.projectService.getAllProjects();
 
@@ -11,37 +11,76 @@ export default class ProjectController {
     } catch (error) {
       next(error);
     }
-  }
+  };
 
-  async getProjectById(req, res, next) {
+  getProjectById = async (req, res, next) => {
     try {
-      const projectId = req.params.projectId;
-      const project = this.projectService.getProjectById(projectId);
+      const projectId = req.params.id;
+      const project = await this.projectService.getProjectById(projectId);
 
       if (!project) {
         res.status(404);
-        return new Error('Project by given id not found');
+        return next(new Error('Project by given id not found'));
       }
-    } catch (error) {
-      next(error);
-    }
-  }
 
-  async updateProject(req, res, next) {
+      res.json({
+        success: true,
+        result: project,
+      });
+    } catch {
+      res.status(404);
+      next(new Error('Project by given id not found'));
+    }
+  };
+
+  updateProject = async (req, res, next) => {
     try {
-      await this.projectService.updateProject(req.params.id, req.body);
+      const project = await this.projectService.updateProject(
+        req.params.id,
+        req.body
+      );
+
+      res.json({
+        success: true,
+        result: project,
+        message: 'Project updated successfully',
+      });
     } catch (error) {
       res.status(400);
       next(error);
     }
-  }
+  };
 
-  async createProject(req, res, next) {
+  deleteProject = async (req, res, next) => {
     try {
-      await this.projectService.createProject(req.body);
+      const project = await this.projectService.deleteProject(req.params.id);
+      if (!project) {
+        res.status(404);
+        return next(new Error('Project by given id not found'));
+      }
+
+      res.json({
+        success: true,
+        result: project,
+        message: 'project successfully deleted',
+      });
+    } catch {
+      res.status(404);
+      next(new Error('Project by given id not found'));
+    }
+  };
+  createProject = async (req, res, next) => {
+    try {
+      const project = await this.projectService.createProject(req.body);
+
+      res.json({
+        success: true,
+        result: project,
+        message: 'Project created successfully',
+      });
     } catch (error) {
       res.status(400);
       next(error);
     }
-  }
+  };
 }

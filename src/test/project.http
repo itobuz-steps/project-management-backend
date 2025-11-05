@@ -1,0 +1,27 @@
+post http://localhost:3001/project/
+Content-Type: application/json
+
+{
+    "name":"warehouse Management",
+    "projectType":"scrum",
+    "columns":["todo","in-progress","done"],
+    "memberLead":"6909fa3687f03877367010d0",
+    "tasks":"690881df2449d985dede9b20"
+}
+
+### project by id
+get http://localhost:3001/project/690afa01a7497e60110ccc2/
+Content-Type: application/json
+
+### update project
+post http://localhost:3001/project/690afa01a7497e60110ccc62/
+Content-Type: application/json
+
+{
+    "name":"Hospital Management",
+    "projectType":"kanban"  
+}
+
+### delete project
+DELETE http://localhost:3001/project/690afda1e6ba378ab9ba9613/
+Content-Type: application/json

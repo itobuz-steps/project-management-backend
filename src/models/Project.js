@@ -6,7 +6,7 @@ const projectSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    type: {
+    projectType: {
       type: String,
       enum: ['kanban', 'scrum'],
       required: true,
@@ -28,10 +28,8 @@ const projectSchema = new mongoose.Schema(
       default: [],
     },
     memberLead: {
-      type: {
-        type: mongoose.Types.ObjectId,
-        ref: 'User',
-      },
+      type: mongoose.Types.ObjectId,
+      ref: 'User',
       required: true,
       trim: true,
     },

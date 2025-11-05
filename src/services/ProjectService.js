@@ -1,4 +1,4 @@
-import Project from '../models/Project';
+import Project from '../models/Project.js';
 
 class ProjectService {
   async getAllProjects() {
@@ -26,7 +26,9 @@ class ProjectService {
   }
 
   async deleteProject(projectId) {
-    await Project.findByIdAndDelete(projectId);
+    const project = await Project.findByIdAndDelete(projectId);
+
+    return project;
   }
 
   async createProject(project) {

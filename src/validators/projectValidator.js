@@ -2,7 +2,7 @@ import * as yup from 'yup';
 
 const projectCreateValidator = yup.object().shape({
   name: yup.string().required('Name is required').trim(),
-  type: yup
+  projectType: yup
     .string()
     .oneOf(['kanban', 'scrum', 'bug-tracker'], 'Invalid project type')
     .required('Type is required'),
@@ -15,7 +15,7 @@ const projectCreateValidator = yup.object().shape({
 });
 
 const projectUpdateValidator = yup.object().shape({
-  type: yup
+  projectType: yup
     .string()
     .oneOf(['kanban', 'scrum', 'bug-tracker'], 'Invalid project type'),
   columns: yup.array().of(yup.string().trim()),
