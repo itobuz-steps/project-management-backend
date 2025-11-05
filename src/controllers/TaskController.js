@@ -5,8 +5,14 @@ export default class TaskController {
 
   getAllTasks = async (req, res, next) => {
     try {
-      const result = await this.taskService.getAllTasks();
-
+      let result;
+      if (req.query?.projectId) {
+        result = await this.taskService.getTasksByProjectId(
+          req.query?.projectId
+        );
+      } else {
+        result = await this.taskService.getAllTasks();
+      }
       res.json({ success: true, result: result });
     } catch (error) {
       next(error);
@@ -16,13 +22,7 @@ export default class TaskController {
   getTaskById = async (req, res, next) => {
     try {
       const { id } = req.params;
-      let result;
-
-      if (req.query) {
-        result = await this.taskService.getTasksByProjectId(id);
-      } else {
-        result = await this.taskService.getTaskById(id);
-      }
+      const result = await this.taskService.getTaskById(id);
 
       res.json({ success: true, result: result });
     } catch (error) {
