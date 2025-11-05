@@ -12,6 +12,10 @@ const storySchema = new mongoose.Schema({
       ref: 'Tasks',
     },
   ],
+  storyPoint: {
+    type: Number,
+    default: 0,
+  },
 });
 
 const Story = mongoose.model('Story', storySchema);

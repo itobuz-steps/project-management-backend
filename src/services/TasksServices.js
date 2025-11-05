@@ -61,7 +61,7 @@ export default class TasksService {
   }
 
   async deleteTask(id) {
-    const task = await Tasks.findByIdAndDelete({ _id: id });
+    const task = await Tasks.findByIdAndDelete(id);
 
     return task;
   }

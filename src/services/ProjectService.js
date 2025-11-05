@@ -34,7 +34,7 @@ class ProjectService {
   async createProject(project) {
     const newProject = new Project(project);
 
-    newProject.save();
+    await newProject.save();
 
     return newProject;
   }
