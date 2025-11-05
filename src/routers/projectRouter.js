@@ -19,9 +19,9 @@ projectRouter.post(
   projects.createProject
 );
 projectRouter.post(
-  '/',
+  '/:id',
   validate(projectUpdateValidator),
   projects.updateProject
 );
-
+projectRouter.delete('/:id', projects.deleteProject);
 export default projectRouter;

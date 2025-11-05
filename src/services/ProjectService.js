@@ -26,7 +26,9 @@ class ProjectService {
   }
 
   async deleteProject(projectId) {
-    await Project.findByIdAndDelete(projectId);
+    const project = await Project.findByIdAndDelete(projectId);
+
+    return project;
   }
 
   async createProject(project) {
