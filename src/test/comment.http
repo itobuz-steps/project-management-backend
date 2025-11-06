@@ -1,0 +1,19 @@
+get http://localhost:3001/tasks/690b162fee1cdb8de7663cd8/comments
+### 
+post http://localhost:3001/tasks/690b162fee1cdb8de7663cd8/comments
+Content-Type: application/json
+
+{
+    "taskId":"690b162fee1cdb8de7663cd8",
+    "message":"signUp in progress",
+    "author":"690b437f587f3f1db353a05c"
+}
+###
+put http://localhost:3001/tasks/690c511acc3fedccf4d6be14/comments
+Content-Type: application/json
+
+{
+    "message":"login done"
+}
+###
+DELETE http://localhost:3001/tasks/690c511acc3fedccf4d6be14/comments
