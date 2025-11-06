@@ -6,16 +6,22 @@ import {
   tasksUpdateValidator,
 } from '../validators/tasksValidator.js';
 import validate from '../middlewares/validate.js';
-import checkTaskExist from "../middlewares/checkTaskExist.js";
+import checkExist from '../middlewares/checkExist.js';
+import Tasks from '../models/Tasks.js';
 
 const taskRouter = express.Router();
 const taskService = new TasksService();
 const taskController = new TaskController(taskService);
 
 taskRouter.get('/', taskController.getAllTasks);
-taskRouter.get('/:id', checkTaskExist, taskController.getTaskById);
-taskRouter.post('/', validate(tasksCreateValidator),taskController.createTask);
-taskRouter.put('/:id', validate(tasksUpdateValidator),checkTaskExist, taskController.updateTask);
-taskRouter.delete('/:id', checkTaskExist, taskController.deleteTask);
+taskRouter.get('/:id', checkExist(Tasks), taskController.getTaskById);
+taskRouter.post('/', validate(tasksCreateValidator), taskController.createTask);
+taskRouter.put(
+  '/:id',
+  validate(tasksUpdateValidator),
+  checkExist(Tasks),
+  taskController.updateTask
+);
+taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
 
 export default taskRouter;
