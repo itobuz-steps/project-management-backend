@@ -26,6 +26,7 @@ export default class TaskController {
 
       res.json({ success: true, result: result });
     } catch (error) {
+      res.status(404);
       next(error);
     }
   };
@@ -62,6 +63,7 @@ export default class TaskController {
         message: 'Task updated successfully!',
       });
     } catch (error) {
+      res.status(404);
       next(error);
     }
   };
@@ -77,8 +79,9 @@ export default class TaskController {
         result: result,
         message: 'Task deleted successfully!',
       });
-    } catch (error) {
-      next(error);
+    } catch {
+      res.status(404);
+      next(new Error('Task by given id does not exist'));
     }
   };
 }
