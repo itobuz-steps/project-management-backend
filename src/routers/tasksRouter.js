@@ -8,10 +8,19 @@ import {
 import validate from '../middlewares/validate.js';
 import checkExist from '../middlewares/checkExist.js';
 import Tasks from '../models/Tasks.js';
+import CommentsController from '../controllers/CommentsController.js';
+import CommentsService from '../services/CommentsService.js';
+import {
+  commentsCreateSchema,
+  commentUpdateSchema,
+} from '../validators/commentsValidators.js';
 
 const taskRouter = express.Router();
 const taskService = new TasksService();
 const taskController = new TaskController(taskService);
+
+const commentsService = new CommentsService();
+const commentsController = new CommentsController(commentsService);
 
 taskRouter.get('/', taskController.getAllTasks);
 taskRouter.get('/:id', checkExist(Tasks), taskController.getTaskById);
@@ -23,5 +32,17 @@ taskRouter.put(
   taskController.updateTask
 );
 taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
+
+taskRouter.get(
+  '/:taskId/comments',
+  checkExist(Tasks),
+  commentsController.getCommentsByTasksId
+);
+taskRouter.post(
+  '/:taskId/comments',
+  checkExist(Tasks),
+  validate(commentsCreateSchema),
+  commentsController.createComments
+);
 
 export default taskRouter;

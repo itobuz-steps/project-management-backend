@@ -1,9 +1,12 @@
 import Comments from '../models/Comments.js';
 
 export default class CommentsService {
-  async getCommentsByTasksId(tasksId) {
-    const comments = await Comments.find(tasksId);
-
+  async getCommentsByTasksId(taskId) {
+    const comments = await Comments.find({ taskId: taskId }).populate(
+      'author',
+      'name'
+    );
+    console.log(comments);
     return comments;
   }
 
