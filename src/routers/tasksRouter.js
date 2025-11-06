@@ -44,5 +44,10 @@ taskRouter.post(
   validate(commentsCreateSchema),
   commentsController.createComments
 );
-
+taskRouter.put(
+  '/:id/comments',
+  validate(commentUpdateSchema),
+  commentsController.updateComments
+);
+taskRouter.delete('/:id/comments', commentsController.deleteComments);
 export default taskRouter;
