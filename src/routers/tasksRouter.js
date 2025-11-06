@@ -34,12 +34,12 @@ taskRouter.put(
 taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
 
 taskRouter.get(
-  '/:taskId/comments',
+  '/:id/comments',
   checkExist(Tasks),
   commentsController.getCommentsByTasksId
 );
 taskRouter.post(
-  '/:taskId/comments',
+  '/:id/comments',
   checkExist(Tasks),
   validate(commentsCreateSchema),
   commentsController.createComments

@@ -7,6 +7,8 @@ import errorHandler from './middlewares/errorHandler.js';
 import authRouter from '../src/routers/authRouter.js';
 import taskRouter from './routers/tasksRouter.js';
 import projectRouter from './routers/projectRouter.js';
+import sprintRouter from './routers/projectRouter.js';
+import isAuthenticated from './middlewares/isAuthenticated.js';
 
 connectDB();
 
@@ -22,8 +24,9 @@ app.get('/', (req, res) => {
 });
 
 app.use('/auth', authRouter);
-app.use('/tasks', taskRouter);
-app.use('/project', projectRouter);
+app.use('/tasks', isAuthenticated, taskRouter);
+app.use('/project', isAuthenticated, projectRouter);
+app.use('/sprint', isAuthenticated, sprintRouter);
 
 app.use((req, res) => {
   res.status(404).json({
