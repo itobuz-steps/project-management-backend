@@ -6,6 +6,8 @@ import {
   projectUpdateValidator,
 } from '../validators/projectValidator.js';
 import validate from '../middlewares/validate.js';
+import checkExist from '../middlewares/checkExist.js';
+import Project from '../models/Project.js';
 
 const projectRouter = express.Router();
 const projectService = new ProjectService();
@@ -16,12 +18,14 @@ projectRouter.get('/:id', projects.getProjectById);
 projectRouter.post(
   '/',
   validate(projectCreateValidator),
+  checkExist(Project),
   projects.createProject
 );
-projectRouter.post(
+projectRouter.put(
   '/:id',
   validate(projectUpdateValidator),
+  checkExist(Project),
   projects.updateProject
 );
-projectRouter.delete('/:id', projects.deleteProject);
+projectRouter.delete('/:id', checkExist(Project), projects.deleteProject);
 export default projectRouter;
