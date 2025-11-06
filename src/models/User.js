@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -6,8 +6,17 @@ const userSchema = new mongoose.Schema({
   password: { type: String, required: true },
   verified: { type: Boolean, default: false },
   profileImage: { type: String, default: null },
+  projects: {
+    type: [
+      {
+        type: mongoose.Types.ObjectId,
+        ref: 'Project',
+      },
+    ],
+    default: [],
+  },
 });
 
-const User = mongoose.model("User", userSchema);
+const User = mongoose.model('User', userSchema);
 
 export default User;

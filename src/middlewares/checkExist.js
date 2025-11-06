@@ -1,7 +1,7 @@
 export default function checkExist(model) {
   return async (req, res, next) => {
     try {
-      const id = req.params.taskId;
+      const id = req.params.id;
 
       if (!id) {
         res.status(400);
