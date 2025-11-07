@@ -18,7 +18,6 @@ projectRouter.get('/:id', projects.getProjectById);
 projectRouter.post(
   '/',
   validate(projectCreateValidator),
-  checkExist(Project),
   projects.createProject
 );
 projectRouter.put(

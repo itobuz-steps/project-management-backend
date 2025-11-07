@@ -32,7 +32,6 @@ taskRouter.put(
   taskController.updateTask
 );
 taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
-
 taskRouter.get(
   '/:id/comments',
   checkExist(Tasks),
@@ -40,7 +39,6 @@ taskRouter.get(
 );
 taskRouter.post(
   '/:id/comments',
-  checkExist(Tasks),
   validate(commentsCreateSchema),
   commentsController.createComments
 );
@@ -50,4 +48,5 @@ taskRouter.put(
   commentsController.updateComments
 );
 taskRouter.delete('/:id/comments', commentsController.deleteComments);
+
 export default taskRouter;
