@@ -1,38 +1,44 @@
 import Project from '../models/Project.js';
 
 class ProjectService {
-  async getAllProjects() {
-    const projects = await Project.find();
+  async getAllProjects(userId) {
+    const projects = await Project.find({ members: userId });
 
     return projects;
   }
 
-  async getProjectById(projectId) {
-    const project = await Project.findById(projectId);
+  async getProjectById(userId, projectId) {
+    const project = await Project.find({
+      _id: projectId,
+      members: userId,
+    });
 
     return project;
   }
 
-  async updateProject(projectId, projectUpdate = {}) {
-    const project = await Project.findById(projectId);
-
-    for (const [key, value] of Object.entries(projectUpdate)) {
-      project[key] = value;
-    }
-
-    await project.save();
-
-    return project;
-  }
-
-  async deleteProject(projectId) {
-    const project = await Project.findByIdAndDelete(projectId);
+  async updateProject(userId, projectId, projectUpdate = {}) {
+    const project = await Project.findOneAndUpdate(
+      {
+        _id: projectId,
+        members: userId,
+      },
+      projectUpdate
+    );
 
     return project;
   }
 
-  async createProject(project) {
-    const newProject = new Project(project);
+  async deleteProject(userId, projectId) {
+    const project = await Project.findOneAndDelete({
+      _id: projectId,
+      members: userId,
+    });
+
+    return project;
+  }
+
+  async createProject(userId, project) {
+    const newProject = new Project({ ...project, memberLead: userId });
 
     await newProject.save();
 

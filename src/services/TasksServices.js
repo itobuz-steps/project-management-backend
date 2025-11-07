@@ -1,19 +1,22 @@
+import Project from '../models/Project.js';
 import Tasks from '../models/Tasks.js';
 
 export default class TasksService {
-  async createTask({
-    projectId,
-    title,
-    description,
-    type,
-    key,
-    status,
-    priority,
-    tags,
-    dueDate,
-    reporter,
-    assignee,
-  }) {
+  async createTask(
+    userId,
+    {
+      projectId,
+      title,
+      description,
+      type,
+      key,
+      status,
+      priority,
+      tags,
+      dueDate,
+      assignee,
+    }
+  ) {
     const task = new Tasks({
       projectId,
       title,
@@ -24,45 +27,82 @@ export default class TasksService {
       priority,
       tags,
       dueDate,
-      reporter,
+      reporter: userId,
       assignee,
     });
+
     await task.save();
 
     return task;
   }
 
-  async getAllTasks() {
-    const tasks = await Tasks.find();
+  async getAllTasks(userId) {
+    const tasks = await Tasks.find({ assignee: userId });
 
     return tasks;
   }
 
-  async getTasksByProjectId(projectId) {
+  async getTasksByProjectId(userId, projectId) {
+    const project = await Project.find({ _id: projectId, members: userId });
+
+    if (!project) {
+      throw new Error('Unauthorised');
+    }
+
     const tasks = await Tasks.find({ projectId: projectId });
 
     return tasks;
   }
 
-  async getTaskById(id) {
-    const task = await Tasks.findById(id);
+  async getTaskById(userId, taskId) {
+    const task = await Tasks.findOne({ _id: taskId });
 
-    return task;
-  }
+    const project = await Project.find({
+      _id: task.projectId,
+      members: userId,
+    });
 
-  async updateTask(id, taskUpdate = {}) {
-    const task = await Tasks.findById(id);
-
-    for (const [key, value] of Object.entries(taskUpdate)) {
-      task[key] = value;
+    if (!project) {
+      throw new Error('Unauthorised');
     }
-    await task.save();
+
     return task;
   }
 
-  async deleteTask(id) {
-    const task = await Tasks.findByIdAndDelete(id);
+  async updateTask(userId, taskId, taskUpdate = {}) {
+    const task = await Tasks.findById(taskId);
 
-    return task;
+    const project = await Project.find({
+      _id: task.projectId,
+      members: userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorised');
+    }
+
+    const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
+      new: true,
+    });
+
+    return updatedTask;
+  }
+
+  async deleteTask(userId, taskId) {
+    const task = await Tasks.findById(taskId);
+
+    const project = await Project.find({
+      _id: task.projectId,
+      members: userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorised');
+    }
+    const deletedTask = await Tasks.findByIdAndDelete(taskId, {
+      new: true,
+    });
+
+    return deletedTask;
   }
 }
