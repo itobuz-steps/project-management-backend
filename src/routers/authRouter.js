@@ -6,6 +6,7 @@ import {
   userLoginValidator,
   userSignupValidator,
 } from "../validators/userValidator.js";
+import isAuthenticated from "../middlewares/isAuthenticated.js";
 
 const userService = new UserService();
 const authController = new AuthController(userService);
@@ -20,5 +21,6 @@ authRouter.post("/login", validate(userLoginValidator), authController.login);
 authRouter.post("/verify", authController.verify);
 authRouter.post("/forgot-password", authController.resetPassword);
 authRouter.post("/send-otp", authController.sendOtp);
+authRouter.get("/refresh-token", isAuthenticated, authController.refreshToken);
 
 export default authRouter;

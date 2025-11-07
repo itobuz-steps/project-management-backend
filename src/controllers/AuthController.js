@@ -130,6 +130,8 @@ export default class AuthController {
         config.JWT_REFRESH_EXPIRATION
       );
 
+      console.log(newAccessToken, "\n", newRefreshToken);
+
       res.json({
         success: true,
         message: "tokens refreshed",

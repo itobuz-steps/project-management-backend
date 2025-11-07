@@ -8,7 +8,7 @@ export default class TaskController {
       let result;
       if (req.query?.projectId) {
         result = await this.taskService.getTasksByProjectId(
-          req.query?.projectId
+          req.query.projectId
         );
       } else {
         result = await this.taskService.getAllTasks();

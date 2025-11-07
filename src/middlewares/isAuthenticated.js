@@ -16,7 +16,17 @@ async function isAuthenticated(req, res, next) {
       return next(new Error('Invalid Authorization Header'));
     }
 
-    const payload = jwt.verify(token, config.JWT_ACCESS_KEY);
+    const isRefreshTokenRoute = req.originalUrl === '/auth/refresh-token'
+    const refreshSecret = isRefreshTokenRoute ? config.JWT_REFRESH_KEY : config.JWT_ACCESS_KEY
+    const payload = jwt.verify(token, refreshSecret)
+
+    // let payload;
+    // if (req.originalUrl === '/auth/refresh-token') {
+    //   payload =  jwt.verify(token, config.JWT_REFRESH_KEY);
+    // } else {
+
+    // }
+
     const user = await new UserService().getUserById(payload.userId);
 
     if (!user) {
