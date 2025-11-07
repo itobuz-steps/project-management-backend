@@ -111,9 +111,27 @@ export default class AuthController {
       await this.userService.verifyUser(email, otp);
 
       res.json({ success: true, message: "User Verified" });
-    } catch (err) {
+    } catch (error) {
       res.status(401);
-      next(err);
+      next(error);
+    }
+  };
+
+  getUserDetailsById = async (req, res, next) => {
+    try {
+      const { userId } = req.body;
+
+      if (!userId) {
+        res.status(400);
+        return next(new Error("UserId is missing"));
+      }
+
+      const user = await this.userService.getUserById(userId);
+
+      res.json({ success: true, user });
+    } catch (error) {
+      res.status(401);
+      next(error);
     }
   };
 

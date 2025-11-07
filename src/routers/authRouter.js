@@ -22,5 +22,6 @@ authRouter.post("/verify", authController.verify);
 authRouter.post("/forgot-password", authController.resetPassword);
 authRouter.post("/send-otp", authController.sendOtp);
 authRouter.get("/refresh-token", isAuthenticated, authController.refreshToken);
+authRouter.get('/:id', authController.getUserDetailsById);
 
 export default authRouter;
