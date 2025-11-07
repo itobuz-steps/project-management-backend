@@ -11,7 +11,6 @@ export const tasksCreateValidator = yup.object().shape({
     .string()
     .oneOf(['bug', 'feature', 'task', 'story'], 'Invalid type')
     .required('Type is required'),
-  key: yup.string().trim().required('Key is required'),
   status: yup
     .string()
     .oneOf(['todo', 'in-progress', 'done', 'review'])
