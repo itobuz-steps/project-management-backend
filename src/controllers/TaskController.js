@@ -13,7 +13,11 @@ export default class TaskController {
       } else {
         result = await this.taskService.getAllTasks();
       }
-      res.json({ success: true, result: result });
+      res.json({
+        success: true,
+        result: result,
+        userId: req.user?._id || null,
+      });
     } catch (error) {
       next(error);
     }
@@ -24,7 +28,11 @@ export default class TaskController {
       const { id } = req.params;
       const result = await this.taskService.getTaskById(id);
 
-      res.json({ success: true, result: result });
+      res.json({
+        success: true,
+        result: result,
+        userId: req.user?._id || null,
+      });
     } catch (error) {
       res.status(404);
       next(error);
@@ -41,6 +49,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task created successfully!',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       next(error);
@@ -61,6 +70,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task updated successfully!',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(404);
@@ -78,6 +88,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task deleted successfully!',
+        userId: req.user?._id || null,
       });
     } catch {
       res.status(404);

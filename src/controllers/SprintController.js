@@ -7,7 +7,11 @@ export default class SprintController {
     try {
       const sprints = await this.sprintService.getAllSprints();
 
-      res.json(sprints);
+      res.json({
+        success: true,
+        result: sprints,
+        userId: _req.user?._id || null,
+      });
     } catch (error) {
       next(error);
     }
@@ -26,6 +30,7 @@ export default class SprintController {
       res.json({
         success: true,
         result: sprint,
+        userId: req.user?._id || null,
       });
     } catch {
       res.status(404);
@@ -44,6 +49,7 @@ export default class SprintController {
         success: true,
         result: sprint,
         message: 'sprint updated successfully',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(400);
@@ -63,12 +69,14 @@ export default class SprintController {
         success: true,
         result: sprint,
         message: 'sprint successfully deleted',
+        userId: req.user?._id || null,
       });
     } catch {
       res.status(404);
       next(new Error('sprint by given id not found'));
     }
   };
+
   createSprint = async (req, res, next) => {
     try {
       const sprint = await this.sprintService.createSprint(req.body);
@@ -77,6 +85,7 @@ export default class SprintController {
         success: true,
         result: sprint,
         message: 'sprint created successfully',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(400);

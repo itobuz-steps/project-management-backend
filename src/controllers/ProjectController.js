@@ -7,7 +7,11 @@ export default class ProjectController {
     try {
       const projects = await this.projectService.getAllProjects();
 
-      res.json(projects);
+      res.json({
+        success: true,
+        result: projects,
+        userId: _req.user?._id || null,
+      });
     } catch (error) {
       next(error);
     }
@@ -26,6 +30,7 @@ export default class ProjectController {
       res.json({
         success: true,
         result: project,
+        userId: req.user?._id || null,
       });
     } catch {
       res.status(404);
@@ -44,6 +49,7 @@ export default class ProjectController {
         success: true,
         result: project,
         message: 'Project updated successfully',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(400);
@@ -62,13 +68,15 @@ export default class ProjectController {
       res.json({
         success: true,
         result: project,
-        message: 'project successfully deleted',
+        message: 'Project successfully deleted',
+        userId: req.user?._id || null,
       });
     } catch {
       res.status(404);
       next(new Error('Project by given id not found'));
     }
   };
+
   createProject = async (req, res, next) => {
     try {
       const project = await this.projectService.createProject(req.body);
@@ -77,6 +85,7 @@ export default class ProjectController {
         success: true,
         result: project,
         message: 'Project created successfully',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(400);

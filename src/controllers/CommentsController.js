@@ -8,7 +8,11 @@ export default class CommentsController {
       const { taskId } = req.params;
       const result = await this.commentsService.getCommentsByTasksId(taskId);
 
-      res.json({ success: true, result: result });
+      res.json({
+        success: true,
+        result: result,
+        userId: req.user?._id || null,
+      });
     } catch (error) {
       res.status(404);
       next(error);
@@ -29,6 +33,7 @@ export default class CommentsController {
         success: true,
         result: result,
         message: 'comment updated successfully',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(404);
@@ -45,6 +50,7 @@ export default class CommentsController {
         success: true,
         result: result,
         message: 'Comments Successfully deleted',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(404);
@@ -60,6 +66,7 @@ export default class CommentsController {
         success: true,
         result: comments,
         message: 'Comments created successfully',
+        userId: req.user?._id || null,
       });
     } catch (error) {
       res.status(404);
