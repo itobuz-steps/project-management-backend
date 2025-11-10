@@ -70,12 +70,12 @@ export default class AuthController {
         success: true,
         message: 'Login successful',
         userId: user._id,
-        accessToken: tokenGenerator(
+        Access_Token: tokenGenerator(
           user._id,
           config.JWT_ACCESS_KEY,
           config.JWT_ACCESS_EXPIRATION
         ),
-        refreshToken: tokenGenerator(
+        Refresh_Token: tokenGenerator(
           user._id,
           config.JWT_REFRESH_KEY,
           config.JWT_REFRESH_EXPIRATION
@@ -129,7 +129,7 @@ export default class AuthController {
     }
   };
 
-  refreshToken = async (req, res, next) => {
+  Refresh_Token = async (req, res, next) => {
     try {
       const newAccessToken = tokenGenerator(
         req.user._id,
@@ -146,8 +146,8 @@ export default class AuthController {
         success: true,
         message: 'tokens refreshed',
         userId: req.user._id,
-        accessToken: newAccessToken,
-        refreshToken: newRefreshToken,
+        Access_Token: newAccessToken,
+        Refresh_Token: newRefreshToken,
       });
     } catch (err) {
       res.status(401);
