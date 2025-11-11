@@ -5,36 +5,16 @@ import User from '../models/User.js';
 export default class TasksService {
   async createTask(
     userId,
-    {
-      projectId,
-      title,
-      description,
-      type,
-      key,
-      status,
-      priority,
-      tags,
-      dueDate,
-      assignee,
-    }
+    task
   ) {
-    const task = new Tasks({
-      projectId,
-      title,
-      description,
-      type,
-      key,
-      status,
-      priority,
-      tags,
-      dueDate,
+    const newTask = new Tasks({
+      ...task,
       reporter: userId,
-      assignee,
     });
 
-    await task.save();
+    await newTask.save();
 
-    return task;
+    return newTask;
   }
 
   async getAllTasks(userId) {
@@ -47,7 +27,7 @@ export default class TasksService {
     const project = await Project.find({ _id: projectId, members: userId });
 
     if (!project) {
-      throw new Error('Unauthorised');
+      throw new Error('Unauthorized');
     }
 
     const tasks = await Tasks.find({ projectId: projectId });
@@ -64,7 +44,7 @@ export default class TasksService {
     });
 
     if (!project) {
-      throw new Error('Unauthorised');
+      throw new Error('Unauthorized');
     }
 
     return task;
@@ -79,7 +59,7 @@ export default class TasksService {
     });
 
     if (!project) {
-      throw new Error('Unauthorised');
+      throw new Error('Unauthorized');
     }
 
     const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
@@ -98,7 +78,7 @@ export default class TasksService {
     });
 
     if (!project) {
-      throw new Error('Unauthorised');
+      throw new Error('Unauthorized');
     }
     const deletedTask = await Tasks.findByIdAndDelete(taskId, {
       new: true,

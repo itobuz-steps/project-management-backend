@@ -26,7 +26,6 @@ const tasksSchema = new mongoose.Schema(
     },
     key: {
       type: String,
-      unique: true,
       required: true,
       trim: true,
     },
