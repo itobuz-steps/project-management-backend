@@ -48,5 +48,6 @@ taskRouter.put(
   commentsController.updateComments
 );
 taskRouter.delete('/:id/comments', commentsController.deleteComments);
+taskRouter.get('/user/:id', taskController.getUserDetailsById);
 
 export default taskRouter;

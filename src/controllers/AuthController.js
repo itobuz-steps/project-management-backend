@@ -111,9 +111,9 @@ export default class AuthController {
       await this.userService.verifyUser(email, otp);
 
       res.json({ success: true, message: "User Verified" });
-    } catch (err) {
+    } catch (error) {
       res.status(401);
-      next(err);
+      next(error);
     }
   };
 
@@ -129,6 +129,8 @@ export default class AuthController {
         config.JWT_REFRESH_KEY,
         config.JWT_REFRESH_EXPIRATION
       );
+
+      console.log(newAccessToken, "\n", newRefreshToken);
 
       res.json({
         success: true,
