@@ -35,6 +35,7 @@ class UserService {
     if (!user) {
       throw new Error('User not found');
     }
+
     return user.verified;
   }
 
@@ -53,7 +54,9 @@ class UserService {
 
   async verifyOtp(email, otp) {
     const user = await this.getUserByEmail(email);
-    const actualOtp = await Otp.findOne({ userId: user._id });
+    const actualOtp = await Otp.findOne({ userId: user._id }).sort({
+      createdAt: 1,
+    });
 
     if (Number(otp) !== actualOtp.value || actualOtp.expiry < Date.now()) {
       throw new Error('Invalid Otp');
@@ -72,15 +75,11 @@ class UserService {
       specialChars: false,
     });
 
-    const otp = await Otp.findOneAndUpdate(
-      { userId },
-      {
-        userId: userId,
-        value: value,
-        expiry: new Date(Date.now() + +config.OTP_EXPIRATION * 60 * 1000),
-      },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
-    );
+    const otp = await Otp.insertOne({
+      userId: userId,
+      value: value,
+      expiry: new Date(Date.now() + +config.OTP_EXPIRATION * 60 * 1000),
+    });
 
     return otp.value;
   }

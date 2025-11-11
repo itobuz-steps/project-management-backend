@@ -1,7 +1,7 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const otpSchema = new mongoose.Schema({
-  userId: { type: mongoose.Types.ObjectId, ref: "User" },
+  userId: { type: mongoose.Types.ObjectId, ref: 'User', required: true },
   value: { type: Number, required: true },
   expiry: {
     type: Date,
@@ -10,6 +10,6 @@ const otpSchema = new mongoose.Schema({
   },
 });
 
-const Otp = mongoose.model("Otp", otpSchema);
+const Otp = mongoose.model('Otp', otpSchema);
 
 export default Otp;
