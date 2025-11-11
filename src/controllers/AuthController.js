@@ -117,24 +117,6 @@ export default class AuthController {
     }
   };
 
-  getUserDetailsById = async (req, res, next) => {
-    try {
-      const { userId } = req.body;
-
-      if (!userId) {
-        res.status(400);
-        return next(new Error("UserId is missing"));
-      }
-
-      const user = await this.userService.getUserById(userId);
-
-      res.json({ success: true, user });
-    } catch (error) {
-      res.status(401);
-      next(error);
-    }
-  };
-
   refreshToken = async (req, res, next) => {
     try {
       const newAccessToken = tokenGenerator(

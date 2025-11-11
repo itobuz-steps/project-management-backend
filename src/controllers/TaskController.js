@@ -31,6 +31,24 @@ export default class TaskController {
     }
   };
 
+  getUserDetailsById = async (req, res, next) => {
+    try {
+      const { id } = req.params;
+
+      if (!id) {
+        res.status(400);
+        return next(new Error("UserId is missing"));
+      }
+
+      const user = await this.taskService.getUserById(id);
+
+      res.json({ success: true, user });
+    } catch (error) {
+      res.status(401);
+      next(error);
+    }
+  };
+
   createTask = async (req, res, next) => {
     try {
       const newTask = req.body;

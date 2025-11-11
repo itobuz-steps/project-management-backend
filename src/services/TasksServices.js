@@ -1,4 +1,5 @@
 import Tasks from '../models/Tasks.js';
+import User from '../models/User.js';
 
 export default class TasksService {
   async createTask({
@@ -64,5 +65,14 @@ export default class TasksService {
     const task = await Tasks.findByIdAndDelete(id);
 
     return task;
+  }
+
+  async getUserById(userId) {
+    const user = await User.findById(userId);
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+    return user;
   }
 }
