@@ -8,7 +8,7 @@ export default class TaskController {
       let result;
       if (req.query?.projectId) {
         result = await this.taskService.getTasksByProjectId(
-          req.query?.projectId
+          req.query.projectId
         );
       } else {
         result = await this.taskService.getAllTasks();
@@ -27,6 +27,24 @@ export default class TaskController {
       res.json({ success: true, result: result });
     } catch (error) {
       res.status(404);
+      next(error);
+    }
+  };
+
+  getUserDetailsById = async (req, res, next) => {
+    try {
+      const { id } = req.params;
+
+      if (!id) {
+        res.status(400);
+        return next(new Error("UserId is missing"));
+      }
+
+      const user = await this.taskService.getUserById(id);
+
+      res.json({ success: true, user });
+    } catch (error) {
+      res.status(401);
       next(error);
     }
   };
