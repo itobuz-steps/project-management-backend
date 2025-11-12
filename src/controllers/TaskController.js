@@ -11,7 +11,7 @@ export default class TaskController {
           req.query.projectId
         );
       } else {
-        result = await this.taskService.getAllTasks();
+        result = await this.taskService.getAllTasks(req.user._id);
       }
       res.json({ success: true, result: result });
     } catch (error) {
@@ -53,7 +53,7 @@ export default class TaskController {
     try {
       const newTask = req.body;
 
-      const result = await this.taskService.createTask(newTask);
+      const result = await this.taskService.createTask(req.user._id, newTask);
 
       res.json({
         success: true,

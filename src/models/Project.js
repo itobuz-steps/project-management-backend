@@ -38,12 +38,6 @@ const projectSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
-    tasks: [
-      {
-        type: mongoose.Types.ObjectId,
-        ref: 'Tasks',
-      },
-    ],
   },
   { timestamps: true }
 );

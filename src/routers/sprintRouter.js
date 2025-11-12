@@ -18,7 +18,6 @@ sprintRouter.get('/:id', sprintController.getSprintById);
 sprintRouter.post(
   '/',
   validate(sprintCreateValidator),
-  checkExist(Sprint),
   sprintController.createSprint
 );
 sprintRouter.put(

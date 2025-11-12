@@ -1,38 +1,51 @@
 import Project from '../models/Project.js';
 
 class ProjectService {
-  async getAllProjects() {
-    const projects = await Project.find();
+  async getAllProjects(userId) {
+    const projects = await Project.find({ 'members.user': userId });
 
     return projects;
   }
 
-  async getProjectById(projectId) {
-    const project = await Project.findById(projectId);
+  async getProjectById(userId, projectId) {
+    const project = await Project.find({
+      _id: projectId,
+      'members.user': userId,
+    });
 
     return project;
   }
 
-  async updateProject(projectId, projectUpdate = {}) {
-    const project = await Project.findById(projectId);
-
-    for (const [key, value] of Object.entries(projectUpdate)) {
-      project[key] = value;
-    }
-
-    await project.save();
-
-    return project;
-  }
-
-  async deleteProject(projectId) {
-    const project = await Project.findByIdAndDelete(projectId);
+  async updateProject(userId, projectId, projectUpdate = {}) {
+    const { members, ...projectUpdateWithoutMember } = projectUpdate;
+    const project = await Project.findOneAndUpdate(
+      {
+        _id: projectId,
+        'members.user': userId,
+        'members.role': 'admin',
+      },
+      { ...projectUpdateWithoutMember, $push: { members: { $each: members } } }
+    );
 
     return project;
   }
 
-  async createProject(project) {
-    const newProject = new Project(project);
+  async deleteProject(userId, projectId) {
+    const project = await Project.findOneAndDelete({
+      _id: projectId,
+      'members.user': userId,
+      'members.role': 'admin',
+    });
+
+    return project;
+  }
+
+  async createProject(userId, project) {
+    const newProject = new Project({
+      ...project,
+      memberLead: userId,
+      members: { user: userId, role: 'admin' },
+    });
 
     await newProject.save();
 

@@ -1,6 +1,7 @@
 import * as yup from 'yup';
 
 export const tasksCreateValidator = yup.object().shape({
+  projectId: yup.string().trim().required(),
   title: yup
     .string()
     .trim()
@@ -11,7 +12,6 @@ export const tasksCreateValidator = yup.object().shape({
     .string()
     .oneOf(['bug', 'feature', 'task', 'story'], 'Invalid type')
     .required('Type is required'),
-  key: yup.string().trim().required('Key is required'),
   status: yup
     .string()
     .oneOf(['todo', 'in-progress', 'done', 'review'])
@@ -25,7 +25,6 @@ export const tasksCreateValidator = yup.object().shape({
   blockedBy: yup.array().of(yup.string().trim()).default([]),
   relatesTo: yup.array().of(yup.string().trim()).default([]),
   dueDate: yup.date().nullable().typeError('Invalid date format'),
-  reporter: yup.string().trim().required('Reporter is required'),
   assignee: yup.string().trim().nullable(),
 });
 

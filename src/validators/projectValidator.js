@@ -4,7 +4,7 @@ const projectCreateValidator = yup.object().shape({
   name: yup.string().required('Name is required').trim(),
   projectType: yup
     .string()
-    .oneOf(['kanban', 'scrum', 'bug-tracker'], 'Invalid project type')
+    .oneOf(['kanban', 'scrum'], 'Invalid project type')
     .required('Type is required'),
   columns: yup
     .array()
