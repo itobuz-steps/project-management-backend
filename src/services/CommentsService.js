@@ -9,7 +9,7 @@ export default class CommentsService {
       'name'
     );
 
-    const task = await Tasks.findById(comments.taskId);
+    const task = await Tasks.findById(taskId);
 
     if (!task) {
       throw new Error('Task id not found');
