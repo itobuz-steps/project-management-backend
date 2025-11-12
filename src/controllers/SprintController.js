@@ -3,28 +3,22 @@ export default class SprintController {
     this.sprintService = sprintService;
   }
 
-  getAllSprints = async (_req, res, next) => {
+  getAllSprints = async (req, res, next) => {
     try {
-      const sprints = await this.sprintService.getAllSprints();
+      let result;
+      if (req.query?.projectId) {
+        result = await this.sprintService.getSprintByProjectId(
+          req.user._id, req.query.projectId
+        );
+      } else {
+        result = await this.sprintService.getAllSprints();
+      }
 
-      res.json(sprints);
+      res.json({ success: true, result });
     } catch (error) {
       next(error);
     }
   };
-
-  getSprintByProjectId = async (req, res, next) => {
-    try {
-      const userId = req.user._id;
-      const projectId = req.query.projectId;
-
-      const sprints = await this.sprintService.getSprintByProjectId(userId, projectId);
-
-      res.json(sprints);
-    } catch (error) {
-      next(error);
-    }
-  }
 
   getSprintById = async (req, res, next) => {
     try {
