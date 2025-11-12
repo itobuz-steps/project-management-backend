@@ -23,7 +23,10 @@ export default class SprintController {
   getSprintById = async (req, res, next) => {
     try {
       const sprintId = req.params.id;
-      const sprint = await this.sprintService.getSprintById(sprintId);
+      const sprint = await this.sprintService.getSprintById(
+        req.user._id,
+        sprintId
+      );
 
       if (!sprint) {
         res.status(404);
@@ -43,6 +46,7 @@ export default class SprintController {
   updateSprint = async (req, res, next) => {
     try {
       const sprint = await this.sprintService.updateSprint(
+        req.user._id,
         req.params.id,
         req.body
       );
@@ -60,7 +64,10 @@ export default class SprintController {
 
   deleteSprint = async (req, res, next) => {
     try {
-      const sprint = await this.sprintService.deleteProject(req.params.id);
+      const sprint = await this.sprintService.deleteSprint(
+        req.user._id,
+        req.params.id
+      );
       if (!sprint) {
         res.status(404);
         return next(new Error('sprint by given id not found'));
@@ -79,7 +86,10 @@ export default class SprintController {
 
   createSprint = async (req, res, next) => {
     try {
-      const sprint = await this.sprintService.createSprint(req.body);
+      const sprint = await this.sprintService.createSprint(
+        req.user._id,
+        req.body
+      );
 
       res.json({
         success: true,

@@ -27,4 +27,5 @@ sprintRouter.put(
   sprintController.updateSprint
 );
 sprintRouter.delete('/:id', checkExist(Sprint), sprintController.deleteSprint);
+
 export default sprintRouter;
