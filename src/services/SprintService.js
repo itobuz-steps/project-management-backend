@@ -1,4 +1,5 @@
 import Sprint from '../models/Sprint.js';
+import Project from '../models/Project.js';
 
 class SprintService {
   async getAllSprint() {
@@ -7,31 +8,86 @@ class SprintService {
     return sprints;
   }
 
-  async getSprintById(sprintId) {
+  async getSprintById(userId, sprintId) {
     const sprint = await Sprint.findById(sprintId);
 
-    return sprint;
-  }
+    const project = await Project.find({
+      _id: sprint.projectId,
+      'members.user': userId,
+    });
 
-  async updateSprint(sprintId, sprintUpdate = {}) {
-    const sprint = await Sprint.findById(sprintId);
-
-    for (const [key, value] of Object.entries(sprintUpdate)) {
-      sprint[key] = value;
+    if (!project) {
+      throw new Error('Unauthorized');
     }
 
-    await sprint.save();
+    return sprint;
+  }
+
+  async getSprintByProjectId(userId, projectId) {
+    const project = await Project.find({
+      _id: projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const sprint = await Sprint.findOne({ projectId });
 
     return sprint;
   }
 
-  async deleteSprint(sprintId) {
-    const sprint = await Sprint.findByIdAndDelete(sprintId);
+  async updateSprint(userId, sprintId, sprintUpdate = {}) {
+    const sprint = await Sprint.findById(sprintId);
 
-    return sprint;
+    const project = await Project.find({
+      _id: sprint.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const updatedSprint = await Sprint.findByIdAndUpdate(
+      sprintId,
+      sprintUpdate,
+      {
+        new: true,
+      }
+    );
+
+    return updatedSprint;
   }
 
-  async createSprint(sprint) {
+  async deleteSprint(userId, sprintId) {
+    const sprint = await Sprint.findById(sprintId);
+
+    const project = await Project.find({
+      _id: sprint.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const deletedSprint = await Sprint.findByIdAndDelete(sprintId);
+
+    return deletedSprint;
+  }
+
+  async createSprint(userId, sprint) {
+    const project = await Project.find({
+      _id: sprint.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
     const newSprint = new Sprint(sprint);
 
     await newSprint.save();
