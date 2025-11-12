@@ -84,6 +84,7 @@ user.forEach(async (user) => {
         ...task,
         projectId: newProject._id,
         reporter: newUser._id,
+        assignee: newUser._id,
       });
       await newTask.save();
       console.log('task created');

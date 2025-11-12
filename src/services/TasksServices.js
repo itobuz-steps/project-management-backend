@@ -3,10 +3,16 @@ import Tasks from '../models/Tasks.js';
 import User from '../models/User.js';
 
 export default class TasksService {
-  async createTask(
-    userId,
-    task
-  ) {
+  async createTask(userId, task) {
+    const project = await Project.find({
+      _id: task.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
     const newTask = new Tasks({
       ...task,
       reporter: userId,
@@ -24,7 +30,10 @@ export default class TasksService {
   }
 
   async getTasksByProjectId(userId, projectId) {
-    const project = await Project.find({ _id: projectId, members: userId });
+    const project = await Project.find({
+      _id: projectId,
+      'members.user': userId,
+    });
 
     if (!project) {
       throw new Error('Unauthorized');
@@ -40,7 +49,7 @@ export default class TasksService {
 
     const project = await Project.find({
       _id: task.projectId,
-      members: userId,
+      'members.user': userId,
     });
 
     if (!project) {
@@ -55,7 +64,7 @@ export default class TasksService {
 
     const project = await Project.find({
       _id: task.projectId,
-      members: userId,
+      'members.user': userId,
     });
 
     if (!project) {
@@ -74,7 +83,7 @@ export default class TasksService {
 
     const project = await Project.find({
       _id: task.projectId,
-      members: userId,
+      'members.user': userId,
     });
 
     if (!project) {

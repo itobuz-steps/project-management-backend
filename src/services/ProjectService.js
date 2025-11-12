@@ -2,7 +2,7 @@ import Project from '../models/Project.js';
 
 class ProjectService {
   async getAllProjects(userId) {
-    const projects = await Project.find({ "members.user": userId });
+    const projects = await Project.find({ 'members.user': userId });
 
     return projects;
   }
@@ -10,19 +10,21 @@ class ProjectService {
   async getProjectById(userId, projectId) {
     const project = await Project.find({
       _id: projectId,
-      members: userId,
+      'members.user': userId,
     });
 
     return project;
   }
 
   async updateProject(userId, projectId, projectUpdate = {}) {
+    const { members, ...projectUpdateWithoutMember } = projectUpdate;
     const project = await Project.findOneAndUpdate(
       {
         _id: projectId,
-        members: userId,
+        'members.user': userId,
+        'members.role': 'admin',
       },
-      projectUpdate
+      { ...projectUpdateWithoutMember, $push: { members: { $each: members } } }
     );
 
     return project;
@@ -31,7 +33,8 @@ class ProjectService {
   async deleteProject(userId, projectId) {
     const project = await Project.findOneAndDelete({
       _id: projectId,
-      members: userId,
+      'members.user': userId,
+      'members.role': 'admin',
     });
 
     return project;
