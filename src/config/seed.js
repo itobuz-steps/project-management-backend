@@ -73,7 +73,7 @@ user.forEach(async (user) => {
   projects.forEach(async (project) => {
     const newProject = new Project({
       ...project,
-      members: [newUser._id],
+      members: [{ user: newUser._id, role: 'admin' }],
       memberLead: newUser._id,
     });
     await newProject.save();

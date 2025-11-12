@@ -2,7 +2,7 @@ import Project from '../models/Project.js';
 
 class ProjectService {
   async getAllProjects(userId) {
-    const projects = await Project.find({ members: userId });
+    const projects = await Project.find({ members: { user: userId } });
 
     return projects;
   }
@@ -41,7 +41,7 @@ class ProjectService {
     const newProject = new Project({
       ...project,
       memberLead: userId,
-      members: userId,
+      members: { user: userId, role: 'admin' },
     });
 
     await newProject.save();
