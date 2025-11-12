@@ -9,6 +9,7 @@ import taskRouter from './routers/tasksRouter.js';
 import projectRouter from './routers/projectRouter.js';
 import sprintRouter from './routers/sprintRouter.js';
 import isAuthenticated from './middlewares/isAuthenticated.js';
+import commentsRouter from './routers/commentRouter.js';
 
 connectDB();
 
@@ -27,6 +28,7 @@ app.use('/auth', authRouter);
 app.use('/tasks', isAuthenticated, taskRouter);
 app.use('/project', isAuthenticated, projectRouter);
 app.use('/sprint', isAuthenticated, sprintRouter);
+app.use('/comments', isAuthenticated, commentsRouter);
 
 app.use((req, res) => {
   res.status(404).json({
