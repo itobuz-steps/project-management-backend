@@ -1,33 +1,82 @@
 import Comments from '../models/Comments.js';
+import Project from '../models/Project.js';
+import Tasks from '../models/Tasks.js';
 
 export default class CommentsService {
-  async getCommentsByTasksId(taskId) {
+  async getCommentsByTasksId(userId, taskId) {
     const comments = await Comments.find({ taskId: taskId }).populate(
       'author',
       'name'
     );
-    console.log(comments);
-    return comments;
-  }
 
-  async updateComments(id, commentUpdate = {}) {
-    const comments = await Comments.findById(id);
+    const task = await Tasks.findById(comments.taskId);
 
-    for (const [key, value] of Object.entries(commentUpdate)) {
-      comments[key] = value;
+    if (!task) {
+      throw new Error('Task id not found');
     }
 
-    await comments.save();
+    const project = await Project.find({
+      _id: task.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
     return comments;
   }
 
-  async deleteComments(id) {
-    const comments = await Comments.findByIdAndDelete(id);
+  async updateComments(userId, commentId, commentUpdate = {}) {
+    const comments = await Comments.findById(commentId).populate('taskId');
 
-    return comments;
+    const project = await Project.find({
+      _id: comments.taskId.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const updateComment = await Comments.findOneAndUpdate(
+      { _id: commentId },
+      commentUpdate,
+      { new: true }
+    );
+
+    return updateComment;
   }
 
-  async createComments(comments) {
+  async deleteComments(userId, commentId) {
+    const comments = await Comments.findById(commentId).populate('taskId');
+
+    const project = await Project.find({
+      _id: comments.taskId.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const deletedComment = await Comments.findByIdAndDelete(commentId);
+
+    return deletedComment;
+  }
+
+  async createComments(userId, comments) {
+    const task = await Tasks.findById(comments.taskId);
+
+    const project = await Project.find({
+      _id: task.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
     const newComments = new Comments(comments);
 
     await newComments.save();
