@@ -5,9 +5,15 @@ export default class CommentsController {
 
   getCommentsByTasksId = async (req, res, next) => {
     try {
-      const { taskId } = req.params;
-      const result = await this.commentsService.getCommentsByTasksId(taskId);
+      let result;
 
+      if (req.query?.taskId) {
+        result = await this.commentsService.getCommentsByTasksId(
+          req.query.taskId
+        );
+      } else {
+        return next(new Error('Task Id is required'));
+      }
       res.json({ success: true, result: result });
     } catch (error) {
       res.status(404);
