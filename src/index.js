@@ -7,7 +7,7 @@ import errorHandler from './middlewares/errorHandler.js';
 import authRouter from '../src/routers/authRouter.js';
 import taskRouter from './routers/tasksRouter.js';
 import projectRouter from './routers/projectRouter.js';
-import sprintRouter from './routers/projectRouter.js';
+import sprintRouter from './routers/sprintRouter.js';
 import isAuthenticated from './middlewares/isAuthenticated.js';
 
 connectDB();

@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const sprintSchema = new mongoose.Schema({
   name: {
-    tyep: String,
+    type: String,
     required: true,
   },
   key: {
