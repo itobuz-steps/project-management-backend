@@ -2,7 +2,7 @@ import Project from '../models/Project.js';
 
 class ProjectService {
   async getAllProjects(userId) {
-    const projects = await Project.find({ members: { user: userId } });
+    const projects = await Project.find({ "members.user": userId });
 
     return projects;
   }
