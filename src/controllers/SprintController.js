@@ -3,11 +3,18 @@ export default class SprintController {
     this.sprintService = sprintService;
   }
 
-  getAllSprints = async (_req, res, next) => {
+  getAllSprints = async (req, res, next) => {
     try {
-      const sprints = await this.sprintService.getAllSprint();
+      let result;
+      if (req.query?.projectId) {
+        result = await this.sprintService.getSprintByProjectId(
+          req.user._id, req.query.projectId
+        );
+      } else {
+        result = await this.sprintService.getAllSprints();
+      }
 
-      res.json(sprints);
+      res.json({ success: true, result });
     } catch (error) {
       next(error);
     }
@@ -76,6 +83,7 @@ export default class SprintController {
       next(new Error('sprint by given id not found'));
     }
   };
+
   createSprint = async (req, res, next) => {
     try {
       const sprint = await this.sprintService.createSprint(
@@ -93,4 +101,5 @@ export default class SprintController {
       next(error);
     }
   };
+
 }
