@@ -9,6 +9,7 @@ export default class CommentsController {
 
       if (req.query?.taskId) {
         result = await this.commentsService.getCommentsByTasksId(
+          req.user._id,
           req.query.taskId
         );
       } else {
@@ -27,6 +28,7 @@ export default class CommentsController {
       const commentUpdate = req.body;
 
       const result = await this.commentsService.updateComments(
+        req.user._id,
         id,
         commentUpdate
       );
@@ -45,7 +47,10 @@ export default class CommentsController {
   deleteComments = async (req, res, next) => {
     try {
       const { id } = req.params;
-      const result = await this.commentsService.deleteComments(id);
+      const result = await this.commentsService.deleteComments(
+        req.user._id,
+        id
+      );
 
       res.json({
         success: true,
@@ -60,7 +65,10 @@ export default class CommentsController {
 
   createComments = async (req, res, next) => {
     try {
-      const comments = await this.commentsService.createComments(req.body);
+      const comments = await this.commentsService.createComments(
+        req.user._id,
+        req.body
+      );
 
       res.json({
         success: true,
