@@ -3,9 +3,9 @@ export default class ProjectController {
     this.projectService = projectService;
   }
 
-  getAllProjects = async (_req, res, next) => {
+  getAllProjects = async (req, res, next) => {
     try {
-      const projects = await this.projectService.getAllProjects();
+      const projects = await this.projectService.getAllProjects(req.user._id);
 
       res.json(projects);
     } catch (error) {
@@ -16,7 +16,10 @@ export default class ProjectController {
   getProjectById = async (req, res, next) => {
     try {
       const projectId = req.params.id;
-      const project = await this.projectService.getProjectById(projectId);
+      const project = await this.projectService.getProjectById(
+        req.user._id,
+        projectId
+      );
 
       if (!project) {
         res.status(404);
@@ -36,6 +39,7 @@ export default class ProjectController {
   updateProject = async (req, res, next) => {
     try {
       const project = await this.projectService.updateProject(
+        req.user._id,
         req.params.id,
         req.body
       );
@@ -53,7 +57,10 @@ export default class ProjectController {
 
   deleteProject = async (req, res, next) => {
     try {
-      const project = await this.projectService.deleteProject(req.params.id);
+      const project = await this.projectService.deleteProject(
+        req.user._id,
+        req.params.id
+      );
       if (!project) {
         res.status(404);
         return next(new Error('Project by given id not found'));
@@ -69,9 +76,13 @@ export default class ProjectController {
       next(new Error('Project by given id not found'));
     }
   };
+
   createProject = async (req, res, next) => {
     try {
-      const project = await this.projectService.createProject(req.body);
+      const project = await this.projectService.createProject(
+        req.user._id,
+        req.body
+      );
 
       res.json({
         success: true,

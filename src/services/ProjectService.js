@@ -38,7 +38,11 @@ class ProjectService {
   }
 
   async createProject(userId, project) {
-    const newProject = new Project({ ...project, memberLead: userId });
+    const newProject = new Project({
+      ...project,
+      memberLead: userId,
+      members: userId,
+    });
 
     await newProject.save();
 
