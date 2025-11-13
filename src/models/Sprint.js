@@ -24,6 +24,10 @@ const sprintSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  storyPoint: {
+    type: Number,
+    default: 0,
+  },
   projectId: {
     type: mongoose.Types.ObjectId,
     ref: 'Project',

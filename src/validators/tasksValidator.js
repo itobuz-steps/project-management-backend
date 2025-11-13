@@ -26,6 +26,8 @@ export const tasksCreateValidator = yup.object().shape({
   relatesTo: yup.array().of(yup.string().trim()).default([]),
   dueDate: yup.date().nullable().typeError('Invalid date format'),
   assignee: yup.string().trim().nullable(),
+  storyPoint: yup.number().typeError('Story point must be a number'),
+  subTasks: yup.array().of(yup.string().trim().default([])),
 });
 
 export const tasksUpdateValidator = yup.object().shape({
@@ -40,4 +42,6 @@ export const tasksUpdateValidator = yup.object().shape({
   relatesTo: yup.array().of(yup.string().trim()),
   dueDate: yup.date().nullable().typeError('Invalid date format'),
   assignee: yup.string().trim().nullable(),
+  storyPoint: yup.number().typeError('Story point must be a number'),
+  subTasks: yup.array().of(yup.string().trim().default([])),
 });
