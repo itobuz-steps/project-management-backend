@@ -5,6 +5,7 @@ const sprintCreateValidator = yup.object({
   tasks: yup.array().of(yup.string().trim()).default([]),
   dueDate: yup.date().required(),
   projectId: yup.string().trim().required(),
+  storyPoint: yup.number().typeError('Story point must be a number'),
 });
 
 const sprintUpdateValidator = yup.object({
@@ -12,6 +13,7 @@ const sprintUpdateValidator = yup.object({
   tasks: yup.array().of(yup.string().trim()),
   dueDate: yup.date().required(),
   isCompleted: yup.boolean(),
+  storyPoint: yup.number().typeError('Story point must be a number'),
 });
 
 export { sprintCreateValidator, sprintUpdateValidator };
