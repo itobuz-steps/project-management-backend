@@ -20,7 +20,7 @@ export const tasksCreateValidator = yup.object().shape({
     .string()
     .oneOf(['low', 'medium', 'high', 'critical'])
     .default('medium'),
-  tags: yup.array().of(yup.string().trim()).default([]),
+  tags: yup.string().trim().default('[]'),
   blocks: yup.array().of(yup.string().trim()).default([]),
   blockedBy: yup.array().of(yup.string().trim()).default([]),
   relatesTo: yup.array().of(yup.string().trim()).default([]),
