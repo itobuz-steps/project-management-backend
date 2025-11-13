@@ -1,16 +1,16 @@
 post http://localhost:3001/tasks/
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTBjMzI2Y2Q3MDc0NTFiOWRjNWVlNWYiLCJpYXQiOjE3NjI4NTQ5MjQsImV4cCI6MTc2Mjk0MTMyNH0.6DdtxxtozWBPk_91FU3z5QxVXjOfYkzUXeKsRmD9V1o
 
 {
       "projectId":"690afa01a7497e60110ccc62",
       "title":"create login",
-      "description":"login page create,backend integration",
+      "description":"integration",
       "type":"bug",
-      "key":"PM",
+      "key":"PM-7657",
       "status":"done",
       "priority":"high",
       "dueDate":"7-11-2025",
-      "reporter":"6909fa3687f03877367010d0",
       "assignee":"690ad60d9d67e1a32fff5299",
       "tags":[ "a", "b"]
 }

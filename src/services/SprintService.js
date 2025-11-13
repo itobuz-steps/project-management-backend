@@ -33,7 +33,7 @@ class SprintService {
       throw new Error('Unauthorized');
     }
 
-    const sprint = await Sprint.findOne({ projectId });
+    const sprint = await Sprint.find({ projectId });
 
     return sprint;
   }

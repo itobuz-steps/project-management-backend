@@ -25,3 +25,9 @@ Content-Type: application/json
 ### delete project
 DELETE http://localhost:3001/project/690afda1e6ba378ab9ba9613/
 Content-Type: application/json
+
+### get all project
+
+GET http://localhost:3001/project/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTBjMzI2Y2Q3MDc0NTFiOWRjNWVlNWYiLCJpYXQiOjE3NjI4NTE0MTYsImV4cCI6MTc2Mjg1MTUzNn0.FzuWX8AsOZ7JtZyoNCZMT2aDChma2IlVk0eGh6qMIMM
