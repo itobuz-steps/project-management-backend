@@ -24,5 +24,6 @@ taskRouter.put(
   taskController.updateTask
 );
 taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
+taskRouter.get('/user/:id', taskController.getUserDetailsById);
 
 export default taskRouter;
