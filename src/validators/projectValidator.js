@@ -11,7 +11,7 @@ const projectCreateValidator = yup.object().shape({
     .of(yup.string().trim())
     .default(['todo', 'in-progress', 'done']),
   members: yup.array().of(yup.string().trim()).default([]),
-  memberLead: yup.string().trim().required('Project lead is required'),
+  memberLead: yup.string().trim(),
 });
 
 const projectUpdateValidator = yup.object().shape({
