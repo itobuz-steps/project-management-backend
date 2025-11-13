@@ -1,9 +1,9 @@
 import { ValidationError } from 'yup';
 //eslint-disable-next-line
-export default function errorHandler(err, req, res, next) {
+export default function errorHandler(err, _req, res, _next) {
   console.log(err);
 
-  if (res.statusCode < 400) {
+  if (err.status < 400) {
     res.status(500);
   }
 
