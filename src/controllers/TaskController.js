@@ -37,7 +37,7 @@ export default class TaskController {
 
       if (!id) {
         res.status(400);
-        return next(new Error("UserId is missing"));
+        return next(new Error('UserId is missing'));
       }
 
       const user = await this.taskService.getUserById(id);
@@ -51,9 +51,11 @@ export default class TaskController {
 
   createTask = async (req, res, next) => {
     try {
-      const newTask = req.body;
+      req.body.attachments = req.files.map((file) => {
+        return file.filename;
+      });
 
-      const result = await this.taskService.createTask(req.user._id, newTask);
+      const result = await this.taskService.createTask(req.user._id, req.body);
 
       res.json({
         success: true,
@@ -67,13 +69,7 @@ export default class TaskController {
 
   updateTask = async (req, res, next) => {
     try {
-      const { id } = req.params;
-
-      const updatedTask = {
-        ...req.body,
-      };
-
-      const result = await this.taskService.updateTask(id, updatedTask);
+      const result = await this.taskService.updateTask(req.params.id, req.body);
 
       res.json({
         success: true,

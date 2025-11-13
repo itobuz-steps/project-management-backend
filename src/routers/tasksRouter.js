@@ -28,7 +28,7 @@ taskRouter.get('/', taskController.getAllTasks);
 taskRouter.get('/:id', checkExist(Tasks), taskController.getTaskById);
 taskRouter.post(
   '/',
-  upload.array('attachment', 5),
+  upload.array('attachments', 5),
   validate(tasksCreateValidator),
   taskController.createTask
 );

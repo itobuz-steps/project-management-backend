@@ -56,9 +56,9 @@ const tasksSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
     },
-    attachment: {
-      type: String,
-      default: null,
+    attachments: {
+      type: [String],
+      default: [],
     },
   },
   { timestamps: true }
