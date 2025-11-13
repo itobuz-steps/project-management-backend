@@ -1,4 +1,6 @@
 import express from 'express';
+import path from 'path';
+import multer from 'multer';
 
 import TaskController from '../controllers/TaskController.js';
 import TasksService from '../services/TasksServices.js';
@@ -9,13 +11,15 @@ import {
 import validate from '../middlewares/validate.js';
 import checkExist from '../middlewares/checkExist.js';
 import Tasks from '../models/Tasks.js';
-import multer from 'multer';
 
 const storage = multer.diskStorage({
   destination: 'uploads/',
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.random(Math.random() * 1e9);
-    cb(null, file.originalname + '_' + uniqueSuffix);
+    const ext = path.extname(file.originalname);
+    const basename = path.basename(file.originalname, ext);
+
+    cb(null, `${basename}_${uniqueSuffix}${ext}`);
   },
 });
 const upload = multer({ storage, limits: { fileSize: 2000000 } });
