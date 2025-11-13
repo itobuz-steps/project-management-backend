@@ -56,6 +56,19 @@ const tasksSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
     },
+    storyPoint: {
+      type: Number,
+      default: 0,
+    },
+    subTask: {
+      type: [
+        {
+          type: mongoose.Types.ObjectId,
+          ref: 'Task',
+        },
+      ],
+      default: [],
+    },
     attachments: {
       type: [String],
       default: [],
