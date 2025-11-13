@@ -8,7 +8,7 @@ class ProjectService {
   }
 
   async getProjectById(userId, projectId) {
-    const project = await Project.find({
+    const project = await Project.findOne({
       _id: projectId,
       'members.user': userId,
     });
