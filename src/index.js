@@ -16,6 +16,7 @@ connectDB();
 const app = Express();
 const port = config.PORT;
 
+app.use('/uploads', Express.static('uploads'));
 app.use(cors());
 app.use(Express.json());
 app.use(loggerMiddleware);

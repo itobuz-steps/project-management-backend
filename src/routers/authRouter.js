@@ -21,7 +21,7 @@ const storage = multer.diskStorage({
     cb(null, `${basename}_${uniqueSuffix}${ext}`);
   },
 });
-const upload = multer({ storage, limits: { fileSize: 2000000 } });
+const upload = multer({ storage, limits: { fileSize: 500000 } });
 
 const userService = new UserService();
 const authController = new AuthController(userService);

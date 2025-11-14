@@ -168,10 +168,18 @@ export default class AuthController {
     try {
       const user = req.user;
       const profileImage = req.file ? req.file.filename : null;
+      const { name } = req.body;
 
       if (profileImage) {
         user.profileImage = profileImage;
       }
+
+      if (!name) {
+        res.status(400);
+        throw new Error('Name cannot be empty');
+      }
+
+      user.name = name;
       await user.save();
 
       res.json({ success: true, message: 'User updated successfully.' });
