@@ -13,7 +13,7 @@ import checkExist from '../middlewares/checkExist.js';
 import Tasks from '../models/Tasks.js';
 
 const storage = multer.diskStorage({
-  destination: 'uploads/',
+  destination: 'uploads/attachments',
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.random(Math.random() * 1e9);
     const ext = path.extname(file.originalname);
