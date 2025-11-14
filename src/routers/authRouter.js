@@ -44,5 +44,6 @@ authRouter.post(
   upload.single('profileImage'),
   authController.updateUser
 );
+authRouter.get('/user', isAuthenticated, authController.getUser);
 
 export default authRouter;

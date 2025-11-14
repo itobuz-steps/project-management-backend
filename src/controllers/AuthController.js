@@ -179,4 +179,15 @@ export default class AuthController {
       next(err);
     }
   };
+
+  getUser = async (req, res, next) => {
+    try {
+      const user = await this.userService.getUserById(req.user._id);
+      const { email, name, profileImage } = user;
+
+      res.json({ success: true, result: { email, name, profileImage } });
+    } catch (err) {
+      next(err);
+    }
+  };
 }
