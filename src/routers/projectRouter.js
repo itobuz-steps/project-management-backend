@@ -27,4 +27,6 @@ projectRouter.put(
   projects.updateProject
 );
 projectRouter.delete('/:id', checkExist(Project), projects.deleteProject);
+projectRouter.get('/get-user/:id', projects.getUserByProjectId);
+
 export default projectRouter;

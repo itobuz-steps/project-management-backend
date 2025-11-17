@@ -31,3 +31,7 @@ Content-Type: application/json
 GET http://localhost:3001/project/
 Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTBjMzI2Y2Q3MDc0NTFiOWRjNWVlNWYiLCJpYXQiOjE3NjI4NTE0MTYsImV4cCI6MTc2Mjg1MTUzNn0.FzuWX8AsOZ7JtZyoNCZMT2aDChma2IlVk0eGh6qMIMM
+
+### get user by project Id
+GET http://localhost:3001/project/get-user/69156d314a8b5c98fff3fb4a
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTE1NmQzMTRhOGI1Yzk4ZmZmM2ZiNDQiLCJpYXQiOjE3NjMzNzMzMjQsImV4cCI6MTc2MzM3NjkyNH0.C51tGM4OgNdTw-Lq-tVygBtF2BUzvmWjMOsiHG31ORY

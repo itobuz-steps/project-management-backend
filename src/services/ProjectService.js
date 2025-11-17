@@ -1,5 +1,5 @@
 import Project from '../models/Project.js';
-
+import User from '../models/User.js';
 class ProjectService {
   async getAllProjects(userId) {
     const projects = await Project.find({ 'members.user': userId });
@@ -50,6 +50,19 @@ class ProjectService {
     await newProject.save();
 
     return newProject;
+  }
+
+  async getUserById(userId) {
+    const user = await User.findById(userId);
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+    return user;
+  }
+
+  async getUserByProjectId(projectId) {
+    return Project.findById(projectId).populate('members.user');
   }
 }
 
