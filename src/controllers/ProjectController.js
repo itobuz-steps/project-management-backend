@@ -32,7 +32,7 @@ export default class ProjectController {
       });
     } catch {
       res.status(404);
-      next(new Error('Project by given id not found'));
+      next(new Error('Project by given id not found(in catch block)'));
     }
   };
 
