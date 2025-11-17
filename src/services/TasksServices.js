@@ -29,7 +29,38 @@ export default class TasksService {
     return tasks;
   }
 
-  async getTasksByProjectId(userId, projectId) {
+  async getTasksByProjectId(userId, projectId, filter, searchInput) {
+    let query = {};
+    if (!filter) {
+      query = {
+        $or: [
+          { title: { $regex: searchInput, $options: 'i' } },
+          { description: { $regex: searchInput, $options: 'i' } }
+        ]
+      };
+    } else {
+      switch (filter.toLowerCase()) {
+        case 'priority': {
+          query = {
+            priority: searchInput,
+          }
+          break;
+        }
+        case 'status': {
+          query = {
+            status: searchInput,
+          }
+          break;
+        }
+        case 'tags': {
+          query = {
+            tags: { $in: [new RegExp(searchInput, 'i')] }
+          }
+          break;
+        }
+      }
+    }
+
     const project = await Project.find({
       _id: projectId,
       'members.user': userId,
@@ -39,7 +70,9 @@ export default class TasksService {
       throw new Error('Unauthorized');
     }
 
-    const tasks = await Tasks.find({ projectId: projectId });
+    query.projectId = projectId;
+
+    const tasks = await Tasks.find(query);
 
     return tasks;
   }
