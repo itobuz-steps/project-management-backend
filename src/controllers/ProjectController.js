@@ -97,22 +97,6 @@ export default class ProjectController {
 
   getUserByProjectId = async (req, res, next) => {
     try {
-      // const project = await this.projectService.getUserByProjectId(
-      //   req.params.id
-      // );
-
-      // const userIds = project[0].members.map((m) => m.user);
-
-      // const users = await Promise.all(
-      //   userIds.map((id) => this.projectService.getUserById(id))
-      // );
-
-      // res.json({
-      //   success: true,
-      //   result: users,
-      // });
-
-      // Fetch project and populate ALL user objects inside members[]
       const project = await this.projectService.getUserByProjectId(
         req.params.id
       );
