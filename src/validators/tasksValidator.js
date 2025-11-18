@@ -21,9 +21,9 @@ export const tasksCreateValidator = yup.object().shape({
     .oneOf(['low', 'medium', 'high', 'critical'])
     .default('medium'),
   tags: yup.string().trim().default('[]'),
-  blocks: yup.array().of(yup.string().trim()).default([]),
-  blockedBy: yup.array().of(yup.string().trim()).default([]),
-  relatesTo: yup.array().of(yup.string().trim()).default([]),
+  blocks: yup.string().default('[]'),
+  blockedBy: yup.string().default('[]'),
+  relatesTo: yup.string().default('[]'),
   dueDate: yup.date().nullable().typeError('Invalid date format'),
   assignee: yup.string().trim().nullable(),
   storyPoint: yup.number().typeError('Story point must be a number'),

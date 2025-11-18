@@ -43,7 +43,14 @@ export default class TaskController {
 
       const user = await this.taskService.getUserById(id);
 
-      res.json({ success: true, result: { name: user.name, email: user.email, profileImage: user.profileImage } });
+      res.json({
+        success: true,
+        result: {
+          name: user.name,
+          email: user.email,
+          profileImage: user.profileImage,
+        },
+      });
     } catch (error) {
       res.status(401);
       next(error);
@@ -55,8 +62,18 @@ export default class TaskController {
       req.body.attachments = req.files.map((file) => {
         return file.filename;
       });
-
-      const result = await this.taskService.createTask(req.user._id, req.body);
+      let task = req.body;
+      task = {
+        ...task,
+        tags: JSON.parse(task.tags),
+        block: JSON.parse(task.blocks),
+        blockedBy: JSON.parse(task.blockedBy),
+        relatesTo: JSON.parse(task.relatesTo),
+        subTask: JSON.parse(task.relatesTo),
+      };
+      console.log({ subtask: task.subTask });
+      console.log(task);
+      const result = await this.taskService.createTask(req.user._id, task);
 
       res.json({
         success: true,
