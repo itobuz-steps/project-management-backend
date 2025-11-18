@@ -32,7 +32,7 @@ export default class ProjectController {
       });
     } catch {
       res.status(404);
-      next(new Error('Project by given id not found'));
+      next(new Error('Project by given id not found(in catch block)'));
     }
   };
 
@@ -92,6 +92,30 @@ export default class ProjectController {
     } catch (error) {
       res.status(400);
       next(error);
+    }
+  };
+
+  getUserByProjectId = async (req, res, next) => {
+    try {
+      const project = await this.projectService.getUserByProjectId(
+        req.params.id
+      );
+
+      if (!project) {
+        return res.status(404).json({
+          success: false,
+          message: 'Project not found',
+        });
+      }
+
+      const users = project.members.map((member) => member.user);
+
+      res.json({
+        success: true,
+        result: users,
+      });
+    } catch (err) {
+      next(err);
     }
   };
 }
