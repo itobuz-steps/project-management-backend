@@ -9,7 +9,10 @@ export default class TaskController {
       if (req.query?.projectId) {
         const { filter, searchInput } = req.query;
         result = await this.taskService.getTasksByProjectId(
-          req.user._id, req.query.projectId, filter, searchInput
+          req.user._id,
+          req.query.projectId,
+          filter,
+          searchInput
         );
       } else {
         result = await this.taskService.getAllTasks(req.user._id);
@@ -87,7 +90,11 @@ export default class TaskController {
 
   updateTask = async (req, res, next) => {
     try {
-      const result = await this.taskService.updateTask(req.params.id, req.body);
+      const result = await this.taskService.updateTask(
+        req.user._id,
+        req.params.id,
+        req.body
+      );
 
       res.json({
         success: true,
@@ -104,7 +111,7 @@ export default class TaskController {
     try {
       const { id } = req.params;
 
-      const result = await this.taskService.deleteTask(id);
+      const result = await this.taskService.deleteTask(req.user._id, id);
 
       res.json({
         success: true,
