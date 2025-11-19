@@ -35,27 +35,27 @@ export default class TasksService {
       query = {
         $or: [
           { title: { $regex: searchInput, $options: 'i' } },
-          { description: { $regex: searchInput, $options: 'i' } }
-        ]
+          { description: { $regex: searchInput, $options: 'i' } },
+        ],
       };
     } else {
       switch (filter.toLowerCase()) {
         case 'priority': {
           query = {
             priority: searchInput,
-          }
+          };
           break;
         }
         case 'status': {
           query = {
             status: searchInput,
-          }
+          };
           break;
         }
         case 'tags': {
           query = {
-            tags: { $in: [new RegExp(searchInput, 'i')] }
-          }
+            tags: { $in: [new RegExp(searchInput, 'i')] },
+          };
           break;
         }
       }
@@ -122,6 +122,7 @@ export default class TasksService {
     if (!project) {
       throw new Error('Unauthorized');
     }
+
     const deletedTask = await Tasks.findByIdAndDelete(taskId, {
       new: true,
     });

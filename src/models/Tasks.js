@@ -41,6 +41,18 @@ const tasksSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    blocks: {
+      type: [String],
+      default: [],
+    },
+    blockedBy: {
+      type: [String],
+      default: [],
+    },
+    relatesTo: {
+      type: [String],
+      default: [],
+    },
     dueDate: {
       type: Date,
       default: null,

@@ -1,4 +1,5 @@
 import express from 'express';
+import checkExist from '../middlewares/checkExist.js';
 
 import {
   commentsCreateSchema,
@@ -17,11 +18,13 @@ commentsRouter.get('/', commentsController.getCommentsByTasksId);
 commentsRouter.post(
   '/',
   validate(commentsCreateSchema),
+  checkExist,
   commentsController.createComments
 );
 commentsRouter.put(
   '/:id',
   validate(commentUpdateSchema),
+  checkExist,
   commentsController.updateComments
 );
 commentsRouter.delete('/:id', commentsController.deleteComments);
