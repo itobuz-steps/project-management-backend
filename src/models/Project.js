@@ -33,6 +33,9 @@ const projectSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    prefix: {
+      type: String,
+    },
     lastKey: {
       type: Number,
       default: 0,

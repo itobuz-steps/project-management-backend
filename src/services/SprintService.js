@@ -88,9 +88,15 @@ class SprintService {
       throw new Error('Unauthorized');
     }
 
-    const newSprint = new Sprint(sprint);
+    const newSprint = new Sprint({
+      ...sprint,
+      key: project.prefix + '-' + (project.lastKey + 1),
+    });
+
+    project.lastKey = project.lastKey + 1;
 
     await newSprint.save();
+    await project.save();
 
     return newSprint;
   }

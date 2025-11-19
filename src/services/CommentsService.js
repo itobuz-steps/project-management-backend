@@ -6,7 +6,7 @@ export default class CommentsService {
   async getCommentsByTasksId(userId, taskId) {
     const comments = await Comments.find({ taskId: taskId }).populate(
       'author',
-      'name'
+      'name profileImage'
     );
 
     const task = await Tasks.findById(taskId);
