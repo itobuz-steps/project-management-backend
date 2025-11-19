@@ -16,9 +16,13 @@ export default class TasksService {
     const newTask = new Tasks({
       ...task,
       reporter: userId,
+      key: project.prefix + '-' + (project.lastKey + 1),
     });
 
+    project.lastKey = project.lastKey + 1;
+
     await newTask.save();
+    await project.save();
 
     return newTask;
   }
