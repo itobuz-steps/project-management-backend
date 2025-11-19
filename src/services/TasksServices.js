@@ -4,7 +4,7 @@ import User from '../models/User.js';
 
 export default class TasksService {
   async createTask(userId, task) {
-    const project = await Project.find({
+    const project = await Project.findOne({
       _id: task.projectId,
       'members.user': userId,
     });
