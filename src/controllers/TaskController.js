@@ -66,15 +66,6 @@ export default class TaskController {
         return file.filename;
       });
       let task = req.body;
-      task = {
-        ...task,
-        tags: JSON.parse(task.tags),
-        block: JSON.parse(task.blocks),
-        blockedBy: JSON.parse(task.blockedBy),
-        relatesTo: JSON.parse(task.relatesTo),
-        subTask: JSON.parse(task.relatesTo),
-      };
-      console.log({ subtask: task.subTask });
       console.log(task);
       const result = await this.taskService.createTask(req.user._id, task);
 
