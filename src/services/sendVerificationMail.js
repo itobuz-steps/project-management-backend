@@ -34,3 +34,18 @@ export async function sendVerificationMail(email, otpValue) {
     throw error;
   }
 }
+
+export async function sendInvitationMail(email, token) {
+  try {
+    const response = await mailSender(
+      email,
+      `You are invited to be a part of ths project`,
+      `Click to join this project : http://localhost:5000/accept-token?token=${token}`
+    );
+
+    console.log('Email sent successfully: ', response);
+  } catch (error) {
+    console.log('Error occurred while sending email: ', error);
+    throw error;
+  }
+}
