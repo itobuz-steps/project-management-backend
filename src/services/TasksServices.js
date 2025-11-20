@@ -58,6 +58,12 @@ export default class TasksService {
           };
           break;
         }
+        case 'assignee': {
+          query = {
+            assignee: searchInput,
+          };
+          break;
+        }
       }
     }
 
