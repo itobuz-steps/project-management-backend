@@ -14,12 +14,13 @@ get http://localhost:3001/project/690afa01a7497e60110ccc2/
 Content-Type: application/json
 
 ### update project
-post http://localhost:3001/project/690afa01a7497e60110ccc62/
+put http://localhost:3001/project/69156d314a8b5c98fff3fb48/
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTE1NmQzMTRhOGI1Yzk4ZmZmM2ZiNDQiLCJpYXQiOjE3NjM1NDI0NTQsImV4cCI6MTc2MzU0NjA1NH0.t03-1vV0SdijL4obsp_Dt3DUE7AL-CCVSDWzfrGbDtA
 
 {
-    "name":"Hospital Management",
-    "projectType":"kanban"  
+    "name":"project 1",
+    "projectType":"kanban" ,
 }
 
 ### delete project
@@ -34,4 +35,4 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTBjM
 
 ### get user by project Id
 GET http://localhost:3001/project/get-user/69156d314a8b5c98fff3fb4a
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTE1NmQzMTRhOGI1Yzk4ZmZmM2ZiNDQiLCJpYXQiOjE3NjMzNzMzMjQsImV4cCI6MTc2MzM3NjkyNH0.C51tGM4OgNdTw-Lq-tVygBtF2BUzvmWjMOsiHG31ORY
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTE1NmQzMTRhOGI1Yzk4ZmZmM2ZiNDQiLCJpYXQiOjE3NjM1MzU5MDQsImV4cCI6MTc2MzUzOTUwNH0.R2u9Jkz4qYsqvpJkq7IU3ePTerCypEQ6o4ovphkF4Mg
