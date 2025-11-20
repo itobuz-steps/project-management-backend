@@ -55,7 +55,7 @@ class UserService {
   async verifyOtp(email, otp) {
     const user = await this.getUserByEmail(email);
     const actualOtp = await Otp.findOne({ userId: user._id }).sort({
-      createdAt: 1,
+      createdAt: -1,
     });
 
     if (Number(otp) !== actualOtp.value || actualOtp.expiry < Date.now()) {
