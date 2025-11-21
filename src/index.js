@@ -10,11 +10,14 @@ import projectRouter from './routers/projectRouter.js';
 import sprintRouter from './routers/sprintRouter.js';
 import isAuthenticated from './middlewares/isAuthenticated.js';
 import commentsRouter from './routers/commentRouter.js';
+import { createServer } from 'node:http';
+import { setupSocketIo } from './services/notificationService.js';
 
 connectDB();
 
 const app = Express();
 const port = config.PORT;
+const server = createServer(app);
 
 app.use('/uploads', Express.static('uploads'));
 app.use(cors());
@@ -39,6 +42,8 @@ app.use((req, res) => {
 
 app.use(errorHandler);
 
-app.listen(port, () => {
+setupSocketIo(server);
+
+server.listen(port, () => {
   console.log(`Listening on port ${port}`);
 });
