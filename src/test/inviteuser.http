@@ -1,0 +1,12 @@
+POST http://localhost:3001/invite/email
+Content-Type: application/json
+
+{
+    "email": "shaswatabiswas707@gmail.com",
+    "projectId": "691ef9d116189b3ee781556c"
+}
+
+###
+GET  http://localhost:3001/invite/join?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTFlZjk2YzE2MTg5YjNlZTc4MTU1NGYiLCJwcm9qZWN0SWQiOiI2OTFlZjlkMTE2MTg5YjNlZTc4MTU1NmMiLCJpYXQiOjE3NjM3MTIyMzUsImV4cCI6MTc2Mzc5ODYzNX0.WSkIcyFyouTuSANRvZzOSfE63VDr4BHt66ni7sl6wGE
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTFlZjk2YzE2MTg5YjNlZTc4MTU1NGYiLCJpYXQiOjE3NjM3MTEwMjYsImV4cCI6MTc2MzcxNDAyNn0.JlKRNgHKXzvz6zKlYWpmgUDgvPE0bPvLdhoSqxM7e28

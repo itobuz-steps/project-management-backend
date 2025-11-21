@@ -1,7 +1,7 @@
 import express from 'express';
 import ProjectController from '../controllers/ProjectController.js';
 import ProjectService from '../services/ProjectService.js';
-import inviteUsers from '../controllers/addUserToProject.js';
+
 import {
   projectCreateValidator,
   projectUpdateValidator,
@@ -29,6 +29,5 @@ projectRouter.put(
 );
 projectRouter.delete('/:id', checkExist(Project), projects.deleteProject);
 projectRouter.get('/get-user/:id', projects.getUserByProjectId);
-projectRouter.get('/accept-token', inviteUsers);
 
 export default projectRouter;

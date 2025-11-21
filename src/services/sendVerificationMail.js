@@ -37,13 +37,13 @@ export async function sendVerificationMail(email, otpValue) {
 
 export async function sendInvitationMail(email, token) {
   try {
-    const response = await mailSender(
+    const mailResponse = await mailSender(
       email,
       `You are invited to be a part of ths project`,
-      `Click to join this project : http://localhost:5000/accept-token?token=${token}`
+      `Click to join this project : http://localhost:5000/invite/join?token=${token}`
     );
 
-    console.log('Email sent successfully: ', response);
+    console.log('Email sent successfully: ', mailResponse);
   } catch (error) {
     console.log('Error occurred while sending email: ', error);
     throw error;
