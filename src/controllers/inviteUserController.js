@@ -8,66 +8,63 @@ export const inviteUsers = async (req, res, next) => {
   const email = req.body.email;
   const projectId = req.body.projectId;
 
-  let user = await User.findOne({ email });
+  const user = await User.findOne({ email });
 
-  if (!user) {
-    user = await User.create({
-      email,
-      inviteStatus: 'pending',
+  if (user?.projects?.includes(projectId)) {
+    return res.status(400).json({
+      success: false,
+      message: 'User is already invited to this project',
     });
   }
-  const token = jwt.sign(
-    { userId: user._id, projectId: projectId },
-    config.INVITE_USER_TOKEN_KEY,
-    { expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME }
-  );
 
-  console.log(`Token generated is : ${token}`);
+  const token = jwt.sign({ email, projectId }, config.INVITE_USER_TOKEN_KEY, {
+    expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
+  });
+
+  console.log(token);
   await sendInvitationMail(email, token);
 
-  user.inviteStatus = 'pending';
-  await user.save();
-
-  return { success: true, message: 'Invitation sent successfully!' };
+  return res.status(200).json({
+    success: true,
+    message: 'Invite email sent successfully',
+  });
 };
 
 export const acceptUsersInvite = async (req, res, next) => {
+  console.log(req.query);
   const { token } = req.query;
 
   if (!token) {
-    res.status(400).json({
-      message: 'No token provided',
-    });
+    return res.status(400).json({ message: 'No token provided' });
   }
 
   try {
-    const inviteTokenDecoded = jwt.verify(token, config.INVITE_USER_TOKEN_KEY);
-    console.log(inviteTokenDecoded);
-    const { userId, projectId } = inviteTokenDecoded;
-
+    const decodedInvite = jwt.verify(token, config.INVITE_USER_TOKEN_KEY);
+    const { email: inviteEmail, projectId } = decodedInvite;
+    console.log(projectId);
     const authToken = req.header('Authorization')?.replace('Bearer', '').trim();
-    console.log(authToken);
+
     if (!authToken) {
       return res.redirect(
         `/login?redirectTo=${encodeURIComponent(req.originalUrl)}`
       );
     }
-    const authTokenDecoded = jwt.verify(authToken, config.JWT_ACCESS_KEY);
 
-    if (authTokenDecoded.userId !== userId) {
-      return res.status(403).json({ message: 'You cannot accept this invite' });
-    }
+    const decodedAuth = jwt.verify(authToken, config.JWT_ACCESS_KEY);
+    const loggedInEmail = decodedAuth.email;
+    const loggedInUserId = decodedAuth.userId;
 
-    const user = await User.findOne({ _id: userId });
-    const project = await Project.findOne({ _id: projectId });
+    console.log('Invite Email:', inviteEmail);
+    console.log('Logged-in Email:', loggedInEmail);
+    console.log('Are they equal?', inviteEmail === loggedInEmail);
 
-    if (!project) {
-      return res.status(404).json({
-        success: false,
-        message: 'Project  not found',
-      });
-    }
+    // if (loggedInEmail !== inviteEmail) {
+    //   return res.status(403).json({
+    //     message: 'You must log in using the invited email address',
+    //   });
+    // }
 
+    const user = await User.findById(loggedInUserId);
     if (!user) {
       return res.status(404).json({
         success: false,
@@ -75,19 +72,32 @@ export const acceptUsersInvite = async (req, res, next) => {
       });
     }
 
-    user.inviteStatus = 'accepted';
-    user.projects.push(projectId);
-    await user.save();
+    const project = await Project.findById(projectId);
+    if (!project) {
+      return res.status(404).json({
+        success: false,
+        message: 'Project not found',
+      });
+    }
 
-    project.members.push({ user: userId });
-    await project.save();
+    if (!user.projects.includes(projectId)) {
+      user.projects.push(projectId);
+      await user.save();
+    }
 
-    res.json({
+    // if (!project.members.some((m) => String(m.user) === String(user._id))) {
+    //   project.members.push({ user: user._id });
+    //   await project.save();
+    // }
+
+    return res.json({
       success: true,
-      message: 'User successfully added to the project!',
+      message: 'Invite accepted and user added to the project',
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: 'Internal server error' });
+    return res.status(500).json({
+      success: false,
+      message: 'Invalid or expired invite token',
+    });
   }
 };

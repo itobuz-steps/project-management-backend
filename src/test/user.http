@@ -3,8 +3,8 @@ Content-Type: application/json
 
 {
     "name":"shaswata",
-    "email":"shaswatabiswas707@gmail.com",
-    "password":"12345"
+    "email":"shaswatabiswas707+1@gmail.com",
+    "password":"123456"
 }
 
 ### Verify OTP
@@ -12,8 +12,8 @@ post http://localhost:3001/auth/verify
 Content-Type: application/json
 
 {
-    "email":"shaswatabiswas707@gmail.com",
-    "otp":713885
+    "email":"shaswatabiswas707+1@gmail.com",
+    "otp":414127
 }
 
 ### Login
