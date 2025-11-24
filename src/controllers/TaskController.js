@@ -73,6 +73,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task created successfully!',
+        user: { id: req.user._id, email: req.user.email },
       });
     } catch (error) {
       next(error);
@@ -91,6 +92,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task updated successfully!',
+        user: { id: req.user._id, email: req.user.email },
       });
     } catch (error) {
       res.status(404);
@@ -108,6 +110,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task deleted successfully!',
+        user: { id: req.user._id, email: req.user.email },
       });
     } catch {
       res.status(404);
