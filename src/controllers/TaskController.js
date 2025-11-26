@@ -114,4 +114,32 @@ export default class TaskController {
       next(new Error('Task by given id does not exist'));
     }
   };
+  getMultipleUsers = async (req, res, next) => {
+    try {
+      const ids = req.query.ids?.split(',');
+
+      if (!ids || ids.length === 0) {
+        return res.status(400).json({
+          success: false,
+          message: 'User IDs are required',
+        });
+      }
+
+      const users = await this.taskService.getUsersByIds(ids);
+
+      const result = users.map((u) => ({
+        _id: u._id,
+        name: u.name,
+        email: u.email,
+        profileImage: u.profileImage,
+      }));
+
+      res.json({
+        success: true,
+        result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
 }
