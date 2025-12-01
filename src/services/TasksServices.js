@@ -148,4 +148,13 @@ export default class TasksService {
     }
     return user;
   }
+
+  async getUsersByIds(userIds) {
+    const users = await User.find(
+      { _id: { $in: userIds } },
+      'name email profileImage'
+    );
+
+    return users;
+  }
 }
