@@ -1,10 +1,10 @@
 import mongoose from 'mongoose';
 
 const sprintSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-  },
+  // name: {
+  //   type: String,
+  //   required: true,
+  // },
   key: {
     type: String,
     unique: true,
