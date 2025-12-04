@@ -32,6 +32,15 @@ export function setupSocketIo(server) {
   }
 }
 
-export function notify(projectId, message) {
-  io.to(projectId).emit('notification', message);
+export async function notify(projectId, message) {
+  await Notification.create({
+    projectId,
+    message,
+    createdAt: Date.now(),
+  });
+  io.to(projectId).emit('notification', {
+    projectId,
+    message,
+    timestamp: Date.now(),
+  });
 }
