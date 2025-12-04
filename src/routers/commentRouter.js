@@ -18,7 +18,6 @@ commentsRouter.get('/', commentsController.getCommentsByTasksId);
 commentsRouter.post(
   '/',
   validate(commentsCreateSchema),
-  checkExist,
   commentsController.createComments
 );
 commentsRouter.put(
