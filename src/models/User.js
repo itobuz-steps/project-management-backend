@@ -15,6 +15,8 @@ const userSchema = new mongoose.Schema({
     ],
     default: [],
   },
+  inviteStatus: { type: String, default: null }, //pending,joined
+  role: { type: String, default: null },
 });
 
 const User = mongoose.model('User', userSchema);

@@ -65,6 +65,7 @@ const tasksSchema = new mongoose.Schema(
     assignee: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
+      default: null,
     },
     storyPoint: {
       type: Number,
