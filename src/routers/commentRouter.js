@@ -18,7 +18,6 @@ commentsRouter.get('/', commentsController.getCommentsByTasksId);
 commentsRouter.post(
   '/',
   validate(commentsCreateSchema),
-  checkExist,
   commentsController.createComments
 );
 commentsRouter.put(
@@ -27,6 +26,6 @@ commentsRouter.put(
   checkExist,
   commentsController.updateComments
 );
-commentsRouter.delete('/:id', commentsController.deleteComments);
+commentsRouter.delete('/:id', checkExist, commentsController.deleteComments);
 
 export default commentsRouter;

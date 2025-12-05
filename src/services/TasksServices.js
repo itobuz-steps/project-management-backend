@@ -24,7 +24,7 @@ export default class TasksService {
     await newTask.save();
     await project.save();
 
-    return newTask;
+    return { newTask, userId: userId };
   }
 
   async getAllTasks(userId) {
@@ -118,7 +118,7 @@ export default class TasksService {
       new: true,
     });
 
-    return updatedTask;
+    return { updatedTask, userId: userId };
   }
 
   async deleteTask(userId, taskId) {

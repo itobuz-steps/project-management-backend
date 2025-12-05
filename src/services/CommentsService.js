@@ -77,7 +77,7 @@ export default class CommentsService {
       throw new Error('Unauthorized');
     }
 
-    const newComments = new Comments(comments);
+    const newComments = new Comments({ ...comments, author: userId });
 
     await newComments.save();
 
