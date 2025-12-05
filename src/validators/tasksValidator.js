@@ -31,7 +31,7 @@ export const tasksUpdateValidator = yup.object().shape({
   title: yup.string().trim().max(100, 'Title must be under 100 characters'),
   description: yup.string().trim().max(1000, 'Description too long'),
   type: yup.string().oneOf(['bug', 'feature', 'task'], 'Invalid type'),
-  status: yup.string().required().trim(),
+  status: yup.string().trim(),
   priority: yup.string().oneOf(['low', 'medium', 'high', 'critical']),
   tags: yup.array().of(yup.string().trim()),
   blocks: yup.array().of(yup.string().trim()),
