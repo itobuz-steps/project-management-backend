@@ -26,6 +26,6 @@ commentsRouter.put(
   checkExist,
   commentsController.updateComments
 );
-commentsRouter.delete('/:id', commentsController.deleteComments);
+commentsRouter.delete('/:id', checkExist, commentsController.deleteComments);
 
 export default commentsRouter;
