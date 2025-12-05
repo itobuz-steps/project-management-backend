@@ -45,6 +45,12 @@ const projectSchema = new mongoose.Schema(
       type: Number,
       default: 0,
       min: 0,
+    },
+    currentSprint: {
+      type: mongoose.Types.ObjectId,
+      ref: 'Sprint',
+      default: null,
+      trim: true,
     }
   },
   { timestamps: true }

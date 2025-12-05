@@ -19,7 +19,7 @@ const sprintSchema = new mongoose.Schema({
     ],
     default: [],
   },
-  dueDate: { type: Date, required: true },
+  dueDate: { type: Date },
   isCompleted: {
     type: Boolean,
     default: false,
@@ -32,7 +32,11 @@ const sprintSchema = new mongoose.Schema({
     type: mongoose.Types.ObjectId,
     ref: 'Project',
   },
-});
+},
+  {
+    timestamps: true,
+  }
+);
 
 const Sprint = mongoose.model('Sprint', sprintSchema);
 
