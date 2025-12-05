@@ -2,11 +2,10 @@ POST http://localhost:3001/invite/email
 Content-Type: application/json
 
 {
-    "email": "shaswatabiswas707@gmail.com",
-    "projectId": "69204bd2a443b1d1f9f72acb"
+    "email": "username@gmail.com",
+    "projectId": "6932a52b2fe9fc5fc8a8e4e9"
 }
-
 ###
-GET  http://localhost:3001/invite/join?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNoYXN3YXRhYmlzd2FzNzA3QGdtYWlsLmNvbSIsInByb2plY3RJZCI6IjY5MjA0YmQyYTQ0M2IxZDFmOWY3MmFjYiIsImlhdCI6MTc2MzcyOTEyMiwiZXhwIjoxNzYzODE1NTIyfQ.aG1-RVJY_unBSrf-N0WNFLAuLMqgMa1sCTB7Pfquiag
+GET  http://localhost:3001/invite/join?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXJuYW1lQGdtYWlsLmNvbSIsInByb2plY3RJZCI6IjY5MzJhNTJiMmZlOWZjNWZjOGE4ZTRlOSIsImlhdCI6MTc2NDkyOTQ3NCwiZXhwIjoxNzY1MDE1ODc0fQ.89Mq-wq9uHWhESylYSyW6ExYH4K8UR4Z5pMBC0JwftI
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTFlZjk2YzE2MTg5YjNlZTc4MTU1NGYiLCJpYXQiOjE3NjM3Mjg5MDcsImV4cCI6MTc2MzczMTkwN30.oEJYj6SBYIOZJY91nfdKdeSw0R3nYlBEi7HDa-hjB2A
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTMxNTFlZmQ2Nzc0M2VjZWI3NmFmM2QiLCJlbWFpbCI6InVzZXJuYW1lQGdtYWlsLmNvbSIsImlhdCI6MTc2NDkyOTQ1MiwiZXhwIjoxNzY0OTMyNDUyfQ.YNXBF5FfqQsdB4u0ARustEJAOgXANrTvzsV4oUljv60

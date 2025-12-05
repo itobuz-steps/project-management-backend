@@ -70,11 +70,14 @@ export default class AuthController {
         message: 'Login successful',
         accessToken: tokenGenerator(
           user._id,
+          user.email,
           config.JWT_ACCESS_KEY,
-          config.JWT_ACCESS_EXPIRATION
+          config.JWT_ACCESS_EXPIRATION,
+          { email: user.email }
         ),
         refreshToken: tokenGenerator(
           user._id,
+          user.email,
           config.JWT_REFRESH_KEY,
           config.JWT_REFRESH_EXPIRATION
         ),
