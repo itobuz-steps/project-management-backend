@@ -22,7 +22,7 @@ export const inviteUsers = async (req, res, next) => {
     expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
   });
 
-  console.log('invitation-token',token);
+  console.log('invitation-token', token);
 
   await sendInvitationMail(email, token);
 
@@ -45,12 +45,6 @@ export const acceptUsersInvite = async (req, res, next) => {
     const { email: inviteEmail, projectId } = decodedInvite;
     console.log(projectId);
     const authToken = req.header('Authorization')?.replace('Bearer', '').trim();
-
-    if (!authToken) { // so when there is nt token we can make user go to login 
-      return res.redirect(
-        `/login?redirectTo=${encodeURIComponent(req.originalUrl)}`
-      );
-    }
 
     const decodedAuth = jwt.verify(authToken, config.JWT_ACCESS_KEY);
     const loggedInEmail = decodedAuth.email;
@@ -81,11 +75,6 @@ export const acceptUsersInvite = async (req, res, next) => {
         success: false,
         message: 'Project not found',
       });
-    }
-
-    if (!user.projects.includes(projectId)) {
-      user.projects.push(projectId);
-      await user.save();
     }
 
     const memberExists = project.members.some(
