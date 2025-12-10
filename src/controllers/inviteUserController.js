@@ -9,9 +9,15 @@ export const inviteUsers = async (req, res, next) => {
   const email = req.body.email;
   const projectId = req.body.projectId;
 
+  const project = await Project.findById(projectId);
   const user = await User.findOne({ email });
 
-  if (user?.projects?.includes(projectId)) {
+  const userAlreadyInProject = await Project.findOne({
+    projectId,
+    'members.user': user._id,
+  });
+
+  if (userAlreadyInProject) {
     return res.status(400).json({
       success: false,
       message: 'User is already invited to this project',
@@ -21,8 +27,6 @@ export const inviteUsers = async (req, res, next) => {
   const token = jwt.sign({ email, projectId }, config.INVITE_USER_TOKEN_KEY, {
     expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
   });
-
-  console.log('invitation-token', token);
 
   await sendInvitationMail(email, token);
 
@@ -43,17 +47,9 @@ export const acceptUsersInvite = async (req, res, next) => {
   try {
     const decodedInvite = jwt.verify(token, config.INVITE_USER_TOKEN_KEY);
     const { email: inviteEmail, projectId } = decodedInvite;
-    console.log(projectId);
-    const authToken = req.header('Authorization')?.replace('Bearer', '').trim();
 
-    const decodedAuth = jwt.verify(authToken, config.JWT_ACCESS_KEY);
-    const loggedInEmail = decodedAuth.email;
-    const loggedInUserId = decodedAuth.userId;
-
-    console.log('Invite Email:', inviteEmail);
-    console.log('logged-in User Id:', loggedInUserId);
-    console.log('Logged-in Email:', loggedInEmail);
-    console.log('Are they equal?', inviteEmail === loggedInEmail);
+    const loggedInEmail = req.user.email;
+    const loggedInUserId = req.user._id;
 
     if (loggedInEmail !== inviteEmail) {
       return res.status(403).json({

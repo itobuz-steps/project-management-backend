@@ -124,16 +124,18 @@ export default class AuthController {
     try {
       const newAccessToken = tokenGenerator(
         req.user._id,
+        req.user.email,
         config.JWT_ACCESS_KEY,
         config.JWT_ACCESS_EXPIRATION
       );
       const newRefreshToken = tokenGenerator(
         req.user._id,
+        req.user.email,
         config.JWT_REFRESH_KEY,
         config.JWT_REFRESH_EXPIRATION
       );
 
-      console.log(newAccessToken, '\n', newRefreshToken);
+      console.log({ newAccessToken, newRefreshToken });
 
       res.json({
         success: true,
