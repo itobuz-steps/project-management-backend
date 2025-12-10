@@ -79,7 +79,7 @@ class SprintService {
   }
 
   async createSprint(userId, sprint) {
-    const project = await Project.find({
+    const project = await Project.findOne({
       _id: sprint.projectId,
       'members.user': userId,
     });
@@ -90,10 +90,10 @@ class SprintService {
 
     const newSprint = new Sprint({
       ...sprint,
-      key: project.prefix + '-' + (project.lastKey + 1),
+      key: project.prefix + '-' + (project.sprintCount + 1),
     });
 
-    project.lastKey = project.lastKey + 1;
+    project.sprintCount += 1;
 
     await newSprint.save();
     await project.save();
