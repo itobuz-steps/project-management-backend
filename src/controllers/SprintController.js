@@ -62,6 +62,44 @@ export default class SprintController {
     }
   };
 
+  addTasksIntoSprint = async (req, res, next) => {
+    try {
+      const sprint = await this.sprintService.addTasksIntoSprint(
+        req.user._id,
+        req.params.id,
+        req.body.tasks
+      );
+
+      res.json({
+        success: true,
+        result: sprint,
+        message: 'tasks added into sprint successfully',
+      });
+    } catch (error) {
+      res.status(400);
+      next(error);
+    }
+  };
+
+  removeTasksFromSprint = async (req, res, next) => {
+    try {
+      const sprint = await this.sprintService.removeTasksFromSprint(
+        req.user._id,
+        req.params.id,
+        req.body.tasks
+      );
+
+      res.json({
+        success: true,
+        result: sprint,
+        message: 'sprint tasks updated successfully',
+      });
+    } catch (error) {
+      res.status(400);
+      next(error);
+    }
+  };
+
   deleteSprint = async (req, res, next) => {
     try {
       const sprint = await this.sprintService.deleteSprint(
