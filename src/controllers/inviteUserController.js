@@ -5,6 +5,7 @@ import User from '../models/User.js';
 import { config } from '../config/config.js';
 
 export const inviteUsers = async (req, res, next) => {
+  console.log(req);
   const email = req.body.email;
   const projectId = req.body.projectId;
 
@@ -21,7 +22,8 @@ export const inviteUsers = async (req, res, next) => {
     expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
   });
 
-  console.log(token);
+  console.log('invitation-token', token);
+
   await sendInvitationMail(email, token);
 
   return res.status(200).json({
@@ -44,25 +46,20 @@ export const acceptUsersInvite = async (req, res, next) => {
     console.log(projectId);
     const authToken = req.header('Authorization')?.replace('Bearer', '').trim();
 
-    if (!authToken) {
-      return res.redirect(
-        `/login?redirectTo=${encodeURIComponent(req.originalUrl)}`
-      );
-    }
-
     const decodedAuth = jwt.verify(authToken, config.JWT_ACCESS_KEY);
     const loggedInEmail = decodedAuth.email;
     const loggedInUserId = decodedAuth.userId;
 
     console.log('Invite Email:', inviteEmail);
+    console.log('logged-in User Id:', loggedInUserId);
     console.log('Logged-in Email:', loggedInEmail);
     console.log('Are they equal?', inviteEmail === loggedInEmail);
 
-    // if (loggedInEmail !== inviteEmail) {
-    //   return res.status(403).json({
-    //     message: 'You must log in using the invited email address',
-    //   });
-    // }
+    if (loggedInEmail !== inviteEmail) {
+      return res.status(403).json({
+        message: 'You must log in using the invited email address',
+      });
+    }
 
     const user = await User.findById(loggedInUserId);
     if (!user) {
@@ -80,15 +77,17 @@ export const acceptUsersInvite = async (req, res, next) => {
       });
     }
 
-    if (!user.projects.includes(projectId)) {
-      user.projects.push(projectId);
-      await user.save();
-    }
+    const memberExists = project.members.some(
+      (m) => String(m.user) === String(user._id)
+    );
 
-    // if (!project.members.some((m) => String(m.user) === String(user._id))) {
-    //   project.members.push({ user: user._id });
-    //   await project.save();
-    // }
+    if (!memberExists) {
+      project.members.push({
+        user: user._id,
+        role: 'member',
+      });
+      await project.save();
+    }
 
     return res.json({
       success: true,

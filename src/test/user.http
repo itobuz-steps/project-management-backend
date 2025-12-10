@@ -21,7 +21,7 @@ post http://localhost:3001/auth/login
 Content-Type: application/json
 
 {
-    "email":"shaswatabiswas707@gmail.com",
+    "email":"username@gmail.com",
     "password":"123456"
 }
 
