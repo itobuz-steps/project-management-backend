@@ -26,6 +26,18 @@ sprintRouter.put(
   checkExist(Sprint),
   sprintController.updateSprint
 );
+sprintRouter.patch(
+  '/:id/addTasks',
+  validate(sprintUpdateValidator),
+  checkExist(Sprint),
+  sprintController.addTasksIntoSprint
+);
+sprintRouter.patch(
+  '/:id/removeTasks',
+  validate(sprintUpdateValidator),
+  checkExist(Sprint),
+  sprintController.removeTasksFromSprint
+);
 sprintRouter.delete('/:id', checkExist(Sprint), sprintController.deleteSprint);
 
 export default sprintRouter;
