@@ -13,7 +13,7 @@ export const inviteUsers = async (req, res, next) => {
   const user = await User.findOne({ email });
 
   const userAlreadyInProject = await Project.findOne({
-    projectId,
+    _id: projectId,
     'members.user': user._id,
   });
 
