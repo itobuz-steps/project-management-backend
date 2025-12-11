@@ -65,6 +65,8 @@ export default class CommentsController {
 
   createComments = async (req, res, next) => {
     try {
+      console.log(req.file.filename);
+      req.body.attachment = req.file.filename;
       const comments = await this.commentsService.createComments(
         req.user._id,
         req.body

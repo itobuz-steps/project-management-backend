@@ -18,10 +18,7 @@ const commentsSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
-    attachment: {
-      type: [String],
-      default: [],
-    },
+    attachment: { type: String, default: null },
   },
   { timestamps: true }
 );
