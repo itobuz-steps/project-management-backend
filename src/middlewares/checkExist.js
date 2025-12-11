@@ -12,7 +12,7 @@ export default function checkExist(model) {
 
       if (!result) {
         res.status(404);
-        throw new Error('ID not found');
+        throw new Error('ID not found' + ' ' + req.originalUrl);
       }
 
       next();

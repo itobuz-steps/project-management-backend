@@ -98,7 +98,7 @@ class SprintService {
 
     const updatedSprint = await Sprint.updateOne(
       { _id: sprintId },
-      { $pop: { tasks: sprintTasks } },
+      { $pull: { tasks: sprintTasks } },
       {
         new: true,
       }
@@ -136,7 +136,7 @@ class SprintService {
 
     const newSprint = new Sprint({
       ...sprint,
-      key: project.prefix + '-' + (project.sprintCount + 1),
+      key: project.prefix + '-' + 'sprint' + '-' + (project.sprintCount + 1),
     });
 
     project.sprintCount += 1;

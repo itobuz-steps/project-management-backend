@@ -8,5 +8,5 @@ export async function lazyLoading(req, res) {
     .skip({ offset })
     .limit({ limit });
 
-  res.json(Notification);
+  res.json(notification);
 }
