@@ -8,6 +8,7 @@ import {
 import CommentsService from '../services/CommentsService.js';
 import CommentsController from '../controllers/CommentsController.js';
 import validate from '../middlewares/validate.js';
+import Comments from '../models/Comments.js';
 
 const commentsRouter = express.Router();
 
@@ -23,9 +24,13 @@ commentsRouter.post(
 commentsRouter.put(
   '/:id',
   validate(commentUpdateSchema),
-  checkExist,
+  checkExist(Comments),
   commentsController.updateComments
 );
-commentsRouter.delete('/:id', checkExist, commentsController.deleteComments);
+commentsRouter.delete(
+  '/:id',
+  checkExist(Comments),
+  commentsController.deleteComments
+);
 
 export default commentsRouter;
