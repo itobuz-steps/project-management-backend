@@ -5,38 +5,44 @@ import User from '../models/User.js';
 import { config } from '../config/config.js';
 
 export const inviteUsers = async (req, res, next) => {
-  console.log(req);
-  const email = req.body.email;
-  const projectId = req.body.projectId;
+  try {
+    console.log(req);
+    const email = req.body.email;
+    const projectId = req.body.projectId;
 
-  const project = await Project.findById(projectId);
-  const user = await User.findOne({ email });
+    const project = await Project.findById(projectId);
+    const user = await User.findOne({ email });
 
-  const userAlreadyInProject = await Project.findOne({
-    _id: project._id,
-    'members.user': user._id,
-  });
-
-  if (userAlreadyInProject) {
-    return res.status(400).json({
-      success: false,
-      message: 'User is already invited to this project',
+    const userAlreadyInProject = await Project.findOne({
+      _id: project._id,
+      'members.user': user._id,
     });
+
+    if (userAlreadyInProject) {
+      return res.status(400).json({
+        success: false,
+        message: 'User is already invited to this project',
+      });
+    }
+
+    const token = jwt.sign({ email, projectId }, config.INVITE_USER_TOKEN_KEY, {
+      expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
+    });
+
+    await sendInvitationMail(email, token);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Invite email sent successfully',
+    });
+  } catch (error) {
+    res.status(400);
+    next(error);
   }
 
-  const token = jwt.sign({ email, projectId }, config.INVITE_USER_TOKEN_KEY, {
-    expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
-  });
-
-  await sendInvitationMail(email, token);
-
-  return res.status(200).json({
-    success: true,
-    message: 'Invite email sent successfully',
-  });
 };
 
-export const acceptUsersInvite = async (req, res, next) => {
+export const acceptUsersInvite = async (req, res, _next) => {
   console.log(req.query);
   const { token } = req.query;
 
@@ -50,6 +56,8 @@ export const acceptUsersInvite = async (req, res, next) => {
 
     const loggedInEmail = req.user.email;
     const loggedInUserId = req.user._id;
+
+    console.log({ loggedInEmail, loggedInUserId, });
 
     if (loggedInEmail !== inviteEmail) {
       return res.status(403).json({
@@ -92,7 +100,7 @@ export const acceptUsersInvite = async (req, res, next) => {
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: 'Invalid or expired invite token',
+      message: error.message || 'Invalid or expired invite token',
     });
   }
 };

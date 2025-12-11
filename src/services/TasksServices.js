@@ -1,4 +1,5 @@
 import Project from '../models/Project.js';
+import Sprint from '../models/Sprint.js';
 import Tasks from '../models/Tasks.js';
 import User from '../models/User.js';
 
@@ -136,6 +137,10 @@ export default class TasksService {
     const deletedTask = await Tasks.findByIdAndDelete(taskId, {
       new: true,
     });
+
+    const sprintWithDeletedTask = await Sprint.findOne({ tasks: taskId });
+    console.log(sprintWithDeletedTask);
+    await Sprint.findByIdAndUpdate(sprintWithDeletedTask?._id, { $pull: { tasks: taskId } });
 
     return deletedTask;
   }
