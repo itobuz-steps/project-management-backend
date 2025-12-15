@@ -36,7 +36,7 @@ sprintRouter.patch(
   '/:id/removeTasks',
   validate(sprintUpdateValidator),
   checkExist(Sprint),
-  sprintController.removeTasksFromSprint
+  sprintController.removeTaskFromSprint
 );
 sprintRouter.delete('/:id', checkExist(Sprint), sprintController.deleteSprint);
 

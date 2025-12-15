@@ -84,7 +84,7 @@ class SprintService {
     return updatedSprint;
   }
 
-  async removeTasksFromSprint(userId, sprintId, sprintTasks) {
+  async removeTaskFromSprint(userId, sprintId, taskId) {
     const sprint = await Sprint.findById(sprintId);
 
     const project = await Project.find({
@@ -96,9 +96,9 @@ class SprintService {
       throw new Error('Unauthorized');
     }
 
-    const updatedSprint = await Sprint.updateOne(
-      { _id: sprintId },
-      { $pull: { tasks: sprintTasks } },
+    const updatedSprint = await Sprint.findByIdAndUpdate(
+      sprintId,
+      { $pull: { tasks: taskId } },
       {
         new: true,
       }

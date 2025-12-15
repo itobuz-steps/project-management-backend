@@ -81,12 +81,12 @@ export default class SprintController {
     }
   };
 
-  removeTasksFromSprint = async (req, res, next) => {
+  removeTaskFromSprint = async (req, res, next) => {
     try {
-      const sprint = await this.sprintService.removeTasksFromSprint(
+      const sprint = await this.sprintService.removeTaskFromSprint(
         req.user._id,
         req.params.id,
-        req.body.tasks
+        req.body.task
       );
 
       res.json({
