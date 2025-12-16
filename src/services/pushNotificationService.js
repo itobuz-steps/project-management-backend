@@ -1,6 +1,13 @@
 import Project from '../models/Project';
-import pushNotificationService from './webPushService';
+import webPushNotification from './webPushService';
 
-async function sendPushNotification(projectId,payload) {
-    
+async function pushNotification(projectId, payload) { // this can break
+  const project = await Project.findById(projectId);
+  if (project && project.members) {
+    project.members.subscription.forEach((subscription) => {
+      webPushNotification(subscription, payload);
+    });
+  }
 }
+
+export default pushNotification;

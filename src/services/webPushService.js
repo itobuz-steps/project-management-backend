@@ -7,7 +7,7 @@ webPush.setVapidDetails(
   config.privateKey
 );
 
-const pushNotificationService = async (subscription, payload) => {
+const webPushNotification = async (subscription, payload) => {
   try {
     await webPush.sendNotification(subscription, JSON.stringify(payload));
   } catch (error) {
@@ -15,4 +15,4 @@ const pushNotificationService = async (subscription, payload) => {
   }
 };
 
-export default pushNotificationService;
+export default webPushNotification;
