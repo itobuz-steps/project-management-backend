@@ -1,10 +1,10 @@
 import webPush from 'web-push';
-import config from '../config/config.js';
+import { config } from '../config/config.js';
 
 webPush.setVapidDetails(
   'mailto:shaswatabiswas707@gmail.com',
-  config.publicKey,
-  config.privateKey
+  config.PUBLIC_KEY,
+  config.PRIVATE_KEY
 );
 
 const webPushNotification = async (subscription, payload) => {

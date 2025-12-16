@@ -13,6 +13,7 @@ import commentsRouter from './routers/commentRouter.js';
 import inviteRouter from './routers/inviteRouter.js';
 import { createServer } from 'node:http';
 import { setupSocketIo } from './services/notificationService.js';
+import notificationRouter from './routers/notificationRouter.js';
 
 connectDB();
 
@@ -35,6 +36,7 @@ app.use('/project', isAuthenticated, projectRouter);
 app.use('/sprint', isAuthenticated, sprintRouter);
 app.use('/comments', isAuthenticated, commentsRouter);
 app.use('/invite', inviteRouter);
+app.use('/notification', notificationRouter);
 
 app.use((req, res) => {
   res.status(404).json({

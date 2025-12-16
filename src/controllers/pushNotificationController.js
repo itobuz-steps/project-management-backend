@@ -1,6 +1,6 @@
-import pushNotification from '../services/pushNotificationService';
+import pushNotification from '../services/pushNotificationService.js';
 
-async function sendPushNotification(req, res, next) {
+async function sendPushNotification(req, res,next) {
   try {
     const { projectId, title, body } = req.body;
     const payload = { title, body };
