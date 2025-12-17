@@ -171,4 +171,25 @@ export default class TasksService {
 
     return users;
   }
+
+  async addTasksIntoSubtasks(userId, taskId, subtask) {
+    const task = await Tasks.findById(taskId);
+
+    const project = await Project.find({
+      _id: task.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const addSubtasks = await Tasks.updateOne(
+      { _id: taskId },
+      { $push: { subTask: subtask } },
+      { new: true }
+    );
+
+    return addSubtasks;
+  }
 }
