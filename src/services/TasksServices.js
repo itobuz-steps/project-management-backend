@@ -192,4 +192,25 @@ export default class TasksService {
 
     return addSubtasks;
   }
+
+  async removeSubtask(userId, taskId, subtaskId) {
+    const task = await Tasks.findById(taskId);
+
+    const project = await Project.find({
+      _id: task.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const updatedSubtasks = await Tasks.findByIdAndUpdate(
+      taskId,
+      { $pull: { subTask: subtaskId } },
+      { new: true }
+    );
+
+    return updatedSubtasks;
+  }
 }
