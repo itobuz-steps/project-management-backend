@@ -29,25 +29,33 @@ const taskService = new TasksService();
 const taskController = new TaskController(taskService);
 
 taskRouter.get('/users/batch', taskController.getMultipleUsers);
-
 taskRouter.get('/', taskController.getAllTasks);
 taskRouter.get('/user/:id', taskController.getUserDetailsById);
 taskRouter.get('/:id', checkExist(Tasks), taskController.getTaskById);
-
 taskRouter.post(
   '/',
   upload.array('attachments', 5),
   validate(tasksCreateValidator),
   taskController.createTask
 );
-
 taskRouter.put(
   '/:id',
   validate(tasksUpdateValidator),
   checkExist(Tasks),
   taskController.updateTask
 );
-
 taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
+taskRouter.put(
+  '/:id',
+  validate(tasksUpdateValidator),
+  checkExist(Tasks),
+  taskController.addTaskIntoSubtask
+);
+taskRouter.delete(
+  '/:id',
+  validate(tasksUpdateValidator),
+  checkExist(Tasks),
+  taskController.removeSubtask
+);
 
 export default taskRouter;

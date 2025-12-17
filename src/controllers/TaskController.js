@@ -145,4 +145,43 @@ export default class TaskController {
       next(error);
     }
   };
+
+  addTaskIntoSubtask = async (req, res, next) => {
+    try {
+      const task = await this.taskService.addTaskIntoSubtask(
+        req.user._id,
+        req.params.id,
+        req.body
+      );
+
+      res.json({
+        success: true,
+        result: task,
+        message: 'subtask added successfully',
+      });
+    } catch (error) {
+      res.status(400);
+      next(error);
+    }
+  };
+
+  removeSubtask = async (req, res, next) => {
+    try {
+      const { id } = req.params;
+      const task = await this.taskService.removeSubtask(
+        req.user._id,
+        req.params.id,
+        id
+      );
+
+      res.json({
+        success: true,
+        result: task,
+        message: 'subtasks removed successfully',
+      });
+    } catch (err) {
+      res.status(400);
+      next(err);
+    }
+  };
 }
