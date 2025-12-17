@@ -83,6 +83,13 @@ export default class TasksService {
 
     query.projectId = projectId;
 
+    const subTaskIds = await Tasks.distinct('subTask', {
+      projectId,
+    });
+
+    if (subTaskIds.length) {
+      query._id = { $nin: subTaskIds };
+    }
     const tasks = await Tasks.find(query);
 
     return tasks;
@@ -140,7 +147,9 @@ export default class TasksService {
 
     const sprintWithDeletedTask = await Sprint.findOne({ tasks: taskId });
     console.log(sprintWithDeletedTask);
-    await Sprint.findByIdAndUpdate(sprintWithDeletedTask?._id, { $pull: { tasks: taskId } });
+    await Sprint.findByIdAndUpdate(sprintWithDeletedTask?._id, {
+      $pull: { tasks: taskId },
+    });
 
     return deletedTask;
   }
