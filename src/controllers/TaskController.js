@@ -117,6 +117,7 @@ export default class TaskController {
       next(new Error('Task by given id does not exist'));
     }
   };
+
   getMultipleUsers = async (req, res, next) => {
     try {
       const ids = req.query.ids?.split(',');
@@ -146,42 +147,20 @@ export default class TaskController {
     }
   };
 
-  addTaskIntoSubtask = async (req, res, next) => {
+  taskOfProjectId = async (req, res, next) => {
     try {
-      const task = await this.taskService.addTaskIntoSubtask(
+      const task = await this.taskService.taskOfProjectId(
         req.user._id,
-        req.params.id,
-        req.body
+        req.params.id
       );
 
       res.json({
         success: true,
         result: task,
-        message: 'subtask added successfully',
       });
     } catch (error) {
       res.status(400);
       next(error);
-    }
-  };
-
-  removeSubtask = async (req, res, next) => {
-    try {
-      const { id } = req.params;
-      const task = await this.taskService.removeSubtask(
-        req.user._id,
-        req.params.id,
-        id
-      );
-
-      res.json({
-        success: true,
-        result: task,
-        message: 'subtasks removed successfully',
-      });
-    } catch (err) {
-      res.status(400);
-      next(err);
     }
   };
 }

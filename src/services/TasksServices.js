@@ -172,11 +172,9 @@ export default class TasksService {
     return users;
   }
 
-  async addTasksIntoSubtasks(userId, taskId, subtask) {
-    const task = await Tasks.findById(taskId);
-
+  async taskOfProjectId(userId, projectId) {
     const project = await Project.find({
-      _id: task.projectId,
+      _id: projectId,
       'members.user': userId,
     });
 
@@ -184,33 +182,7 @@ export default class TasksService {
       throw new Error('Unauthorized');
     }
 
-    const addSubtasks = await Tasks.updateOne(
-      { _id: taskId },
-      { $push: { subTask: subtask } },
-      { new: true }
-    );
-
-    return addSubtasks;
-  }
-
-  async removeSubtask(userId, taskId, subtaskId) {
-    const task = await Tasks.findById(taskId);
-
-    const project = await Project.find({
-      _id: task.projectId,
-      'members.user': userId,
-    });
-
-    if (!project) {
-      throw new Error('Unauthorized');
-    }
-
-    const updatedSubtasks = await Tasks.findByIdAndUpdate(
-      taskId,
-      { $pull: { subTask: subtaskId } },
-      { new: true }
-    );
-
-    return updatedSubtasks;
+    const tasks = await Tasks.find({ projectId: projectId });
+    return tasks;
   }
 }

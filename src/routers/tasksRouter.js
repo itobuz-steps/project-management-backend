@@ -45,17 +45,6 @@ taskRouter.put(
   taskController.updateTask
 );
 taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
-taskRouter.put(
-  '/:id',
-  validate(tasksUpdateValidator),
-  checkExist(Tasks),
-  taskController.addTaskIntoSubtask
-);
-taskRouter.delete(
-  '/:id',
-  validate(tasksUpdateValidator),
-  checkExist(Tasks),
-  taskController.removeSubtask
-);
+taskRouter.get('/projectId/:id', taskController.taskOfProjectId);
 
 export default taskRouter;
