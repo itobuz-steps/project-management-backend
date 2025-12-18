@@ -21,10 +21,19 @@ export async function saveSubscription(req, res, next) {
     const user = await User.findOne({ email });
 
     if (user) {
-      const newSubscription = new Subscription(subscription);
-      user.subscription = newSubscription._id;
-      await newSubscription.save();
-      await user.save();
+      const savedSubscription = await Subscription.findOneAndUpdate(
+        { endpoint: subscription.endpoint },
+        { $set: subscription },
+        {
+          new: true,
+          upsert: true,
+          setDefaultsOnInsert: true,
+        }
+      );
+
+      await User.findByIdAndUpdate(user._id, {
+        subscription: savedSubscription._id,
+      });
     }
   } catch (error) {
     next(error);

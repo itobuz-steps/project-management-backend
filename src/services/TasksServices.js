@@ -2,7 +2,7 @@ import Project from '../models/Project.js';
 import Sprint from '../models/Sprint.js';
 import Tasks from '../models/Tasks.js';
 import User from '../models/User.js';
-
+import { sendPushNotification } from '../controllers/pushNotificationController.js';
 export default class TasksService {
   async createTask(userId, task) {
     const project = await Project.findOne({
@@ -119,6 +119,13 @@ export default class TasksService {
       new: true,
     });
 
+    const payload = {
+      title: 'Task Updated',
+      message: `Task "${updatedTask.title}" has been updated.`,
+    };
+
+    await sendPushNotification(updatedTask.projectId, payload);
+
     return { updatedTask, userId: userId };
   }
 
@@ -140,7 +147,9 @@ export default class TasksService {
 
     const sprintWithDeletedTask = await Sprint.findOne({ tasks: taskId });
     console.log(sprintWithDeletedTask);
-    await Sprint.findByIdAndUpdate(sprintWithDeletedTask?._id, { $pull: { tasks: taskId } });
+    await Sprint.findByIdAndUpdate(sprintWithDeletedTask?._id, {
+      $pull: { tasks: taskId },
+    });
 
     return deletedTask;
   }
