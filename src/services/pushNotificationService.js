@@ -1,4 +1,5 @@
 import Project from '../models/Project.js';
+import Subscription from '../models/SubscriptionModel.js';
 import webPushNotification from './webPushService.js';
 
 async function pushNotification(projectId, payload) {
@@ -6,8 +7,6 @@ async function pushNotification(projectId, payload) {
     path: 'members.user',
     select: 'subscription',
   });
-
-  console.log(project.members[0]);
 
   if (!project) {
     return;
@@ -18,9 +17,13 @@ async function pushNotification(projectId, payload) {
       continue;
     }
 
-    for (const subscription of member.user.subscription) {
-      webPushNotification(subscription, payload);
-    }
+    const subscription = await Subscription.findOne({
+      _id: member.user.subscription,
+    });
+
+    console.log(subscription);
+
+    webPushNotification(subscription, payload);
   }
 }
 

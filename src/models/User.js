@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema({
     ],
     default: [],
   },
-  subscription: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Subscription' }],
+  subscription: { type: mongoose.Schema.Types.ObjectId, ref: 'Subscription' },
   preferences: {
     type: Boolean,
     default: true,

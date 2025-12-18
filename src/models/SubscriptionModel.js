@@ -2,10 +2,10 @@ import mongoose from 'mongoose';
 
 const subscriptionSchema = new mongoose.Schema({
   projectId: {
-    type: mongoose.ref.ObjectId,
+    type: mongoose.Types.ObjectId,
     ref: 'Project',
   },
-  endpoints: 'String',
+  endpoint: String,
   keys: {
     p256dh: String,
     auth: String,
