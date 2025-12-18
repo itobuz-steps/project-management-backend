@@ -117,6 +117,7 @@ export default class TaskController {
       next(new Error('Task by given id does not exist'));
     }
   };
+
   getMultipleUsers = async (req, res, next) => {
     try {
       const ids = req.query.ids?.split(',');
