@@ -15,7 +15,11 @@ const userSchema = new mongoose.Schema({
     ],
     default: [],
   },
-  inviteStatus: { type: String, default: null }, //pending,joined //useless
+  subscription: { type: mongoose.Schema.Types.ObjectId, ref: 'Subscription' },
+  preferences: {
+    type: Boolean,
+    default: true,
+  },
   role: { type: String, default: 'admin' },
 });
 

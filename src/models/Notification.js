@@ -1,0 +1,31 @@
+import mongoose from 'mongoose';
+
+const notificationSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: String,
+      required: true,
+    },
+    projectId: {
+      type: String,
+    },
+    title: {
+      type: String,
+      default: 'Notification',
+    },
+    message: {
+      type: String,
+    },
+    avatar: {
+      type: String,
+    },
+    unread: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  { timestamps: true }
+);
+
+const Notification = mongoose.model('Notification', notificationSchema);
+export default Notification;

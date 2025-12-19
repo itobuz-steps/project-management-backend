@@ -2,7 +2,7 @@ import Project from '../models/Project.js';
 import Sprint from '../models/Sprint.js';
 import Tasks from '../models/Tasks.js';
 import User from '../models/User.js';
-
+import { pushNotificationToUser } from '../services/pushNotificationService.js';
 export default class TasksService {
   async createTask(userId, task) {
     const project = await Project.findOne({
@@ -112,6 +112,7 @@ export default class TasksService {
 
   async updateTask(userId, taskId, taskUpdate = {}) {
     const task = await Tasks.findById(taskId);
+    const user = await User.findById(userId);
 
     const project = await Project.find({
       _id: task.projectId,
@@ -125,6 +126,14 @@ export default class TasksService {
     const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
       new: true,
     });
+
+    const payload = {
+      title: `Task "${updatedTask.title}" has been updated by <span style="background-color:var(--color-primary-600)">${user.name}</span>`,
+      message: 'Task Updated',
+      projectId: task.projectId,
+    };
+
+    await pushNotificationToUser(userId, payload);
 
     return { updatedTask, userId: userId };
   }
@@ -150,6 +159,12 @@ export default class TasksService {
     await Sprint.findByIdAndUpdate(sprintWithDeletedTask?._id, {
       $pull: { tasks: taskId },
     });
+
+    const payload = {
+      title: `Task "${task.key}" has been deleted by ${userId}`,
+    };
+
+    await pushNotificationToUser(userId, payload);
 
     return deletedTask;
   }

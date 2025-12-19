@@ -27,4 +27,6 @@ export const config = {
   MAIL_SENDER: process.env.MAIL_SENDER,
   APP_PASSWORD: process.env.APP_PASSWORD,
   OTP_EXPIRATION: process.env.OTP_EXPIRATION || 5,
+  PUBLIC_KEY:process.env.PUBLIC_KEY,
+  PRIVATE_KEY:process.env.PRIVATE_KEY
 };

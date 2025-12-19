@@ -1,0 +1,61 @@
+import Subscription from '../models/SubscriptionModel.js';
+import User from '../models/User.js';
+import Notification from '../models/Notification.js';
+// import notificationRouter from '../routers/notificationRouter.js';
+
+export async function saveSubscription(req, res, next) {
+  try {
+    const { email, subscription } = req.body;
+
+    console.log('subscription object', subscription);
+
+    const user = await User.findOne({ email });
+
+    if (user) {
+      const savedSubscription = await Subscription.findOneAndUpdate(
+        { endpoint: subscription.endpoint },
+        { $set: subscription },
+        {
+          new: true,
+          upsert: true,
+          setDefaultsOnInsert: true,
+        }
+      );
+
+      await User.findByIdAndUpdate(user._id, {
+        subscription: savedSubscription._id,
+      });
+    }
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getAllNotificationsByProject(req, res, next) {
+  try {
+    const { projectId } = req.params;
+    const notifications = await Notification.find(projectId);
+
+    console.log('All Notifications', notifications);
+
+    res.status(200).json({
+      success: true,
+      result: notifications,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function deleteNotification(req, res, next) {
+  try {
+    const { notificationId } = req.params;
+    await Notification.deleteOne(notificationId);
+
+    res.status(200).json({ success: true, message: 'deleted successfully' });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// export async function markAsAllSeen() {}
