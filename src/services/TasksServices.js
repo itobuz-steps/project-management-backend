@@ -83,6 +83,13 @@ export default class TasksService {
 
     query.projectId = projectId;
 
+    const subTaskIds = await Tasks.distinct('subTask', {
+      projectId,
+    });
+
+    if (subTaskIds.length) {
+      query._id = { $nin: subTaskIds };
+    }
     const tasks = await Tasks.find(query);
 
     return tasks;
@@ -178,5 +185,19 @@ export default class TasksService {
     );
 
     return users;
+  }
+
+  async taskOfProjectId(userId, projectId) {
+    const project = await Project.find({
+      _id: projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const tasks = await Tasks.find({ projectId: projectId });
+    return tasks;
   }
 }

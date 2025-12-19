@@ -117,6 +117,7 @@ export default class TaskController {
       next(new Error('Task by given id does not exist'));
     }
   };
+
   getMultipleUsers = async (req, res, next) => {
     try {
       const ids = req.query.ids?.split(',');
@@ -142,6 +143,23 @@ export default class TaskController {
         result,
       });
     } catch (error) {
+      next(error);
+    }
+  };
+
+  taskOfProjectId = async (req, res, next) => {
+    try {
+      const task = await this.taskService.taskOfProjectId(
+        req.user._id,
+        req.params.id
+      );
+
+      res.json({
+        success: true,
+        result: task,
+      });
+    } catch (error) {
+      res.status(400);
       next(error);
     }
   };
