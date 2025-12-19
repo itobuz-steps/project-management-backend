@@ -1,15 +1,27 @@
 import mongoose from 'mongoose';
 
-const notificationSchema = mongoose.Schema(
+const notificationSchema = new mongoose.Schema(
   {
     userId: {
       type: String,
+      required: true,
     },
     projectId: {
       type: String,
     },
-    messgae: {
+    title: {
       type: String,
+      default: 'Notification',
+    },
+    message: {
+      type: String,
+    },
+    avatar: {
+      type: String,
+    },
+    unread: {
+      type: Boolean,
+      default: true,
     },
   },
   { timestamps: true }

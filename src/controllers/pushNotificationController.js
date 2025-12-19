@@ -1,16 +1,7 @@
 import Subscription from '../models/SubscriptionModel.js';
 import User from '../models/User.js';
-import pushNotification from '../services/pushNotificationService.js';
-
-//this is browser sending the push notifictin to the service workder
-export async function sendPushNotification(projectId, payload = {}) {
-  try {
-    await pushNotification(projectId, payload);
-  } catch (error) {
-    console.error(error);
-    // next(error);
-  }
-}
+import Notification from '../models/Notification.js';
+// import notificationRouter from '../routers/notificationRouter.js';
 
 export async function saveSubscription(req, res, next) {
   try {
@@ -39,3 +30,32 @@ export async function saveSubscription(req, res, next) {
     next(error);
   }
 }
+
+export async function getAllNotificationsByProject(req, res, next) {
+  try {
+    const { projectId } = req.params;
+    const notifications = await Notification.find(projectId);
+
+    console.log('All Notifications', notifications);
+
+    res.status(200).json({
+      success: true,
+      result: notifications,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function deleteNotification(req, res, next) {
+  try {
+    const { notificationId } = req.params;
+    await Notification.deleteOne(notificationId);
+
+    res.status(200).json({ success: true, message: 'deleted successfully' });
+  } catch (error) {
+    next(error);
+  }
+}
+
+// export async function markAsAllSeen() {}
