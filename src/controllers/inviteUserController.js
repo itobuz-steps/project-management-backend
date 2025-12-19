@@ -13,18 +13,16 @@ export const inviteUsers = async (req, res, next) => {
     const project = await Project.findById(projectId);
     const user = await User.findOne({ email });
 
-    const userAlreadyInProject = await Project.findOne({
-      _id: project._id,
-      'members.user': user._id,
-    });
-
-    if (userAlreadyInProject) {
-      return res.status(400).json({
-        success: false,
-        message: 'User is already invited to this project',
+    if (user) {
+      const userAlreadyInProject = await Project.findOne({
+        _id: project._id,
+        'members.user': user._id,
       });
-    }
 
+      if (userAlreadyInProject) {
+        throw new Error('User already exists in this project');
+      }
+    }
     const token = jwt.sign({ email, projectId }, config.INVITE_USER_TOKEN_KEY, {
       expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
     });
@@ -39,7 +37,6 @@ export const inviteUsers = async (req, res, next) => {
     res.status(400);
     next(error);
   }
-
 };
 
 export const acceptUsersInvite = async (req, res, _next) => {
@@ -57,7 +54,7 @@ export const acceptUsersInvite = async (req, res, _next) => {
     const loggedInEmail = req.user.email;
     const loggedInUserId = req.user._id;
 
-    console.log({ loggedInEmail, loggedInUserId, });
+    console.log({ loggedInEmail, loggedInUserId });
 
     if (loggedInEmail !== inviteEmail) {
       return res.status(403).json({

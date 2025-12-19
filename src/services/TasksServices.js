@@ -105,6 +105,7 @@ export default class TasksService {
 
   async updateTask(userId, taskId, taskUpdate = {}) {
     const task = await Tasks.findById(taskId);
+    const user = await User.findById(userId);
 
     const project = await Project.find({
       _id: task.projectId,
@@ -120,7 +121,7 @@ export default class TasksService {
     });
 
     const payload = {
-      title: `Task "${updatedTask.title}" has been updated by ${userId}`,
+      title: `Task "${updatedTask.title}" has been updated by <span style="background-color:var(--color-primary-600)">${user.name}</span>`,
       message: 'Task Updated',
       projectId: task.projectId,
     };
