@@ -19,7 +19,7 @@ const tasksSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ['bug', 'feature', 'task', 'story'],
+      enum: ['bug', 'task', 'story'],
       required: true,
     },
     key: {
