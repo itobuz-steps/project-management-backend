@@ -39,14 +39,20 @@ export async function getAllNotificationsByProject(req, res, next) {
 
     const skip = page * limit;
 
-    const notifications = await Notification.find({ projectId }).sort({
-      createdAt: -1,
-    });
+    const notifications = await Notification.find({ projectId })
+      .sort({
+        createdAt: -1,
+      })
+      .skip(skip)
+      .limit(limit);
+
     console.log('notifications', notifications);
     console.log('query', req.query);
     console.log(req.params);
+
     const total = await Notification.countDocuments({ projectId });
-    console.log('All Notifications', notifications);
+    
+    console.log('All Notifications', notifications.length);
 
     res.status(200).json({
       success: true,
