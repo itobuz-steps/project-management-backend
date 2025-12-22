@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>Hover Me</p>
+    <main class="main">
+      <nav></nav>
+      <div></div>
+    </main>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      main {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: row;
+      }
+
+      p {
+        width: 10vw;
+        background-color: greenyellow;
+        padding: 1rem;
+      }
+
+      p:hover {
+        background: blueviolet;
+      }
+
+      div {
+        background: #000;
+        width: 100vw;
+        transition: all 0.5s;
+      }
+
+      nav {
+        background-color: aqua;
+        transform: translateX(-100%);
+        transition: 1s all cubic-bezier(0.075, 0.82, 0.165, 1);
+      }
+
+      .nav-hover {
+        width: calc(100vw - 80vw);
+        position: sticky;
+        transform: translateX(0);
+      }
+
+      .nav-not-hovered {
+        transform: translateX(-100%);
+      }
+
+      .nav-clicked {
+        width: calc(100vw - 80vw);
+        position: sticky;
+        transform: translateX(0);
+      }
+    </style>
+
+    <script>
+      document.querySelector("p").onmouseenter = (e) => {
+        console.log("Hovered!");
+        document.querySelector("nav").classList.add("nav-hover");
+      };
+
+      document.querySelector("p").onmouseleave = (e) => {
+        console.log("Hovered!");
+        document.querySelector("nav").classList.add("nav-not-hovered");
+
+        setTimeout(() => {
+          console.log("Removing Classes");
+          document.querySelector("nav").classList.remove("nav-hover");
+          document.querySelector("nav").classList.remove("nav-not-hovered");
+        }, 100);
+      };
+
+      document.querySelector("p").onmouseup = (e) => {
+        console.log("Hovered!");
+        document.querySelector("nav").classList.remove("nav-hover");
+        document.querySelector("nav").classList.toggle("nav-clicked");
+      };
+    </script>
+  </body>
+</html>
