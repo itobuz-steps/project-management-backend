@@ -34,13 +34,29 @@ export async function saveSubscription(req, res, next) {
 export async function getAllNotificationsByProject(req, res, next) {
   try {
     const { projectId } = req.params;
-    const notifications = await Notification.find(projectId);
+    const page = +req.query.page;
+    const limit = +req.query.limit;
 
+    const skip = page * limit;
+
+    const notifications = await Notification.find({ projectId }).sort({
+      createdAt: -1,
+    });
+    console.log('notifications', notifications);
+    console.log('query', req.query);
+    console.log(req.params);
+    const total = await Notification.countDocuments({ projectId });
     console.log('All Notifications', notifications);
 
     res.status(200).json({
       success: true,
       result: notifications,
+      pagination: {
+        page,
+        limit,
+        total,
+        hasMore: skip + notifications.length < total,
+      },
     });
   } catch (error) {
     next(error);
