@@ -16,9 +16,7 @@ const notificationSchema = new mongoose.Schema(
     message: {
       type: String,
     },
-    avatar: {
-      type: String,
-    },
+    image: { type: String, default: null },
     unread: {
       type: Boolean,
       default: true,

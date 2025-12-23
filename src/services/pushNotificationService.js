@@ -41,6 +41,7 @@ export async function pushNotificationToUser(userId, payload) {
     title: payload.title,
     projectId: payload.projectId,
     message: payload.message,
+    image: payload.image,
   });
 
   const newPayload = { ...payload, createdAt: notification.createdAt };
