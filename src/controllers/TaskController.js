@@ -80,6 +80,26 @@ export default class TaskController {
     }
   };
 
+  // updateTask = async (req, res, next) => {
+  //   try {
+  //     const result = await this.taskService.updateTask(
+  //       req.user._id,
+  //       req.params.id,
+  //       req.body
+  //     );
+
+  //     res.json({
+  //       success: true,
+  //       result: result,
+  //       message: 'Task updated successfully!',
+  //       user: { id: req.user._id, email: req.user.email },
+  //     });
+  //   } catch (error) {
+  //     res.status(404);
+  //     next(error);
+  //   }
+  // };
+
   updateTask = async (req, res, next) => {
     try {
       const result = await this.taskService.updateTask(
