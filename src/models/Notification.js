@@ -4,7 +4,6 @@ const notificationSchema = new mongoose.Schema(
   {
     userId: {
       type: String,
-      required: true,
     },
     projectId: {
       type: String,
@@ -16,9 +15,7 @@ const notificationSchema = new mongoose.Schema(
     message: {
       type: String,
     },
-    avatar: {
-      type: String,
-    },
+    profileImage: { type: String, default: null },
     unread: {
       type: Boolean,
       default: true,
