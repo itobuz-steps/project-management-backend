@@ -30,14 +30,16 @@ export async function pushNotificationToProject(projectId, payload) {
 }
 
 export async function pushNotificationToUser(userId, payload) {
-  const user = await User.findById(userId);
+  const user = await User.findById(userId).populate('subscription');
+
+  console.log('user', user);
 
   if (!user) {
     throw new Error('User not found');
   }
 
   const notification = await Notification.create({
-    userId: user._id,
+    userId: user._id.toString(),
     title: payload.title,
     projectId: payload.projectId,
     message: payload.message,
@@ -47,7 +49,7 @@ export async function pushNotificationToUser(userId, payload) {
   const newPayload = { ...payload, createdAt: notification.createdAt };
 
   const subscription = await Subscription.findOne({
-    _id: user.subscription,
+    _id: user.subscription.id,
   });
 
   console.log(subscription);

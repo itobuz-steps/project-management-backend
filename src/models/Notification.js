@@ -4,7 +4,6 @@ const notificationSchema = new mongoose.Schema(
   {
     userId: {
       type: String,
-      required: true,
     },
     projectId: {
       type: String,

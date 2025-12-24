@@ -132,8 +132,11 @@ export default class TasksService {
       message: 'Task Updated',
       projectId: task.projectId,
     };
+    const assigneeId = updatedTask.assignee;
 
-    await pushNotificationToUser(userId, payload);
+    if (assigneeId) {
+      await pushNotificationToUser(assigneeId, payload);
+    }
 
     return { updatedTask, userId: userId };
   }
