@@ -3,6 +3,7 @@ import Sprint from '../models/Sprint.js';
 import Tasks from '../models/Tasks.js';
 import User from '../models/User.js';
 import { pushNotificationToUser } from '../services/pushNotificationService.js';
+import { sendEmailNotification } from './emailNotificationService.js';
 export default class TasksService {
   async createTask(userId, task) {
     const project = await Project.findOne({
@@ -110,34 +111,6 @@ export default class TasksService {
     return task;
   }
 
-  // async updateTask(userId, taskId, taskUpdate = {}) {
-  //   const task = await Tasks.findById(taskId);
-  //   const user = await User.findById(userId);
-
-  //   const project = await Project.find({
-  //     _id: task.projectId,
-  //     'members.user': userId,
-  //   });
-
-  //   if (!project) {
-  //     throw new Error('Unauthorized');
-  //   }
-
-  //   const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
-  //     new: true,
-  //   });
-
-  //   const payload = {
-  //     title: `Task "${updatedTask.title}" has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
-  //     message: 'Task Updated',
-  //     projectId: task.projectId,
-  //   };
-
-  //   await pushNotificationToUser(userId, payload);
-
-  //   return { updatedTask, userId: userId };
-  // }
-
   async updateTask(userId, taskId, taskUpdate = {}) {
     try {
       const task = await Tasks.findById(taskId);
@@ -159,51 +132,22 @@ export default class TasksService {
         throw new Error('Unauthorized');
       }
 
-    const payload = {
-      title: `Task ${updatedTask.title} has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
-      message: 'Task Updated',
-      projectId: task.projectId,
-      profileImage: user.profileImage,
-    };
-    const assigneeId = updatedTask.assignee;
-
-    console.log('assignee', assigneeId);
-
-    if (assigneeId) {
-      await pushNotificationToUser(assigneeId, payload);
-    }
-      const parentTask = await Tasks.find({ subTask: task._id });
-
-      let canAddSubtask = false;
-
-      if (task.type === 'story') {
-        canAddSubtask = true;
-      }
-
-      if (
-        (task.type === 'task' || task.type === 'bug') &&
-        (!parentTask || parentTask.type === 'story')
-      ) {
-        canAddSubtask = true;
-      }
-
-      if (!canAddSubtask) {
-        throw new Error('Cannot add subtask: Invalid task type or parent task');
-      }
-
       const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
         new: true,
       });
 
       const payload = {
-        title: `Task "${updatedTask.title}" has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
+        title: `Task ${updatedTask.title} has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
         message: 'Task Updated',
         projectId: task.projectId,
+        profileImage: user.profileImage,
       };
+      const assigneeId = updatedTask.assignee;
 
-      await pushNotificationToUser(userId, payload);
-
-      return { updatedTask, userId: userId };
+      if (assigneeId) {
+        await pushNotificationToUser(assigneeId, payload);
+        await sendEmailNotification(assigneeId, payload);
+      }
     } catch (err) {
       throw new Error(err.message);
     }
