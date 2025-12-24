@@ -14,6 +14,7 @@ import inviteRouter from './routers/inviteRouter.js';
 import { createServer } from 'node:http';
 import { setupSocketIo } from './services/notificationService.js';
 import notificationRouter from './routers/notificationRouter.js';
+import { notificationSchedular } from './utils/cronJobSetup.js';
 
 connectDB();
 
@@ -46,6 +47,7 @@ app.use((req, res) => {
 
 app.use(errorHandler);
 
+notificationSchedular()
 setupSocketIo(server);
 
 server.listen(port, () => {
