@@ -110,32 +110,92 @@ export default class TasksService {
     return task;
   }
 
+  // async updateTask(userId, taskId, taskUpdate = {}) {
+  //   const task = await Tasks.findById(taskId);
+  //   const user = await User.findById(userId);
+
+  //   const project = await Project.find({
+  //     _id: task.projectId,
+  //     'members.user': userId,
+  //   });
+
+  //   if (!project) {
+  //     throw new Error('Unauthorized');
+  //   }
+
+  //   const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
+  //     new: true,
+  //   });
+
+  //   const payload = {
+  //     title: `Task "${updatedTask.title}" has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
+  //     message: 'Task Updated',
+  //     projectId: task.projectId,
+  //   };
+
+  //   await pushNotificationToUser(userId, payload);
+
+  //   return { updatedTask, userId: userId };
+  // }
+
   async updateTask(userId, taskId, taskUpdate = {}) {
-    const task = await Tasks.findById(taskId);
-    const user = await User.findById(userId);
+    try {
+      const task = await Tasks.findById(taskId);
 
-    const project = await Project.find({
-      _id: task.projectId,
-      'members.user': userId,
-    });
+      if (!task) {
+        throw new Error('Task not found');
+      }
 
-    if (!project) {
-      throw new Error('Unauthorized');
+      const user = await User.findById(userId);
+      if (!user) {
+        throw new Error('User not found');
+      }
+
+      const project = await Project.findOne({
+        _id: task.projectId,
+        'members.user': userId,
+      });
+      if (!project) {
+        throw new Error('Unauthorized');
+      }
+
+      const allTasks = await Tasks.find({ projectId: task.projectId });
+
+      const parentTask = allTasks.find((t) => t.subTask?.includes(task._id));
+
+      let canAddSubtask = false;
+
+      if (task.type === 'story') {
+        canAddSubtask = true;
+      }
+
+      if (
+        (task.type === 'task' || task.type === 'bug') &&
+        (!parentTask || parentTask.type === 'story')
+      ) {
+        canAddSubtask = true;
+      }
+
+      if (!canAddSubtask) {
+        throw new Error('Cannot add subtask: Invalid task type or parent task');
+      }
+
+      const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
+        new: true,
+      });
+
+      const payload = {
+        title: `Task "${updatedTask.title}" has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
+        message: 'Task Updated',
+        projectId: task.projectId,
+      };
+
+      await pushNotificationToUser(userId, payload);
+
+      return { updatedTask, userId: userId };
+    } catch (err) {
+      throw new Error(err.message);
     }
-
-    const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
-      new: true,
-    });
-
-    const payload = {
-      title: `Task "${updatedTask.title}" has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
-      message: 'Task Updated',
-      projectId: task.projectId,
-    };
-
-    await pushNotificationToUser(userId, payload);
-
-    return { updatedTask, userId: userId };
   }
 
   async deleteTask(userId, taskId) {
