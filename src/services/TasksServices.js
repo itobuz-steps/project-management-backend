@@ -159,9 +159,7 @@ export default class TasksService {
         throw new Error('Unauthorized');
       }
 
-      const allTasks = await Tasks.find({ projectId: task.projectId });
-
-      const parentTask = allTasks.find((t) => t.subTask?.includes(task._id));
+      const parentTask = await Tasks.find({ subTask: task._id });
 
       let canAddSubtask = false;
 
