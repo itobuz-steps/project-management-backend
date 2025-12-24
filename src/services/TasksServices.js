@@ -128,11 +128,14 @@ export default class TasksService {
     });
 
     const payload = {
-      title: `Task "${updatedTask.title}" has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
+      title: `Task ${updatedTask.title} has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
       message: 'Task Updated',
       projectId: task.projectId,
+      profileImage: user.profileImage,
     };
     const assigneeId = updatedTask.assignee;
+
+    console.log('assignee', assigneeId);
 
     if (assigneeId) {
       await pushNotificationToUser(assigneeId, payload);

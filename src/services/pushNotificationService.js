@@ -43,10 +43,12 @@ export async function pushNotificationToUser(userId, payload) {
     title: payload.title,
     projectId: payload.projectId,
     message: payload.message,
-    image: payload.image,
+    profileImage: payload.profileImage,
   });
 
   const newPayload = { ...payload, createdAt: notification.createdAt };
+
+  console.log('new payload', newPayload);
 
   const subscription = await Subscription.findOne({
     _id: user.subscription.id,
