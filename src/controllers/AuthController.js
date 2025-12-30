@@ -196,9 +196,9 @@ export default class AuthController {
   getUser = async (req, res, next) => {
     try {
       const user = await this.userService.getUserById(req.user._id);
-      const { email, name, profileImage } = user;
+      const { _id, email, name, profileImage } = user;
 
-      res.json({ success: true, result: { email, name, profileImage } });
+      res.json({ success: true, result: { _id, email, name, profileImage } });
     } catch (err) {
       next(err);
     }
