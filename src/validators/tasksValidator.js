@@ -25,6 +25,7 @@ export const tasksCreateValidator = yup.object().shape({
   assignee: yup.string().trim().nullable(),
   storyPoint: yup.number().typeError('Story point must be a number'),
   subTask: yup.array().of(yup.string().trim()).default([]),
+  parentTask: yup.string().trim().nullable(),
 });
 
 export const tasksUpdateValidator = yup.object().shape({
