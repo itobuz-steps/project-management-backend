@@ -65,7 +65,8 @@ export default class TaskController {
       req.body.attachments = req.files.map((file) => {
         return file.filename;
       });
-      let task = req.body;
+      let task = { ...req.body, parentTask: req.body.parentTask || null };
+
       console.log(task);
       const result = await this.taskService.createTask(req.user._id, task);
 
