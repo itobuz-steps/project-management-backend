@@ -67,7 +67,7 @@ class ProjectService {
   async getUserByProjectId(projectId) {
     const project = Project.findById(projectId).populate(
       'members.user',
-      'name email profileImage'
+      'name email profileImage onlineStatus'
     );
 
     return project;
