@@ -65,7 +65,8 @@ export default class TaskController {
       req.body.attachments = req.files.map((file) => {
         return file.filename;
       });
-      let task = req.body;
+      let task = { ...req.body, parentTask: req.body.parentTask || null };
+
       console.log(task);
       const result = await this.taskService.createTask(req.user._id, task);
 
@@ -79,26 +80,6 @@ export default class TaskController {
       next(error);
     }
   };
-
-  // updateTask = async (req, res, next) => {
-  //   try {
-  //     const result = await this.taskService.updateTask(
-  //       req.user._id,
-  //       req.params.id,
-  //       req.body
-  //     );
-
-  //     res.json({
-  //       success: true,
-  //       result: result,
-  //       message: 'Task updated successfully!',
-  //       user: { id: req.user._id, email: req.user.email },
-  //     });
-  //   } catch (error) {
-  //     res.status(404);
-  //     next(error);
-  //   }
-  // };
 
   updateTask = async (req, res, next) => {
     try {

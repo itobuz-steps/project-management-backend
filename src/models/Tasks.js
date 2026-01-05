@@ -83,6 +83,11 @@ const tasksSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    parentTask: {
+      type: mongoose.Types.ObjectId,
+      ref: 'Task',
+      default: null,
+    },
   },
   { timestamps: true }
 );

@@ -145,8 +145,8 @@ export default class TasksService {
       const assigneeId = updatedTask.assignee;
 
       if (assigneeId) {
-        await pushNotificationToUser(assigneeId, payload);
-        await sendEmailNotification(assigneeId, payload);
+        pushNotificationToUser(assigneeId, payload);
+        sendEmailNotification(assigneeId, payload);
       }
     } catch (err) {
       throw new Error(err.message);

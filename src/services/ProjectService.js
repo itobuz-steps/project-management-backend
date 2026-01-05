@@ -72,6 +72,13 @@ class ProjectService {
 
     return project;
   }
+
+  async getProjectsByUserId(userId) {
+    const projects = Project.find({ members: { $in: userId } });
+    console.log('the projects are:', projects);
+
+    return projects;
+  }
 }
 
 export default ProjectService;
