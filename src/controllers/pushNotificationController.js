@@ -42,9 +42,9 @@ export async function getAllNotificationsByProject(req, res, next) {
     console.log('skip', skip);
     console.log('limit', limit);
 
-    const notifications = await Notification.find({ projectId })
+    const notifications = await Notification.find({})
       .sort({
-        createdAt: -1,
+        createdAt: 1,
       })
       .skip(skip)
       .limit(limit);
