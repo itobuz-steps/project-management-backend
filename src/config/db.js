@@ -5,7 +5,7 @@ import { config } from './config.js';
 const connectDB = async () => {
   try {
     await mongoose.connect(config.MONGO_URI, {
-      dbName: 'PM-testing',
+      dbName: 'PM-review',
     });
     console.log('MongoDB connected successfully');
   } catch (error) {

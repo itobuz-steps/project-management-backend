@@ -50,13 +50,9 @@ export async function pushNotificationToUser(userId, payload) {
 
   console.log('new payload', newPayload);
 
-  const subscription = await Subscription.findOne({
-    _id: user.subscription.id,
-  });
-
-  console.log(subscription);
-
-  webPushNotification(subscription, newPayload);
+  if (user.subscription) {
+    webPushNotification(user.subscription._id, newPayload);
+  }
 
   return notification;
 }
