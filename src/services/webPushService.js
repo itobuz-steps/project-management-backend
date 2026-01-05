@@ -9,6 +9,7 @@ webPush.setVapidDetails(
 
 const webPushNotification = async (subscription, payload) => {
   try {
+    
     await webPush.sendNotification(subscription, JSON.stringify(payload));
   } catch (error) {
     console.error(error);

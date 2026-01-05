@@ -6,6 +6,7 @@ import cron from 'node-cron';
 import Tasks from '../models/Tasks.js';
 import User from '../models/User.js';
 import { pushNotificationToUser } from '../services/pushNotificationService.js';
+import { sendEmailNotification } from '../services/emailNotificationService.js';
 
 export async function notificationSchedular() {
   console.log('Cron running');
@@ -21,7 +22,7 @@ export async function notificationSchedular() {
 
       for (const task of overDueTasks) {
         const payload = {
-          title: 'Task Overdue Reminder',
+          title: `Overdue Reminder for Task ${task.key}`,
           projectId: task.projectId,
           message: `The task "${task.title}" is overdue! Please take action.`,
         };
@@ -29,6 +30,7 @@ export async function notificationSchedular() {
 
         if (user) {
           await pushNotificationToUser(user._id, payload);
+          await sendEmailNotification(user._id, payload);
         } else {
           console.log(`No assignee found for task "${task.title}"`);
         }

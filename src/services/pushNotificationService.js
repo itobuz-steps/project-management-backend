@@ -23,12 +23,11 @@ export async function pushNotificationToProject(projectId, payload) {
       _id: member.user.subscription,
     });
 
-    console.log(subscription);
+    console.log('subscription', subscription);
 
     webPushNotification(subscription, payload);
   }
 }
-
 export async function pushNotificationToUser(userId, payload) {
   const user = await User.findById(userId).populate('subscription');
 
@@ -42,16 +41,17 @@ export async function pushNotificationToUser(userId, payload) {
     userId: user._id.toString(),
     title: payload.title,
     projectId: payload.projectId,
+    taskId: payload.taskId,
     message: payload.message,
     profileImage: payload.profileImage,
   });
-
+  console.log('notification', notification);
   const newPayload = { ...payload, createdAt: notification.createdAt };
 
   console.log('new payload', newPayload);
 
   if (user.subscription) {
-    webPushNotification(user.subscription._id, newPayload);
+    webPushNotification(user.subscription, newPayload);
   }
 
   return notification;

@@ -135,14 +135,16 @@ export default class TasksService {
       const updatedTask = await Tasks.findByIdAndUpdate(taskId, taskUpdate, {
         new: true,
       });
-
       const payload = {
-        title: `Task ${updatedTask.title} has been updated by <span style="color:var(--color-primary-600)">${user.name}</span>`,
-        message: 'Task Updated',
-        projectId: task.projectId,
+        title: `Task ${updatedTask.key} of ${project.name} has been updated by ${user.name}`,
+        message: `Task ${updatedTask.title} Updated`,
+        taskId: updatedTask._id,
+        projectId: updatedTask.projectId,
         profileImage: user.profileImage,
       };
       const assigneeId = updatedTask.assignee;
+
+      console.log('assigneeId', assigneeId);
 
       if (assigneeId) {
         pushNotificationToUser(assigneeId, payload);
