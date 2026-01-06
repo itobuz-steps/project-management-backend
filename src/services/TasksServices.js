@@ -30,7 +30,10 @@ export default class TasksService {
   }
 
   async getAllTasks(userId) {
-    const tasks = await Tasks.find({ assignee: userId });
+    const tasks = await Tasks.find({ assignee: userId }).populate(
+      'projectId',
+      'name'
+    );
 
     return tasks;
   }

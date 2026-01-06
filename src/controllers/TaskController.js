@@ -23,6 +23,16 @@ export default class TaskController {
     }
   };
 
+  getallUserTasks = async (req, res, next) => {
+    try {
+      const result = await this.taskService.getAllTasks(req.user._id);
+
+      res.json({ success: true, result: result });
+    } catch (error) {
+      next(error);
+    }
+  };
+
   getTaskById = async (req, res, next) => {
     try {
       const { id } = req.params;

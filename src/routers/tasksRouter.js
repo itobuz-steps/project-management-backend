@@ -30,6 +30,7 @@ const taskController = new TaskController(taskService);
 
 taskRouter.get('/users/batch', taskController.getMultipleUsers);
 taskRouter.get('/', taskController.getAllTasks);
+taskRouter.get('/me', taskController.getallUserTasks);
 taskRouter.get('/user/:id', taskController.getUserDetailsById);
 taskRouter.get('/:id', checkExist(Tasks), taskController.getTaskById);
 taskRouter.post(
