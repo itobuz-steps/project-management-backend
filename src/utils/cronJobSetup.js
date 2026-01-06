@@ -1,38 +1,40 @@
-//run a cron service
-// get the tasks which are due past
-//take the user Id of the users assigned for that
-//send the notification to the task assignee ---> push and email both should be sent
 import cron from 'node-cron';
 import Tasks from '../models/Tasks.js';
-import User from '../models/User.js';
+import Project from '../models/Project.js';
 import { pushNotificationToUser } from '../services/pushNotificationService.js';
 import { sendEmailNotification } from '../services/emailNotificationService.js';
 
 export async function notificationSchedular() {
   console.log('Cron running');
-  cron.schedule('0 */3 * * *', async () => {
-    console.log('Task Executed');
+  cron.schedule('* */3 * * *', async () => {
 
     const now = new Date();
-
-    console.log(now);
 
     try {
       const overDueTasks = await Tasks.find({ dueDate: { $lt: now } });
 
       for (const task of overDueTasks) {
+        const projectForOverDueTask = await Project.findOne({
+          _id: task.projectId,
+        });
+
         const payload = {
-          title: `Overdue Reminder for Task ${task.key}`,
+          title: `Overdue Reminder for Task ${task.key} of ${projectForOverDueTask.name}`,
           projectId: task.projectId,
           message: `The task "${task.title}" is overdue! Please take action.`,
+          taskId: task._id.toString(),
         };
-        const user = await User.findById(task.assignee);
+        const assigneeId = task.assignee;
+        const reporterId = task.reporter;
 
-        if (user) {
-          await pushNotificationToUser(user._id, payload);
-          await sendEmailNotification(user._id, payload);
+        if (assigneeId && assigneeId.toString() !== reporterId.toString()) {
+          pushNotificationToUser(assigneeId, payload);
+          pushNotificationToUser(reporterId, payload);
+          sendEmailNotification(assigneeId, payload);
+          sendEmailNotification(reporterId, payload);
         } else {
-          console.log(`No assignee found for task "${task.title}"`);
+          pushNotificationToUser(reporterId, payload);
+          sendEmailNotification(reporterId, payload);
         }
       }
     } catch (error) {

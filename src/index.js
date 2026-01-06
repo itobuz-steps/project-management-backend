@@ -37,7 +37,7 @@ app.use('/project', isAuthenticated, projectRouter);
 app.use('/sprint', isAuthenticated, sprintRouter);
 app.use('/comments', isAuthenticated, commentsRouter);
 app.use('/invite', inviteRouter);
-app.use('/notification', notificationRouter);
+app.use('/notification', isAuthenticated, notificationRouter);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -47,7 +47,7 @@ app.use((req, res) => {
 
 app.use(errorHandler);
 
-notificationSchedular()
+notificationSchedular();
 setupSocketIo(server);
 
 server.listen(port, () => {
