@@ -1,13 +1,11 @@
 import Subscription from '../models/SubscriptionModel.js';
 import User from '../models/User.js';
 import Notification from '../models/Notification.js';
-// import notificationRouter from '../routers/notificationRouter.js';
+import Project from '../models/Project.js';
 
 export async function saveSubscription(req, res, next) {
   try {
     const { email, subscription } = req.body;
-
-    console.log('subscription object', subscription);
 
     const user = await User.findOne({ email });
 
@@ -38,24 +36,19 @@ export async function getAllNotificationsByProject(req, res, next) {
     const limit = +req.query.limit;
 
     const skip = page * limit;
-    console.log({ params: req.params });
-    console.log('skip', skip);
-    console.log('limit', limit);
 
-    const notifications = await Notification.find({})
+    const userProjects = await Project.find({ 'members.user': req.user._id });
+
+    const notifications = await Notification.find({
+      projectId: { $in: userProjects.map((p) => p._id) },
+    })
       .sort({
-        createdAt: 1,
+        createdAt: -1,
       })
       .skip(skip)
       .limit(limit);
 
-    console.log('notifications', notifications);
-    console.log('query', req.query);
-    console.log(req.params);
-
     const total = await Notification.countDocuments({ projectId });
-
-    console.log('All Notifications', notifications.length);
 
     res.status(200).json({
       success: true,
@@ -82,5 +75,3 @@ export async function deleteNotification(req, res, next) {
     next(error);
   }
 }
-
-// export async function markAsAllSeen() {}

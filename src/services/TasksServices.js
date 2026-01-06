@@ -143,12 +143,16 @@ export default class TasksService {
         profileImage: user.profileImage,
       };
       const assigneeId = updatedTask.assignee;
+      const reporterId = updatedTask.reporter;
 
-      console.log('assigneeId', assigneeId);
-
-      if (assigneeId) {
+      if (assigneeId && assigneeId.toString() !== reporterId.toString()) {
         pushNotificationToUser(assigneeId, payload);
+        pushNotificationToUser(reporterId, payload);
         sendEmailNotification(assigneeId, payload);
+        sendEmailNotification(reporterId, payload);
+      } else {
+        pushNotificationToUser(reporterId, payload);
+        sendEmailNotification(reporterId, payload);
       }
     } catch (err) {
       throw new Error(err.message);
@@ -172,7 +176,6 @@ export default class TasksService {
     });
 
     const sprintWithDeletedTask = await Sprint.findOne({ tasks: taskId });
-    console.log(sprintWithDeletedTask);
     await Sprint.findByIdAndUpdate(sprintWithDeletedTask?._id, {
       $pull: { tasks: taskId },
     });
