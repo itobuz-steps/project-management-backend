@@ -6,8 +6,7 @@ import { sendEmailNotification } from '../services/emailNotificationService.js';
 
 export async function notificationSchedular() {
   console.log('Cron running');
-  cron.schedule('* */3 * * *', async () => {
-
+  cron.schedule('0 */3 * * *', async () => {
     const now = new Date();
 
     try {
