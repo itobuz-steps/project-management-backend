@@ -45,6 +45,7 @@ export default class TasksService {
         $or: [
           { title: { $regex: searchInput, $options: 'i' } },
           { description: { $regex: searchInput, $options: 'i' } },
+          {key: {$regex : searchInput,$options:'i' }}
         ],
       };
     } else {
