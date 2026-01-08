@@ -61,6 +61,52 @@ class SprintService {
     return updatedSprint;
   }
 
+  async addTasksIntoSprint(userId, sprintId, sprintTasks) {
+    const sprint = await Sprint.findById(sprintId);
+
+    const project = await Project.find({
+      _id: sprint.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const updatedSprint = await Sprint.updateOne(
+      { _id: sprintId },
+      { $push: { tasks: sprintTasks } },
+      {
+        new: true,
+      }
+    );
+
+    return updatedSprint;
+  }
+
+  async removeTaskFromSprint(userId, sprintId, taskId) {
+    const sprint = await Sprint.findById(sprintId);
+
+    const project = await Project.find({
+      _id: sprint.projectId,
+      'members.user': userId,
+    });
+
+    if (!project) {
+      throw new Error('Unauthorized');
+    }
+
+    const updatedSprint = await Sprint.findByIdAndUpdate(
+      sprintId,
+      { $pull: { tasks: taskId } },
+      {
+        new: true,
+      }
+    );
+
+    return updatedSprint;
+  }
+
   async deleteSprint(userId, sprintId) {
     const sprint = await Sprint.findById(sprintId);
 
@@ -79,7 +125,7 @@ class SprintService {
   }
 
   async createSprint(userId, sprint) {
-    const project = await Project.find({
+    const project = await Project.findOne({
       _id: sprint.projectId,
       'members.user': userId,
     });
@@ -88,9 +134,15 @@ class SprintService {
       throw new Error('Unauthorized');
     }
 
-    const newSprint = new Sprint(sprint);
+    const newSprint = new Sprint({
+      ...sprint,
+      key: project.prefix + '-' + 'sprint' + '-' + (project.sprintCount + 1),
+    });
+
+    project.sprintCount += 1;
 
     await newSprint.save();
+    await project.save();
 
     return newSprint;
   }

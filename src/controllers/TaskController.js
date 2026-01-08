@@ -23,6 +23,16 @@ export default class TaskController {
     }
   };
 
+  getallUserTasks = async (req, res, next) => {
+    try {
+      const result = await this.taskService.getAllTasks(req.user._id);
+
+      res.json({ success: true, result: result });
+    } catch (error) {
+      next(error);
+    }
+  };
+
   getTaskById = async (req, res, next) => {
     try {
       const { id } = req.params;
@@ -65,16 +75,8 @@ export default class TaskController {
       req.body.attachments = req.files.map((file) => {
         return file.filename;
       });
-      let task = req.body;
-      task = {
-        ...task,
-        tags: JSON.parse(task.tags),
-        block: JSON.parse(task.blocks),
-        blockedBy: JSON.parse(task.blockedBy),
-        relatesTo: JSON.parse(task.relatesTo),
-        subTask: JSON.parse(task.relatesTo),
-      };
-      console.log({ subtask: task.subTask });
+      let task = { ...req.body, parentTask: req.body.parentTask || null };
+
       console.log(task);
       const result = await this.taskService.createTask(req.user._id, task);
 
@@ -82,6 +84,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task created successfully!',
+        user: { id: req.user._id, email: req.user.email },
       });
     } catch (error) {
       next(error);
@@ -100,6 +103,7 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task updated successfully!',
+        user: { id: req.user._id, email: req.user.email },
       });
     } catch (error) {
       res.status(404);
@@ -117,10 +121,57 @@ export default class TaskController {
         success: true,
         result: result,
         message: 'Task deleted successfully!',
+        user: { id: req.user._id, email: req.user.email },
       });
     } catch {
       res.status(404);
       next(new Error('Task by given id does not exist'));
+    }
+  };
+
+  getMultipleUsers = async (req, res, next) => {
+    try {
+      const ids = req.query.ids?.split(',');
+
+      if (!ids || ids.length === 0) {
+        return res.status(400).json({
+          success: false,
+          message: 'User IDs are required',
+        });
+      }
+
+      const users = await this.taskService.getUsersByIds(ids);
+
+      const result = users.map((u) => ({
+        _id: u._id,
+        name: u.name,
+        email: u.email,
+        profileImage: u.profileImage,
+      }));
+
+      res.json({
+        success: true,
+        result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
+  taskOfProjectId = async (req, res, next) => {
+    try {
+      const task = await this.taskService.taskOfProjectId(
+        req.user._id,
+        req.params.id
+      );
+
+      res.json({
+        success: true,
+        result: task,
+      });
+    } catch (error) {
+      res.status(400);
+      next(error);
     }
   };
 }

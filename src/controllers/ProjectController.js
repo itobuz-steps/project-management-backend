@@ -118,4 +118,19 @@ export default class ProjectController {
       next(err);
     }
   };
+
+  getProjectsByUserId = async (req, res, next) => {
+    try {
+      const userId = req.user._id;
+      const projects = await this.projectService.getProjectsByUserId(userId);
+      console.log(projects);
+
+      res.json({
+        success: true,
+        result: projects,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
 }

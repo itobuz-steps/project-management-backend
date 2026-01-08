@@ -8,8 +8,6 @@ export const commentsCreateSchema = yup.object().shape({
     .trim()
     .min(1, 'Message must be at least 1 character long')
     .required('Message is required'),
-
-  author: yup.string().required('Author is required'),
 });
 
 export const commentUpdateSchema = yup.object().shape({

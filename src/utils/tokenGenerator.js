@@ -1,7 +1,7 @@
-import jwt from "jsonwebtoken";
+import jwt from 'jsonwebtoken';
 
-export default function tokenGenerator(userId, secretKey, expiresIn) {
-  const token = jwt.sign({ userId }, secretKey, { expiresIn });
+export default function tokenGenerator(userId, email, secretKey, expiresIn) {
+  const token = jwt.sign({ userId, email }, secretKey, { expiresIn });
 
   return token;
 }

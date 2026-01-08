@@ -19,7 +19,7 @@ const tasksSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ['bug', 'feature', 'task', 'story'],
+      enum: ['bug', 'task', 'story'],
       required: true,
     },
     key: {
@@ -29,8 +29,7 @@ const tasksSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['todo', 'in-progress', 'done'],
-      default: 'todo',
+      required: true,
     },
     priority: {
       type: String,
@@ -65,6 +64,7 @@ const tasksSchema = new mongoose.Schema(
     assignee: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
+      default: null,
     },
     storyPoint: {
       type: Number,
@@ -82,6 +82,11 @@ const tasksSchema = new mongoose.Schema(
     attachments: {
       type: [String],
       default: [],
+    },
+    parentTask: {
+      type: mongoose.Types.ObjectId,
+      ref: 'Task',
+      default: null,
     },
   },
   { timestamps: true }

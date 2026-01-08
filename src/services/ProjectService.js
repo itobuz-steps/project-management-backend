@@ -17,14 +17,13 @@ class ProjectService {
   }
 
   async updateProject(userId, projectId, projectUpdate = {}) {
-    const { members, ...projectUpdateWithoutMember } = projectUpdate;
     const project = await Project.findOneAndUpdate(
       {
         _id: projectId,
         'members.user': userId,
         'members.role': 'admin',
       },
-      { ...projectUpdateWithoutMember, $push: { members: { $each: members } } }
+      projectUpdate
     );
 
     return project;
@@ -45,6 +44,10 @@ class ProjectService {
       ...project,
       memberLead: userId,
       members: { user: userId, role: 'admin' },
+      prefix: project.name
+        .split(' ')
+        .map((word) => word[0].toUpperCase())
+        .join(''),
     });
 
     await newProject.save();
@@ -62,9 +65,19 @@ class ProjectService {
   }
 
   async getUserByProjectId(projectId) {
-    const project = Project.findById(projectId).populate('members.user');
+    const project = Project.findById(projectId).populate(
+      'members.user',
+      'name email profileImage onlineStatus'
+    );
 
     return project;
+  }
+
+  async getProjectsByUserId(userId) {
+    const projects = Project.find({ members: { $in: userId } });
+    console.log('the projects are:', projects);
+
+    return projects;
   }
 }
 

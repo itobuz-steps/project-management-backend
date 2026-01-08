@@ -1,4 +1,4 @@
-import { object, string } from "yup";
+import { object, string } from 'yup';
 
 const userSignupValidator = object({
   name: string().min(1).required(),

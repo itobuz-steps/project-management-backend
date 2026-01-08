@@ -70,11 +70,14 @@ export default class AuthController {
         message: 'Login successful',
         accessToken: tokenGenerator(
           user._id,
+          user.email,
           config.JWT_ACCESS_KEY,
-          config.JWT_ACCESS_EXPIRATION
+          config.JWT_ACCESS_EXPIRATION,
+          { email: user.email }
         ),
         refreshToken: tokenGenerator(
           user._id,
+          user.email,
           config.JWT_REFRESH_KEY,
           config.JWT_REFRESH_EXPIRATION
         ),
@@ -121,16 +124,18 @@ export default class AuthController {
     try {
       const newAccessToken = tokenGenerator(
         req.user._id,
+        req.user.email,
         config.JWT_ACCESS_KEY,
         config.JWT_ACCESS_EXPIRATION
       );
       const newRefreshToken = tokenGenerator(
         req.user._id,
+        req.user.email,
         config.JWT_REFRESH_KEY,
         config.JWT_REFRESH_EXPIRATION
       );
 
-      console.log(newAccessToken, '\n', newRefreshToken);
+      console.log({ newAccessToken, newRefreshToken });
 
       res.json({
         success: true,
@@ -191,9 +196,9 @@ export default class AuthController {
   getUser = async (req, res, next) => {
     try {
       const user = await this.userService.getUserById(req.user._id);
-      const { email, name, profileImage } = user;
+      const { _id, email, name, profileImage } = user;
 
-      res.json({ success: true, result: { email, name, profileImage } });
+      res.json({ success: true, result: { _id, email, name, profileImage } });
     } catch (err) {
       next(err);
     }

@@ -1,6 +1,7 @@
 import express from 'express';
 import ProjectController from '../controllers/ProjectController.js';
 import ProjectService from '../services/ProjectService.js';
+
 import {
   projectCreateValidator,
   projectUpdateValidator,
@@ -28,5 +29,6 @@ projectRouter.put(
 );
 projectRouter.delete('/:id', checkExist(Project), projects.deleteProject);
 projectRouter.get('/get-user/:id', projects.getUserByProjectId);
+projectRouter.get('/user-projects', projects.getProjectsByUserId);
 
 export default projectRouter;

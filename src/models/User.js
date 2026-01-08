@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { string } from 'yup';
 
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -14,6 +15,17 @@ const userSchema = new mongoose.Schema({
       },
     ],
     default: [],
+  },
+  subscription: { type: mongoose.Schema.Types.ObjectId, ref: 'Subscription' },
+  preferences: {
+    type: Boolean,
+    default: true,
+  },
+  role: { type: String, default: 'admin' },
+  onlineStatus: {
+    type: String,
+    enum: ['offline', 'online'],
+    default: 'offline',
   },
 });
 

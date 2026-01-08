@@ -6,7 +6,7 @@ export default class CommentsService {
   async getCommentsByTasksId(userId, taskId) {
     const comments = await Comments.find({ taskId: taskId }).populate(
       'author',
-      'name'
+      'name profileImage'
     );
 
     const task = await Tasks.findById(taskId);
@@ -77,7 +77,7 @@ export default class CommentsService {
       throw new Error('Unauthorized');
     }
 
-    const newComments = new Comments(comments);
+    const newComments = new Comments({ ...comments, author: userId });
 
     await newComments.save();
 

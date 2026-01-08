@@ -33,11 +33,25 @@ const projectSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    prefix: {
+      type: String,
+    },
     lastKey: {
       type: Number,
       default: 0,
       min: 0,
     },
+    sprintCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    currentSprint: {
+      type: mongoose.Types.ObjectId,
+      ref: 'Sprint',
+      default: null,
+      trim: true,
+    }
   },
   { timestamps: true }
 );

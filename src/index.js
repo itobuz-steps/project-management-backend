@@ -10,11 +10,17 @@ import projectRouter from './routers/projectRouter.js';
 import sprintRouter from './routers/sprintRouter.js';
 import isAuthenticated from './middlewares/isAuthenticated.js';
 import commentsRouter from './routers/commentRouter.js';
+import inviteRouter from './routers/inviteRouter.js';
+import { createServer } from 'node:http';
+import { setupSocketIo } from './services/notificationService.js';
+import notificationRouter from './routers/notificationRouter.js';
+import { notificationSchedular } from './utils/cronJobSetup.js';
 
 connectDB();
 
 const app = Express();
 const port = config.PORT;
+const server = createServer(app);
 
 app.use('/uploads', Express.static('uploads'));
 app.use(cors());
@@ -30,6 +36,8 @@ app.use('/tasks', isAuthenticated, taskRouter);
 app.use('/project', isAuthenticated, projectRouter);
 app.use('/sprint', isAuthenticated, sprintRouter);
 app.use('/comments', isAuthenticated, commentsRouter);
+app.use('/invite', inviteRouter);
+app.use('/notification', isAuthenticated, notificationRouter);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -39,6 +47,9 @@ app.use((req, res) => {
 
 app.use(errorHandler);
 
-app.listen(port, () => {
+notificationSchedular();
+setupSocketIo(server);
+
+server.listen(port, () => {
   console.log(`Listening on port ${port}`);
 });

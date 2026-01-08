@@ -1,5 +1,6 @@
 export default function loggerMiddleware(req, res, next) {
   try {
+    // if (!req.originalUrl.startsWith('/notification')) return;
     const { body, headers, params, query, originalUrl, baseUrl, host } = req;
 
     console.log(':::::::::::::::::::::Incoming Request:::::::::::::::::::::');

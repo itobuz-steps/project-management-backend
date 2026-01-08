@@ -28,7 +28,10 @@ const taskRouter = express.Router();
 const taskService = new TasksService();
 const taskController = new TaskController(taskService);
 
+taskRouter.get('/users/batch', taskController.getMultipleUsers);
 taskRouter.get('/', taskController.getAllTasks);
+taskRouter.get('/me', taskController.getallUserTasks);
+taskRouter.get('/user/:id', taskController.getUserDetailsById);
 taskRouter.get('/:id', checkExist(Tasks), taskController.getTaskById);
 taskRouter.post(
   '/',
@@ -43,6 +46,6 @@ taskRouter.put(
   taskController.updateTask
 );
 taskRouter.delete('/:id', checkExist(Tasks), taskController.deleteTask);
-taskRouter.get('/user/:id', taskController.getUserDetailsById);
+taskRouter.get('/projectId/:id', taskController.taskOfProjectId);
 
 export default taskRouter;
