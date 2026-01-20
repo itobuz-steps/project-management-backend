@@ -1,11 +1,12 @@
 import express from 'express';
+import type { Router } from 'express';
 import {
   inviteUsers,
   acceptUsersInvite,
-} from '../controllers/inviteUserController.js';
+} from '../controllers/inviteUserController.ts';
 import isAuthenticated from '../middlewares/isAuthenticated.ts';
 
-const inviteRouter = express.Router();
+const inviteRouter: Router = express.Router();
 
 inviteRouter.post('/email', inviteUsers);
 inviteRouter.get('/join', isAuthenticated, acceptUsersInvite);

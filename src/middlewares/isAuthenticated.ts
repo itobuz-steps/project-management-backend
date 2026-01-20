@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import UserService from '../services/UserService.js';
-import { config } from '../config/config.js';
+import { config } from '../config/config.ts';
 import type { JwtPayload } from '../types/jwt.ts';
 
 async function isAuthenticated(

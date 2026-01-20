@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { config } from "../config/config.js";
+import { config } from "../config/config.ts";
 
 export default async function mailSender(email, title, body) {
   try {

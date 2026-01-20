@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import tokenGenerator from '../utils/tokenGenerator.js';
-import { config } from '../config/config.js';
+import { config } from '../config/config.ts';
 import { sendVerificationMail } from '../services/sendVerificationMail.js';
 
 export default class AuthController {

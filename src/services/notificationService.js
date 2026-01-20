@@ -2,7 +2,7 @@ import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import UserService from './UserService.js';
 import ProjectService from './ProjectService.js';
-import { config } from '../config/config.js';
+import { config } from '../config/config.ts';
 import User from '../models/User.js';
 
 let io = null;

@@ -1,16 +1,26 @@
 import jwt from 'jsonwebtoken';
+import type { Request, Response, NextFunction } from 'express';
 import { sendInvitationMail } from '../services/sendVerificationMail.js';
 import Project from '../models/Project.js';
 import User from '../models/User.js';
-import { config } from '../config/config.js';
+import { config } from '../config/config.ts';
 
-export const inviteUsers = async (req, res, next) => {
+export const inviteUsers = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<Response | void> => {
   try {
-    console.log(req);
     const email = req.body.email;
     const projectId = req.body.projectId;
 
     const project = await Project.findById(projectId);
+    if (!project) {
+      return res.status(404).json({
+        success: false,
+        message: 'Project not found',
+      });
+    }
     const user = await User.findOne({ email });
 
     if (user) {
@@ -23,7 +33,17 @@ export const inviteUsers = async (req, res, next) => {
         throw new Error('User already exists in this project');
       }
     }
-    const token = jwt.sign({ email, projectId }, config.INVITE_USER_TOKEN_KEY, {
+
+    if (!config.INVITE_USER_TOKEN_KEY) {
+      return res.status(500).json({
+        success: false,
+        message: 'Invite token secret is not configured',
+      });
+    }
+
+    const inviteSecret = config.INVITE_USER_TOKEN_KEY;
+
+    const token = jwt.sign({ email, projectId }, inviteSecret, {
       expiresIn: config.INVITE_USER_TOKEN_EXPIRATION_TIME,
     });
 
@@ -35,26 +55,45 @@ export const inviteUsers = async (req, res, next) => {
     });
   } catch (error) {
     res.status(400);
-    next(error);
+    next(error as Error);
   }
 };
 
-export const acceptUsersInvite = async (req, res, _next) => {
-  console.log(req.query);
-  const { token } = req.query;
+export const acceptUsersInvite = async (
+  req: Request,
+  res: Response,
+  _next: NextFunction
+): Promise<Response> => {
+  const { token } = req.query as { token?: string };
 
   if (!token) {
     return res.status(400).json({ message: 'No token provided' });
   }
 
   try {
-    const decodedInvite = jwt.verify(token, config.INVITE_USER_TOKEN_KEY);
+    const inviteSecret = config.INVITE_USER_TOKEN_KEY;
+    if (!inviteSecret) {
+      return res.status(500).json({
+        success: false,
+        message: 'Invite token secret is not configured',
+      });
+    }
+
+    const decodedInvite = jwt.verify(token, inviteSecret) as {
+      email: string;
+      projectId: string;
+    };
     const { email: inviteEmail, projectId } = decodedInvite;
 
-    const loggedInEmail = req.user.email;
-    const loggedInUserId = req.user._id;
+    const loggedInEmail = req.user?.email as string | undefined;
+    const loggedInUserId = req.user?._id as string | undefined;
 
-    console.log({ loggedInEmail, loggedInUserId });
+    if (!loggedInEmail || !loggedInUserId) {
+      return res.status(401).json({
+        success: false,
+        message: 'User must be authenticated to accept invite',
+      });
+    }
 
     if (loggedInEmail !== inviteEmail) {
       return res.status(403).json({
@@ -79,7 +118,7 @@ export const acceptUsersInvite = async (req, res, _next) => {
     }
 
     const memberExists = project.members.some(
-      (m) => String(m.user) === String(user._id)
+      (member) => String(member.user) === String(user._id)
     );
 
     if (!memberExists) {
@@ -97,7 +136,7 @@ export const acceptUsersInvite = async (req, res, _next) => {
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: error.message || 'Invalid or expired invite token',
+      message: (error as Error).message || 'Invalid or expired invite token',
     });
   }
 };

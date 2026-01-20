@@ -1,7 +1,7 @@
 import User from '../models/User.js';
 import Otp from '../models/Otp.js';
 import otpGenerator from 'otp-generator';
-import { config } from '../config/config.js';
+import { config } from '../config/config.ts';
 
 class UserService {
   async createUser(name, email, password) {

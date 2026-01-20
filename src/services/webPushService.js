@@ -1,5 +1,5 @@
 import webPush from 'web-push';
-import { config } from '../config/config.js';
+import { config } from '../config/config.ts';
 
 webPush.setVapidDetails(
   'mailto: <shaswata@itobuz.com>',
@@ -9,7 +9,7 @@ webPush.setVapidDetails(
 
 const webPushNotification = async (subscription, payload) => {
   try {
-    
+
     await webPush.sendNotification(subscription, JSON.stringify(payload));
   } catch (error) {
     console.error(error);
