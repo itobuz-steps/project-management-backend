@@ -2,13 +2,27 @@ import bcrypt from 'bcrypt';
 import tokenGenerator from '../utils/tokenGenerator.js';
 import { config } from '../config/config.ts';
 import { sendVerificationMail } from '../services/sendVerificationMail.js';
+import type { Request, Response, NextFunction } from 'express';
+import type { UserDocument } from '../models/User.ts';
+
+interface AuthenticatedRequest extends Request {
+  user?: UserDocument;
+  file?: { filename: string };
+  email?: string;
+}
 
 export default class AuthController {
-  constructor(userService) {
+  private userService: any;
+
+  constructor(userService: any) {
     this.userService = userService;
   }
 
-  signup = async (req, res, next) => {
+  signup = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const { name, email, password } = req.body;
       const hashedPassword = await bcrypt.hash(password, 10);
@@ -19,10 +33,10 @@ export default class AuthController {
         user = await this.userService.getUserByEmail(email);
 
         if (user.verified) {
-          return next(new Error('User with the given email already exist'));
+          return next(new Error('User with the given email already exists'));
         }
 
-        this.userService.updatePassword(email, hashedPassword);
+        await this.userService.updatePassword(email, hashedPassword);
       } catch {
         user = await this.userService.createUser(name, email, hashedPassword);
       }
@@ -41,29 +55,30 @@ export default class AuthController {
     }
   };
 
-  login = async (req, res, next) => {
+  login = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const { email, password } = req.body;
       const user = await this.userService.getUserByEmail(email);
-      const userVerified = user.verified;
-      const isPasswordVerified = await bcrypt.compare(password, user.password);
-      console.log({ user });
 
       if (!user) {
         return next(new Error('Account not found'));
       }
 
-      if (!userVerified) {
+      if (!user.verified) {
         res.status(400);
-        return next(new Error('Account not found'));
+        return next(new Error('Account not verified'));
       }
+
+      const isPasswordVerified = await bcrypt.compare(password, user.password);
 
       if (!isPasswordVerified) {
         res.status(401);
         return next(new Error('Wrong password'));
       }
-
-      console.log(user);
 
       res.json({
         success: true,
@@ -72,8 +87,7 @@ export default class AuthController {
           user._id,
           user.email,
           config.JWT_ACCESS_KEY,
-          config.JWT_ACCESS_EXPIRATION,
-          { email: user.email }
+          config.JWT_ACCESS_EXPIRATION
         ),
         refreshToken: tokenGenerator(
           user._id,
@@ -88,7 +102,11 @@ export default class AuthController {
     }
   };
 
-  sendOtp = async (req, res, next) => {
+  sendOtp = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const { email } = req.body;
       const user = await this.userService.getUserByEmail(email);
@@ -102,7 +120,11 @@ export default class AuthController {
     }
   };
 
-  verify = async (req, res, next) => {
+  verify = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const { email, otp } = req.body;
 
@@ -120,8 +142,17 @@ export default class AuthController {
     }
   };
 
-  refreshToken = async (req, res, next) => {
+  refreshToken = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
+      if (!req.user) {
+        res.status(401);
+        return next(new Error('Unauthorized'));
+      }
+
       const newAccessToken = tokenGenerator(
         req.user._id,
         req.user.email,
@@ -135,11 +166,9 @@ export default class AuthController {
         config.JWT_REFRESH_EXPIRATION
       );
 
-      console.log({ newAccessToken, newRefreshToken });
-
       res.json({
         success: true,
-        message: 'tokens refreshed',
+        message: 'Tokens refreshed',
         accessToken: newAccessToken,
         refreshToken: newRefreshToken,
       });
@@ -149,7 +178,11 @@ export default class AuthController {
     }
   };
 
-  resetPassword = async (req, res, next) => {
+  resetPassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const { email, otp, password } = req.body;
 
@@ -169,11 +202,20 @@ export default class AuthController {
     }
   };
 
-  updateUser = async (req, res, next) => {
+  updateUser = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const user = req.user;
       const profileImage = req.file ? req.file.filename : null;
       const { name } = req.body;
+
+      if (!user) {
+        res.status(401);
+        return next(new Error('Unauthorized'));
+      }
 
       if (profileImage) {
         user.profileImage = profileImage;
@@ -193,8 +235,17 @@ export default class AuthController {
     }
   };
 
-  getUser = async (req, res, next) => {
+  getUser = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
+      if (!req.user) {
+        res.status(401);
+        return next(new Error('Unauthorized'));
+      }
+
       const user = await this.userService.getUserById(req.user._id);
       const { _id, email, name, profileImage } = user;
 

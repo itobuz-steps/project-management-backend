@@ -1,22 +1,34 @@
-import { Schema, model, Types } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import { Schema, model, Types, Document } from 'mongoose';
 
 const userSchema = new Schema(
   {
-    name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
-    verified: { type: Boolean, default: false },
-    profileImage: { type: String, default: null },
-    projects: {
-      type: [
-        {
-          type: Schema.Types.ObjectId,
-          ref: 'Project',
-        },
-      ],
-      default: [],
+    name: {
+      type: String,
+      required: true,
     },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
+    verified: {
+      type: Boolean,
+      default: false,
+    },
+    profileImage: {
+      type: String,
+      default: null,
+    },
+    projects: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: 'Project',
+      },
+    ],
     subscription: {
       type: Schema.Types.ObjectId,
       ref: 'Subscription',
@@ -38,6 +50,18 @@ const userSchema = new Schema(
   { timestamps: true }
 );
 
-export type UserDocument = InferSchemaType<typeof userSchema>;
+export interface UserDocument extends Document {
+  name: string;
+  email: string;
+  password: string;
+  verified: boolean;
+  profileImage: string | null;
+  projects: Types.ObjectId[];
+  subscription?: Types.ObjectId | null;
+  preferences: boolean;
+  role: string;
+  onlineStatus: 'offline' | 'online';
+}
+
 const User = model<UserDocument>('User', userSchema);
 export default User;
