@@ -1,5 +1,5 @@
 import Subscription from '../models/SubscriptionModel.js';
-import User from '../models/User.js';
+import User from '../models/User.ts';
 import Notification from '../models/Notification.js';
 import Project from '../models/Project.js';
 

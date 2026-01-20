@@ -1,6 +1,6 @@
 import Comments from '../models/Comments.js';
 import Project from '../models/Project.js';
-import Tasks from '../models/Tasks.js';
+import Tasks from '../models/Tasks.ts';
 
 export default class CommentsService {
   async getCommentsByTasksId(userId, taskId) {

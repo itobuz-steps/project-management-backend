@@ -1,7 +1,7 @@
 import Project from '../models/Project.js';
 import Sprint from '../models/Sprint.js';
-import Tasks from '../models/Tasks.js';
-import User from '../models/User.js';
+import Tasks from '../models/Tasks.ts';
+import User from '../models/User.ts';
 import { pushNotificationToUser } from '../services/pushNotificationService.js';
 import { sendEmailNotification } from './emailNotificationService.js';
 export default class TasksService {
@@ -45,7 +45,7 @@ export default class TasksService {
         $or: [
           { title: { $regex: searchInput, $options: 'i' } },
           { description: { $regex: searchInput, $options: 'i' } },
-          {key: {$regex : searchInput,$options:'i' }}
+          { key: { $regex: searchInput, $options: 'i' } }
         ],
       };
     } else {

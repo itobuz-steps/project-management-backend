@@ -1,4 +1,4 @@
-import User from '../models/User.js';
+import User from '../models/User.ts';
 import Notification from '../models/Notification.js';
 import webPushNotification from './webPushService.js';
 

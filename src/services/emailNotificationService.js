@@ -1,4 +1,4 @@
-import User from '../models/User.js';
+import User from '../models/User.ts';
 import mailSender from '../utils/mailSender.js';
 
 export async function sendEmailNotification(assigneeId, payload) {

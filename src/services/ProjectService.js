@@ -1,5 +1,5 @@
 import Project from '../models/Project.js';
-import User from '../models/User.js';
+import User from '../models/User.ts';
 class ProjectService {
   async getAllProjects(userId) {
     const projects = await Project.find({ 'members.user': userId });

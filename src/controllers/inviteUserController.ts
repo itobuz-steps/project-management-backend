@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import type { Request, Response, NextFunction } from 'express';
 import { sendInvitationMail } from '../services/sendVerificationMail.js';
 import Project from '../models/Project.js';
-import User from '../models/User.js';
+import User from '../models/User.ts';
 import { config } from '../config/config.ts';
 
 export const inviteUsers = async (

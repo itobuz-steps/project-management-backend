@@ -10,7 +10,7 @@ import {
 } from '../validators/tasksValidator.js';
 import validate from '../middlewares/validate.js';
 import checkExist from '../middlewares/checkExist.js';
-import Tasks from '../models/Tasks.js';
+import Tasks from '../models/Tasks.ts';
 
 const storage = multer.diskStorage({
   destination: 'uploads/attachments',

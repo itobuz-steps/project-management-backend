@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import UserService from './UserService.js';
 import ProjectService from './ProjectService.js';
 import { config } from '../config/config.ts';
-import User from '../models/User.js';
+import User from '../models/User.ts';
 
 let io = null;
 
