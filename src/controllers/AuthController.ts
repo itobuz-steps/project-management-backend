@@ -4,11 +4,11 @@ import { config } from '../config/config.ts';
 import { sendVerificationMail } from '../services/sendVerificationMail.js';
 import type { Request, Response, NextFunction } from 'express';
 import type { UserDocument } from '../models/User.ts';
+import { error } from 'console';
 
 interface AuthenticatedRequest extends Request {
   user?: UserDocument;
   file?: { filename: string };
-  email?: string;
 }
 
 export default class AuthController {
@@ -22,9 +22,10 @@ export default class AuthController {
     req: Request,
     res: Response,
     next: NextFunction
-  ): Promise<void> => {
+  ): Promise<Response | void> => {
     try {
       const { name, email, password } = req.body;
+
       const hashedPassword = await bcrypt.hash(password, 10);
 
       let user;
@@ -59,7 +60,7 @@ export default class AuthController {
     req: Request,
     res: Response,
     next: NextFunction
-  ): Promise<void> => {
+  ): Promise<Response | void> => {
     try {
       const { email, password } = req.body;
       const user = await this.userService.getUserByEmail(email);
@@ -106,7 +107,7 @@ export default class AuthController {
     req: Request,
     res: Response,
     next: NextFunction
-  ): Promise<void> => {
+  ): Promise<Response | void> => {
     try {
       const { email } = req.body;
       const user = await this.userService.getUserByEmail(email);

@@ -7,15 +7,13 @@ export default function validate(schema: AnySchema) {
       if (!req.body) {
         throw new Error('Request body missing');
       }
-
       // Validate and assign the validated body back to the request
       req.body = await schema.validate(req.body, { abortEarly: false });
 
       next();
     } catch (err) {
-      res.status(400).json({
-        error: err instanceof Error ? err.message : 'Validation error',
-      });
+      res.status(500);
+      next(err);
     }
   };
 }
