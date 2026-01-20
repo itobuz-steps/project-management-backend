@@ -1,9 +1,10 @@
-import mongoose from 'mongoose';
+import { Schema, model, Types } from 'mongoose';
+import type { InferSchemaType } from 'mongoose';
 
-const tasksSchema = new mongoose.Schema(
+const taskSchema = new Schema(
   {
     projectId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: 'Project',
       required: true,
     },
@@ -57,12 +58,12 @@ const tasksSchema = new mongoose.Schema(
       default: null,
     },
     reporter: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: 'User',
       required: true,
     },
     assignee: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: 'User',
       default: null,
     },
@@ -73,7 +74,7 @@ const tasksSchema = new mongoose.Schema(
     subTask: {
       type: [
         {
-          type: mongoose.Types.ObjectId,
+          type: Schema.Types.ObjectId,
           ref: 'Task',
         },
       ],
@@ -84,14 +85,13 @@ const tasksSchema = new mongoose.Schema(
       default: [],
     },
     parentTask: {
-      type: mongoose.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: 'Task',
       default: null,
     },
   },
   { timestamps: true }
 );
-
-const Tasks = mongoose.model('Tasks', tasksSchema);
-
-export default Tasks;
+export type TaskDocument = InferSchemaType<typeof taskSchema>;
+const Task = model < TaskDocument > ('Task', taskSchema);
+export default Task;
