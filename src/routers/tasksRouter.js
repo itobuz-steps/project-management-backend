@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'path';
 import multer from 'multer';
 
-import TaskController from '../controllers/TaskController.js';
+import TaskController from '../controllers/TaskController.ts';
 import TasksService from '../services/TasksServices.js';
 import {
   tasksCreateValidator,

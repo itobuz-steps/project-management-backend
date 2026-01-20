@@ -4,6 +4,7 @@ import { config } from '../config/config.ts';
 import { sendVerificationMail } from '../services/sendVerificationMail.js';
 import type { Request, Response, NextFunction } from 'express';
 import type { UserDocument } from '../models/User.ts';
+import UserService from '../services/UserService.js';
 import { error } from 'console';
 
 interface AuthenticatedRequest extends Request {
@@ -12,9 +13,9 @@ interface AuthenticatedRequest extends Request {
 }
 
 export default class AuthController {
-  private userService: any;
+  private userService: UserService;
 
-  constructor(userService: any) {
+  constructor(userService: UserService) {
     this.userService = userService;
   }
 
