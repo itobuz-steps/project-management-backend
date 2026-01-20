@@ -10,7 +10,7 @@ import {
 import CommentsService from '../services/CommentsService.js';
 import CommentsController from '../controllers/CommentsController.js';
 import validate from '../middlewares/validate.js';
-import Comments from '../models/Comments.js';
+import Comments from '../models/Comments.ts';
 
 const storage = multer.diskStorage({
   destination: 'uploads/commentsAttachment',

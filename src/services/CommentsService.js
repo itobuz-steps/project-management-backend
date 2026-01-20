@@ -1,4 +1,4 @@
-import Comments from '../models/Comments.js';
+import Comments from '../models/Comments.ts';
 import Project from '../models/Project.ts';
 import Tasks from '../models/Tasks.ts';
 
