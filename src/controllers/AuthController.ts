@@ -7,11 +7,6 @@ import type { UserDocument } from '../models/User.ts';
 import UserService from '../services/UserService.js';
 import { error } from 'console';
 
-interface AuthenticatedRequest extends Request {
-  user?: UserDocument;
-  file?: { filename: string };
-}
-
 export default class AuthController {
   private userService: UserService;
 
@@ -145,7 +140,7 @@ export default class AuthController {
   };
 
   refreshToken = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -205,7 +200,7 @@ export default class AuthController {
   };
 
   updateUser = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -238,7 +233,7 @@ export default class AuthController {
   };
 
   getUser = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

@@ -15,7 +15,7 @@ import Tasks from '../models/Tasks.ts';
 const storage = multer.diskStorage({
   destination: 'uploads/attachments',
   filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.random(Math.random() * 1e9);
+    const uniqueSuffix = Date.now() + '-' + Math.random().toString(36).substring(2, 15);
     const ext = path.extname(file.originalname);
     const basename = path.basename(file.originalname, ext);
 

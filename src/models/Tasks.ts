@@ -1,7 +1,29 @@
-import { Schema, model, Types } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import { Schema, model, Document } from 'mongoose';
 
-const taskSchema = new Schema(
+interface ITask extends Document {
+  projectId: Schema.Types.ObjectId;
+  title: string;
+  description: string | null;
+  type: 'bug' | 'task' | 'story';
+  key: string;
+  status: string;
+  priority: 'low' | 'medium' | 'high' | 'critical';
+  tags: string[];
+  blocks: string[];
+  blockedBy: string[];
+  relatesTo: string[];
+  dueDate: Date | null;
+  reporter: Schema.Types.ObjectId;
+  assignee: Schema.Types.ObjectId | null;
+  storyPoint: number;
+  subTask: Schema.Types.ObjectId[];
+  attachments: string[];
+  parentTask: Schema.Types.ObjectId | null;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const taskSchema = new Schema<ITask>(
   {
     projectId: {
       type: Schema.Types.ObjectId,
@@ -92,6 +114,7 @@ const taskSchema = new Schema(
   },
   { timestamps: true }
 );
-export type TaskDocument = InferSchemaType<typeof taskSchema>;
-const Task = model < TaskDocument > ('Task', taskSchema);
+
+const Task = model<ITask>('Task', taskSchema);
+
 export default Task;

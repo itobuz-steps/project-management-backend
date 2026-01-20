@@ -1,7 +1,15 @@
-import { Schema, model } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import { Schema, model, Document } from 'mongoose';
 
-const commentsSchema = new Schema(
+interface IComments extends Document {
+  taskId: Schema.Types.ObjectId;
+  message: string;
+  author: Schema.Types.ObjectId;
+  attachment: string | null;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const commentsSchema = new Schema<IComments>(
   {
     taskId: {
       type: Schema.Types.ObjectId,
@@ -21,13 +29,11 @@ const commentsSchema = new Schema(
     },
     attachment: {
       type: String,
-      default: null
+      default: null,
     },
   },
   { timestamps: true }
 );
 
-export type CommentsDocument = InferSchemaType<typeof commentsSchema>;
-const Comments = model < CommentsDocument > ('Comments', commentsSchema);
-
+const Comments = model<IComments>('Comments', commentsSchema);
 export default Comments;

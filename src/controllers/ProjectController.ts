@@ -2,10 +2,6 @@ import type { Request, Response, NextFunction } from 'express';
 import ProjectService from '../services/ProjectService.js';
 import type { UserDocument } from '../models/User.ts';
 
-interface AuthenticatedRequest extends Request {
-  user: UserDocument;
-}
-
 export default class ProjectController {
   private projectService: ProjectService;
 
@@ -14,7 +10,7 @@ export default class ProjectController {
   }
 
   getAllProjects = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -28,7 +24,7 @@ export default class ProjectController {
   };
 
   getProjectById = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -55,7 +51,7 @@ export default class ProjectController {
   };
 
   updateProject = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -78,7 +74,7 @@ export default class ProjectController {
   };
 
   deleteProject = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -104,7 +100,7 @@ export default class ProjectController {
   };
 
   createProject = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -126,7 +122,7 @@ export default class ProjectController {
   };
 
   getUserByProjectId = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<Response | void> => {
@@ -154,7 +150,7 @@ export default class ProjectController {
   };
 
   getProjectsByUserId = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

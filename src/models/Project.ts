@@ -1,7 +1,23 @@
-import { Schema, model, Types } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import { Schema, model, Document } from 'mongoose';
 
-const projectSchema = new Schema(
+interface IProject extends Document {
+  name: string;
+  projectType: 'kanban' | 'scrum';
+  columns: string[];
+  members: {
+    user: Schema.Types.ObjectId;
+    role: 'member' | 'admin';
+  }[];
+  memberLead: Schema.Types.ObjectId;
+  prefix?: string;
+  lastKey: number;
+  sprintCount: number;
+  currentSprint: Schema.Types.ObjectId | null;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const projectSchema = new Schema<IProject>(
   {
     name: {
       type: String,
@@ -57,7 +73,6 @@ const projectSchema = new Schema(
   { timestamps: true }
 );
 
-export type ProjectDocument = InferSchemaType<typeof projectSchema>;
-const Project = model < ProjectDocument > ('Project', projectSchema);
+const Project = model<IProject>('Project', projectSchema);
 
 export default Project;

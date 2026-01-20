@@ -2,11 +2,6 @@ import type { Request, Response, NextFunction } from 'express';
 import type { UserDocument } from '../models/User.ts';
 import CommentsService from '../services/CommentsService.js';
 
-interface AuthenticatedRequest extends Request {
-  user: UserDocument;
-  file?: { filename: string };
-}
-
 export default class CommentsController {
   private commentsService: CommentsService;
 
@@ -15,7 +10,7 @@ export default class CommentsController {
   }
 
   getCommentsByTasksId = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -38,7 +33,7 @@ export default class CommentsController {
   };
 
   updateComments = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -64,7 +59,7 @@ export default class CommentsController {
   };
 
   deleteComments = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -87,7 +82,7 @@ export default class CommentsController {
   };
 
   createComments = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

@@ -4,12 +4,6 @@ import User from '../models/User.ts';
 import Notification from '../models/Notification.ts';
 import Project from '../models/Project.ts';
 
-interface AuthenticatedRequest extends Request {
-  user: {
-    _id: string;
-  };
-}
-
 export async function saveSubscription(
   req: Request,
   res: Response,
@@ -41,7 +35,7 @@ export async function saveSubscription(
 }
 
 export async function getAllNotificationsByProject(
-  req: AuthenticatedRequest,
+  req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> {
@@ -81,7 +75,7 @@ export async function getAllNotificationsByProject(
 }
 
 export async function deleteNotification(
-  req: AuthenticatedRequest,
+  req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> {

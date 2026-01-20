@@ -10,11 +10,13 @@ import {
   userSignupValidator,
 } from '../validators/userValidator.js';
 import isAuthenticated from '../middlewares/isAuthenticated.ts';
+import type { Request } from 'express';
 
 const storage = multer.diskStorage({
   destination: 'uploads/profile',
-  filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.random(Math.random() * 1e9);
+  filename: function (req: Request, file, cb) {
+    const uniqueSuffix =
+      Date.now() + '-' + Math.random().toString(36).substring(2, 15);
     const ext = path.extname(file.originalname);
     const basename = path.basename(file.originalname, ext);
 

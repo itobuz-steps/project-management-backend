@@ -1,12 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import SprintService from '../services/SprintService.js';
 
-interface AuthenticatedRequest extends Request {
-  user: {
-    _id: string;
-  };
-}
-
 export default class SprintController {
   private sprintService: SprintService;
 
@@ -15,7 +9,7 @@ export default class SprintController {
   }
 
   getAllSprints = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -37,7 +31,7 @@ export default class SprintController {
   };
 
   getSprintById = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -64,7 +58,7 @@ export default class SprintController {
   };
 
   updateSprint = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -87,7 +81,7 @@ export default class SprintController {
   };
 
   addTasksIntoSprint = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -110,7 +104,7 @@ export default class SprintController {
   };
 
   removeTaskFromSprint = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -133,7 +127,7 @@ export default class SprintController {
   };
 
   deleteSprint = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -159,7 +153,7 @@ export default class SprintController {
   };
 
   createSprint = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

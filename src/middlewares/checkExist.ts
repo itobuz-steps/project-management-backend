@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { Model, Document } from 'mongoose';
 
-export default function checkExist(model: Model<Document>) {
+export default function checkExist<T extends Document>(model: Model<T>) {
   return async (
     req: Request,
     res: Response,

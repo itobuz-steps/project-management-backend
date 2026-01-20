@@ -1,7 +1,17 @@
-import { Schema, model, Types } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import { Schema, model, Document } from 'mongoose';
 
-const sprintSchema = new Schema(
+interface ISprint extends Document {
+  key: string;
+  tasks: Schema.Types.ObjectId[];
+  dueDate?: Date;
+  isCompleted: boolean;
+  storyPoint: number;
+  projectId: Schema.Types.ObjectId;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const sprintSchema = new Schema<ISprint>(
   {
     key: {
       type: String,
@@ -35,7 +45,6 @@ const sprintSchema = new Schema(
   }
 );
 
-export type SprintDocument = InferSchemaType<typeof sprintSchema>;
-const Sprint = model < SprintDocument > ('Sprint', sprintSchema);
+const Sprint = model<ISprint>('Sprint', sprintSchema);
 
 export default Sprint;

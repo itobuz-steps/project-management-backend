@@ -2,11 +2,6 @@ import type { Request, Response, NextFunction } from 'express';
 import type { UserDocument } from '../models/User.ts';
 import TaskService from '../services/TasksServices.js';
 
-interface AuthenticatedRequest extends Request {
-  user: UserDocument;
-  files?: { filename: string }[];
-}
-
 export default class TaskController {
   private taskService: TaskService;
 
@@ -15,7 +10,7 @@ export default class TaskController {
   }
 
   getAllTasks = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -39,7 +34,7 @@ export default class TaskController {
   };
 
   getallUserTasks = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -52,7 +47,7 @@ export default class TaskController {
   };
 
   getTaskById = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -67,7 +62,7 @@ export default class TaskController {
   };
 
   getUserDetailsById = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -96,12 +91,14 @@ export default class TaskController {
   };
 
   createTask = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
     try {
-      req.body.attachments = req.files?.map((file) => file.filename) || [];
+      req.body.attachments = Array.isArray(req.files)
+        ? req.files.map((file) => file.filename)
+        : [];
       const task = { ...req.body, parentTask: req.body.parentTask || null };
 
       console.log(task);
@@ -119,7 +116,7 @@ export default class TaskController {
   };
 
   updateTask = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -143,7 +140,7 @@ export default class TaskController {
   };
 
   deleteTask = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
@@ -165,7 +162,7 @@ export default class TaskController {
   };
 
   getMultipleUsers = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<Response | void> => {
@@ -198,7 +195,7 @@ export default class TaskController {
   };
 
   taskOfProjectId = async (
-    req: AuthenticatedRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ): Promise<void> => {

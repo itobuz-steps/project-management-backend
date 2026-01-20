@@ -15,7 +15,7 @@ import Comments from '../models/Comments.ts';
 const storage = multer.diskStorage({
   destination: 'uploads/commentsAttachment',
   filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.random(Math.random() * 1e9);
+    const uniqueSuffix = Date.now() + '-' + Math.random().toString(36).substring(2, 15);
     const ext = path.extname(file.originalname);
     const basename = path.basename(file.originalname, ext);
 
