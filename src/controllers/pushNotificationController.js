@@ -1,4 +1,4 @@
-import Subscription from '../models/SubscriptionModel.js';
+import Subscription from '../models/SubscriptionModel.ts';
 import User from '../models/User.ts';
 import Notification from '../models/Notification.js';
 import Project from '../models/Project.js';
