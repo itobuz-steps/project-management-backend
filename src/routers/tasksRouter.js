@@ -8,7 +8,7 @@ import {
   tasksCreateValidator,
   tasksUpdateValidator,
 } from '../validators/tasksValidator.js';
-import validate from '../middlewares/validate.js';
+import validate from '../middlewares/validate.ts';
 import checkExist from '../middlewares/checkExist.js';
 import Tasks from '../models/Tasks.ts';
 

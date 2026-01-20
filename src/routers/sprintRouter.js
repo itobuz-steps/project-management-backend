@@ -5,7 +5,7 @@ import {
   sprintCreateValidator,
   sprintUpdateValidator,
 } from '../validators/sprintValidator.js';
-import validate from '../middlewares/validate.js';
+import validate from '../middlewares/validate.ts';
 import checkExist from '../middlewares/checkExist.js';
 import Sprint from '../models/Sprint.ts';
 

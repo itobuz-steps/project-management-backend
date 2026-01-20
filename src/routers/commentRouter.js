@@ -9,7 +9,7 @@ import {
 } from '../validators/commentsValidators.js';
 import CommentsService from '../services/CommentsService.js';
 import CommentsController from '../controllers/CommentsController.js';
-import validate from '../middlewares/validate.js';
+import validate from '../middlewares/validate.ts';
 import Comments from '../models/Comments.ts';
 
 const storage = multer.diskStorage({

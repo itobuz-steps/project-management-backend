@@ -6,7 +6,7 @@ import {
   projectCreateValidator,
   projectUpdateValidator,
 } from '../validators/projectValidator.js';
-import validate from '../middlewares/validate.js';
+import validate from '../middlewares/validate.ts';
 import checkExist from '../middlewares/checkExist.js';
 import Project from '../models/Project.ts';
 

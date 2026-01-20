@@ -4,7 +4,7 @@ import path from 'path';
 
 import AuthController from '../controllers/AuthController.js';
 import UserService from '../services/UserService.js';
-import validate from '../middlewares/validate.js';
+import validate from '../middlewares/validate.ts';
 import {
   userLoginValidator,
   userSignupValidator,
