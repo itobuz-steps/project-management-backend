@@ -1,5 +1,5 @@
 import express from 'express';
-import ProjectController from '../controllers/ProjectController.js';
+import ProjectController from '../controllers/ProjectController.ts';
 import ProjectService from '../services/ProjectService.js';
 
 import {

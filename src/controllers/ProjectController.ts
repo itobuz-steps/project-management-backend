@@ -1,9 +1,23 @@
+import type { Request, Response, NextFunction } from 'express';
+import ProjectService from '../services/ProjectService.js';
+import type { UserDocument } from '../models/User.ts';
+
+interface AuthenticatedRequest extends Request {
+  user: UserDocument;
+}
+
 export default class ProjectController {
-  constructor(projectService) {
+  private projectService: ProjectService;
+
+  constructor(projectService: ProjectService) {
     this.projectService = projectService;
   }
 
-  getAllProjects = async (req, res, next) => {
+  getAllProjects = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const projects = await this.projectService.getAllProjects(req.user._id);
 
@@ -13,7 +27,11 @@ export default class ProjectController {
     }
   };
 
-  getProjectById = async (req, res, next) => {
+  getProjectById = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const projectId = req.params.id;
       const project = await this.projectService.getProjectById(
@@ -36,7 +54,11 @@ export default class ProjectController {
     }
   };
 
-  updateProject = async (req, res, next) => {
+  updateProject = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const project = await this.projectService.updateProject(
         req.user._id,
@@ -55,7 +77,11 @@ export default class ProjectController {
     }
   };
 
-  deleteProject = async (req, res, next) => {
+  deleteProject = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const project = await this.projectService.deleteProject(
         req.user._id,
@@ -77,7 +103,11 @@ export default class ProjectController {
     }
   };
 
-  createProject = async (req, res, next) => {
+  createProject = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const project = await this.projectService.createProject(
         req.user._id,
@@ -95,7 +125,11 @@ export default class ProjectController {
     }
   };
 
-  getUserByProjectId = async (req, res, next) => {
+  getUserByProjectId = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<Response | void> => {
     try {
       const project = await this.projectService.getUserByProjectId(
         req.params.id
@@ -119,7 +153,11 @@ export default class ProjectController {
     }
   };
 
-  getProjectsByUserId = async (req, res, next) => {
+  getProjectsByUserId = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const userId = req.user._id;
       const projects = await this.projectService.getProjectsByUserId(userId);
