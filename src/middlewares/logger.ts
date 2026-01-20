@@ -1,4 +1,10 @@
-export default function loggerMiddleware(req, res, next) {
+import type { Request, Response, NextFunction } from 'express';
+
+export default function loggerMiddleware(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void {
   try {
     // if (!req.originalUrl.startsWith('/notification')) return;
     const { body, headers, params, query, originalUrl, baseUrl, host } = req;

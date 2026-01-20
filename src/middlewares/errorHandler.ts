@@ -1,14 +1,20 @@
 import { ValidationError } from 'yup';
-//eslint-disable-next-line
-export default function errorHandler(err, req, res, next) {
-  console.log(err);
+import type { Request, Response, NextFunction } from 'express';
+
+export default function errorHandler(
+  err: Error,
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void {
+  console.error(err);
 
   if (res.statusCode < 400) {
     res.status(500);
   }
 
   if (err instanceof ValidationError) {
-    console.log(err);
+    console.error(err);
     res.json({
       success: false,
       message: err.errors.join(', '),
