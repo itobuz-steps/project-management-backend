@@ -1,5 +1,5 @@
 import User from '../models/User.ts';
-import Otp from '../models/Otp.js';
+import Otp from '../models/Otp.ts';
 import otpGenerator from 'otp-generator';
 import { config } from '../config/config.ts';
 

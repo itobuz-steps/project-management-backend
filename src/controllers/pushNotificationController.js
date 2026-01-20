@@ -1,6 +1,6 @@
 import Subscription from '../models/SubscriptionModel.ts';
 import User from '../models/User.ts';
-import Notification from '../models/Notification.js';
+import Notification from '../models/Notification.ts';
 import Project from '../models/Project.ts';
 
 export async function saveSubscription(req, res, next) {

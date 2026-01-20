@@ -1,5 +1,5 @@
 import User from '../models/User.ts';
-import Notification from '../models/Notification.js';
+import Notification from '../models/Notification.ts';
 import webPushNotification from './webPushService.js';
 
 // export async function pushNotificationToProject(projectId, payload) {
