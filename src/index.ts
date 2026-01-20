@@ -9,7 +9,7 @@ import authRouter from './routers/authRouter.js';
 import taskRouter from './routers/tasksRouter.js';
 import projectRouter from './routers/projectRouter.js';
 import sprintRouter from './routers/sprintRouter.js';
-import isAuthenticated from './middlewares/isAuthenticated.js';
+import isAuthenticated from './middlewares/isAuthenticated.ts';
 import commentsRouter from './routers/commentRouter.js';
 import inviteRouter from './routers/inviteRouter.js';
 import { createServer } from 'node:http';

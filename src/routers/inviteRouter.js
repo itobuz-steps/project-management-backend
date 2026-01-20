@@ -3,7 +3,7 @@ import {
   inviteUsers,
   acceptUsersInvite,
 } from '../controllers/inviteUserController.js';
-import isAuthenticated from '../middlewares/isAuthenticated.js';
+import isAuthenticated from '../middlewares/isAuthenticated.ts';
 
 const inviteRouter = express.Router();
 

@@ -9,7 +9,7 @@ import {
   userLoginValidator,
   userSignupValidator,
 } from '../validators/userValidator.js';
-import isAuthenticated from '../middlewares/isAuthenticated.js';
+import isAuthenticated from '../middlewares/isAuthenticated.ts';
 
 const storage = multer.diskStorage({
   destination: 'uploads/profile',
