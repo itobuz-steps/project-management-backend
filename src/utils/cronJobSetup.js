@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import Tasks from '../models/Tasks.ts';
-import Project from '../models/Project.js';
+import Project from '../models/Project.ts';
 import { pushNotificationToUser } from '../services/pushNotificationService.js';
 import { sendEmailNotification } from '../services/emailNotificationService.js';
 

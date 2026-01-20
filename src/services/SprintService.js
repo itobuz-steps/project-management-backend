@@ -1,5 +1,5 @@
-import Sprint from '../models/Sprint.js';
-import Project from '../models/Project.js';
+import Sprint from '../models/Sprint.ts';
+import Project from '../models/Project.ts';
 
 class SprintService {
   async getAllSprint() {

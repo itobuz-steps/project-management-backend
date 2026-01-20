@@ -1,6 +1,7 @@
-import mongoose from 'mongoose';
+import { Schema, model, Types } from 'mongoose';
+import type { InferSchemaType } from 'mongoose';
 
-const projectSchema = new mongoose.Schema(
+const projectSchema = new Schema(
   {
     name: {
       type: String,
@@ -19,7 +20,7 @@ const projectSchema = new mongoose.Schema(
       type: [
         {
           user: {
-            type: mongoose.Types.ObjectId,
+            type: Schema.Types.ObjectId,
             ref: 'User',
           },
           role: { type: String, enum: ['member', 'admin'] },
@@ -28,7 +29,7 @@ const projectSchema = new mongoose.Schema(
       default: [],
     },
     memberLead: {
-      type: mongoose.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: 'User',
       required: true,
       trim: true,
@@ -47,15 +48,16 @@ const projectSchema = new mongoose.Schema(
       min: 0,
     },
     currentSprint: {
-      type: mongoose.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: 'Sprint',
       default: null,
       trim: true,
-    }
+    },
   },
   { timestamps: true }
 );
 
-const Project = mongoose.model('Project', projectSchema);
+export type ProjectDocument = InferSchemaType<typeof projectSchema>;
+const Project = model < ProjectDocument > ('Project', projectSchema);
 
 export default Project;

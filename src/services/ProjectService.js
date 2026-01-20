@@ -1,4 +1,4 @@
-import Project from '../models/Project.js';
+import Project from '../models/Project.ts';
 import User from '../models/User.ts';
 class ProjectService {
   async getAllProjects(userId) {

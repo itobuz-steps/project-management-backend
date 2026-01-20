@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import User from '../models/User.ts';
-import Project from '../models/Project.js';
+import Project from '../models/Project.ts';
 import Tasks from '../models/Tasks.ts';
 import connectDB from './db.js';
 

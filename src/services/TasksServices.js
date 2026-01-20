@@ -1,5 +1,5 @@
-import Project from '../models/Project.js';
-import Sprint from '../models/Sprint.js';
+import Project from '../models/Project.ts';
+import Sprint from '../models/Sprint.ts';
 import Tasks from '../models/Tasks.ts';
 import User from '../models/User.ts';
 import { pushNotificationToUser } from '../services/pushNotificationService.js';

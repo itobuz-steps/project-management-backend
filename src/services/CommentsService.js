@@ -1,5 +1,5 @@
 import Comments from '../models/Comments.js';
-import Project from '../models/Project.js';
+import Project from '../models/Project.ts';
 import Tasks from '../models/Tasks.ts';
 
 export default class CommentsService {
