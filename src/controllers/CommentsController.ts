@@ -1,28 +1,47 @@
+import type { Request, Response, NextFunction } from 'express';
+import type { UserDocument } from '../models/User.ts';
+import CommentsService from '../services/CommentsService.js';
+
+interface AuthenticatedRequest extends Request {
+  user: UserDocument;
+  file?: { filename: string };
+}
+
 export default class CommentsController {
-  constructor(commentsService) {
+  private commentsService: CommentsService;
+
+  constructor(commentsService: CommentsService) {
     this.commentsService = commentsService;
   }
 
-  getCommentsByTasksId = async (req, res, next) => {
+  getCommentsByTasksId = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       let result;
 
       if (req.query?.taskId) {
         result = await this.commentsService.getCommentsByTasksId(
           req.user._id,
-          req.query.taskId
+          req.query.taskId as string
         );
       } else {
         return next(new Error('Task Id is required'));
       }
-      res.json({ success: true, result: result });
+      res.json({ success: true, result });
     } catch (error) {
       res.status(404);
       next(error);
     }
   };
 
-  updateComments = async (req, res, next) => {
+  updateComments = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const commentUpdate = req.body;
@@ -35,7 +54,7 @@ export default class CommentsController {
 
       res.json({
         success: true,
-        result: result,
+        result,
         message: 'comment updated successfully',
       });
     } catch (error) {
@@ -44,7 +63,11 @@ export default class CommentsController {
     }
   };
 
-  deleteComments = async (req, res, next) => {
+  deleteComments = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const { id } = req.params;
       const result = await this.commentsService.deleteComments(
@@ -54,7 +77,7 @@ export default class CommentsController {
 
       res.json({
         success: true,
-        result: result,
+        result,
         message: 'Comments Successfully deleted',
       });
     } catch (error) {
@@ -63,7 +86,11 @@ export default class CommentsController {
     }
   };
 
-  createComments = async (req, res, next) => {
+  createComments = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       console.log(req.file?.filename);
       req.body.attachment = req.file ? req.file.filename : null;

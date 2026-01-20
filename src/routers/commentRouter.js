@@ -8,7 +8,7 @@ import {
   commentUpdateSchema,
 } from '../validators/commentsValidators.js';
 import CommentsService from '../services/CommentsService.js';
-import CommentsController from '../controllers/CommentsController.js';
+import CommentsController from '../controllers/CommentsController.ts';
 import validate from '../middlewares/validate.ts';
 import Comments from '../models/Comments.ts';
 
