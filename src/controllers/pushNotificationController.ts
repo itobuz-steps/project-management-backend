@@ -1,9 +1,20 @@
+import type { Request, Response, NextFunction } from 'express';
 import Subscription from '../models/SubscriptionModel.ts';
 import User from '../models/User.ts';
 import Notification from '../models/Notification.ts';
 import Project from '../models/Project.ts';
 
-export async function saveSubscription(req, res, next) {
+interface AuthenticatedRequest extends Request {
+  user: {
+    _id: string;
+  };
+}
+
+export async function saveSubscription(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
   try {
     const { email, subscription } = req.body;
 
@@ -29,11 +40,15 @@ export async function saveSubscription(req, res, next) {
   }
 }
 
-export async function getAllNotificationsByProject(req, res, next) {
+export async function getAllNotificationsByProject(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
   try {
     const { id: projectId } = req.params;
-    const page = +req.query.page;
-    const limit = +req.query.limit;
+    const page = parseInt(req.query.page as string, 10);
+    const limit = parseInt(req.query.limit as string, 10);
 
     const skip = page * limit;
 
@@ -65,10 +80,14 @@ export async function getAllNotificationsByProject(req, res, next) {
   }
 }
 
-export async function deleteNotification(req, res, next) {
+export async function deleteNotification(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
   try {
     const { notificationId } = req.params;
-    await Notification.deleteOne(notificationId);
+    await Notification.deleteOne({ _id: notificationId });
 
     res.status(200).json({ success: true, message: 'deleted successfully' });
   } catch (error) {

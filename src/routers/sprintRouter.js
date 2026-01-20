@@ -1,5 +1,5 @@
 import express from 'express';
-import SprintController from '../controllers/SprintController.js';
+import SprintController from '../controllers/SprintController.ts';
 import SprintService from '../services/SprintService.js';
 import {
   sprintCreateValidator,

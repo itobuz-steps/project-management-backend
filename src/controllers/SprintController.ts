@@ -1,17 +1,33 @@
+import type { Request, Response, NextFunction } from 'express';
+import SprintService from '../services/SprintService.js';
+
+interface AuthenticatedRequest extends Request {
+  user: {
+    _id: string;
+  };
+}
+
 export default class SprintController {
-  constructor(sprintService) {
+  private sprintService: SprintService;
+
+  constructor(sprintService: SprintService) {
     this.sprintService = sprintService;
   }
 
-  getAllSprints = async (req, res, next) => {
+  getAllSprints = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       let result;
       if (req.query?.projectId) {
         result = await this.sprintService.getSprintByProjectId(
-          req.user._id, req.query.projectId
+          req.user._id,
+          req.query.projectId as string
         );
       } else {
-        result = await this.sprintService.getAllSprints();
+        result = await this.sprintService.getAllSprint();
       }
 
       res.json({ success: true, result });
@@ -20,7 +36,11 @@ export default class SprintController {
     }
   };
 
-  getSprintById = async (req, res, next) => {
+  getSprintById = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const sprintId = req.params.id;
       const sprint = await this.sprintService.getSprintById(
@@ -30,20 +50,24 @@ export default class SprintController {
 
       if (!sprint) {
         res.status(404);
-        return next(new Error('sprint by given id not found'));
+        return next(new Error('Sprint by given ID not found'));
       }
 
       res.json({
         success: true,
         result: sprint,
       });
-    } catch {
+    } catch (error) {
       res.status(404);
-      next(new Error('sprint by given id not found'));
+      next(new Error('Sprint by given ID not found'));
     }
   };
 
-  updateSprint = async (req, res, next) => {
+  updateSprint = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const sprint = await this.sprintService.updateSprint(
         req.user._id,
@@ -54,7 +78,7 @@ export default class SprintController {
       res.json({
         success: true,
         result: sprint,
-        message: 'sprint updated successfully',
+        message: 'Sprint updated successfully',
       });
     } catch (error) {
       res.status(400);
@@ -62,7 +86,11 @@ export default class SprintController {
     }
   };
 
-  addTasksIntoSprint = async (req, res, next) => {
+  addTasksIntoSprint = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const sprint = await this.sprintService.addTasksIntoSprint(
         req.user._id,
@@ -73,7 +101,7 @@ export default class SprintController {
       res.json({
         success: true,
         result: sprint,
-        message: 'tasks added into sprint successfully',
+        message: 'Tasks added into sprint successfully',
       });
     } catch (error) {
       res.status(400);
@@ -81,7 +109,11 @@ export default class SprintController {
     }
   };
 
-  removeTaskFromSprint = async (req, res, next) => {
+  removeTaskFromSprint = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const sprint = await this.sprintService.removeTaskFromSprint(
         req.user._id,
@@ -92,7 +124,7 @@ export default class SprintController {
       res.json({
         success: true,
         result: sprint,
-        message: 'sprint tasks updated successfully',
+        message: 'Sprint tasks updated successfully',
       });
     } catch (error) {
       res.status(400);
@@ -100,7 +132,11 @@ export default class SprintController {
     }
   };
 
-  deleteSprint = async (req, res, next) => {
+  deleteSprint = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const sprint = await this.sprintService.deleteSprint(
         req.user._id,
@@ -108,21 +144,25 @@ export default class SprintController {
       );
       if (!sprint) {
         res.status(404);
-        return next(new Error('sprint by given id not found'));
+        return next(new Error('Sprint by given ID not found'));
       }
 
       res.json({
         success: true,
         result: sprint,
-        message: 'sprint successfully deleted',
+        message: 'Sprint successfully deleted',
       });
-    } catch {
+    } catch (error) {
       res.status(404);
-      next(new Error('sprint by given id not found'));
+      next(new Error('Sprint by given ID not found'));
     }
   };
 
-  createSprint = async (req, res, next) => {
+  createSprint = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const sprint = await this.sprintService.createSprint(
         req.user._id,
@@ -132,12 +172,11 @@ export default class SprintController {
       res.json({
         success: true,
         result: sprint,
-        message: 'sprint created successfully',
+        message: 'Sprint created successfully',
       });
     } catch (error) {
       res.status(400);
       next(error);
     }
   };
-
 }
