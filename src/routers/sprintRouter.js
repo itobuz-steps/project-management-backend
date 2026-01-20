@@ -6,7 +6,7 @@ import {
   sprintUpdateValidator,
 } from '../validators/sprintValidator.js';
 import validate from '../middlewares/validate.ts';
-import checkExist from '../middlewares/checkExist.js';
+import checkExist from '../middlewares/checkExist.ts';
 import Sprint from '../models/Sprint.ts';
 
 const sprintRouter = express.Router();

@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'path';
 import multer from 'multer';
-import checkExist from '../middlewares/checkExist.js';
+import checkExist from '../middlewares/checkExist.ts';
 
 import {
   commentsCreateSchema,

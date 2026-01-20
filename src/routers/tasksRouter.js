@@ -9,7 +9,7 @@ import {
   tasksUpdateValidator,
 } from '../validators/tasksValidator.js';
 import validate from '../middlewares/validate.ts';
-import checkExist from '../middlewares/checkExist.js';
+import checkExist from '../middlewares/checkExist.ts';
 import Tasks from '../models/Tasks.ts';
 
 const storage = multer.diskStorage({

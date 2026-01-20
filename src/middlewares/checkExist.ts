@@ -1,5 +1,12 @@
-export default function checkExist(model) {
-  return async (req, res, next) => {
+import type { Request, Response, NextFunction } from 'express';
+import type { Model, Document } from 'mongoose';
+
+export default function checkExist(model: Model<Document>) {
+  return async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
     try {
       const id = req.params.id;
 
@@ -12,12 +19,12 @@ export default function checkExist(model) {
 
       if (!result) {
         res.status(404);
-        throw new Error('ID not found' + ' ' + req.originalUrl);
+        throw new Error('ID not found: ' + req.originalUrl);
       }
 
       next();
     } catch (error) {
-      console.log(error);
+      console.error(error);
       res.status(404);
       next(new Error('ID not found'));
     }

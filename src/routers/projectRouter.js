@@ -7,7 +7,7 @@ import {
   projectUpdateValidator,
 } from '../validators/projectValidator.js';
 import validate from '../middlewares/validate.ts';
-import checkExist from '../middlewares/checkExist.js';
+import checkExist from '../middlewares/checkExist.ts';
 import Project from '../models/Project.ts';
 
 const projectRouter = express.Router();
