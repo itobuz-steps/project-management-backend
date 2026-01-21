@@ -1,11 +1,11 @@
 import express from 'express';
 import ProjectController from '../controllers/ProjectController.ts';
-import ProjectService from '../services/ProjectService.js';
+import ProjectService from '../services/ProjectService.ts';
 
 import {
   projectCreateValidator,
   projectUpdateValidator,
-} from '../validators/projectValidator.js';
+} from '../validators/projectValidator.ts';
 import validate from '../middlewares/validate.ts';
 import checkExist from '../middlewares/checkExist.ts';
 import Project from '../models/Project.ts';

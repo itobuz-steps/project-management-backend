@@ -1,8 +1,8 @@
 import cron from 'node-cron';
 import Tasks from '../models/Tasks.ts';
 import Project from '../models/Project.ts';
-import { pushNotificationToUser } from '../services/pushNotificationService.js';
-import { sendEmailNotification } from '../services/emailNotificationService.js';
+import { pushNotificationToUser } from '../services/pushNotificationService.ts';
+import { sendEmailNotification } from '../services/emailNotificationService.ts';
 
 export async function notificationSchedular() {
   console.log('Cron running');
@@ -17,11 +17,15 @@ export async function notificationSchedular() {
           _id: task.projectId,
         });
 
+        if (!projectForOverDueTask) {
+          continue;
+        }
+
         const payload = {
           title: `Overdue Reminder for Task ${task.key} of ${projectForOverDueTask.name}`,
           projectId: task.projectId,
           message: `The task "${task.title}" is overdue! Please take action.`,
-          taskId: task._id.toString(),
+          taskId: task._id as string,
         };
         const assigneeId = task.assignee;
         const reporterId = task.reporter;

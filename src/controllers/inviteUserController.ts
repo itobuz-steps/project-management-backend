@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
+import mongoose, { Types } from 'mongoose';
 import type { Request, Response, NextFunction } from 'express';
-import { sendInvitationMail } from '../services/sendVerificationMail.js';
+import { sendInvitationMail } from '../services/sendVerificationMail.ts';
 import Project from '../models/Project.ts';
 import User from '../models/User.ts';
 import { config } from '../config/config.ts';
@@ -123,7 +124,7 @@ export const acceptUsersInvite = async (
 
     if (!memberExists) {
       project.members.push({
-        user: user._id,
+        user: user._id as mongoose.Types.ObjectId,
         role: 'member',
       });
       await project.save();

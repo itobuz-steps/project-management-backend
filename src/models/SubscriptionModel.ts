@@ -1,7 +1,18 @@
 import { Schema, model, Types } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import type { Document } from 'mongoose';
 
-const subscriptionSchema = new Schema(
+export interface ISubscription extends Document {
+  projectId?: Types.ObjectId;
+  endpoint: string;
+  keys: {
+    p256dh: string;
+    auth: string;
+  };
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const subscriptionSchema = new Schema<ISubscription>(
   {
     projectId: {
       type: Schema.Types.ObjectId,
@@ -24,9 +35,7 @@ const subscriptionSchema = new Schema(
   },
   { timestamps: true }
 );
-export type SubscriptionDocument = InferSchemaType<typeof subscriptionSchema>;
-const Subscription = model<SubscriptionDocument>(
-  'Subscription',
-  subscriptionSchema
-);
+
+const Subscription = model<ISubscription>('Subscription', subscriptionSchema);
+
 export default Subscription;

@@ -1,6 +1,6 @@
 import { Schema, model, Document } from 'mongoose';
 
-interface ISprint extends Document {
+interface ISprint {
   key: string;
   tasks: Schema.Types.ObjectId[];
   dueDate?: Date;
@@ -11,7 +11,9 @@ interface ISprint extends Document {
   updatedAt?: Date;
 }
 
-const sprintSchema = new Schema<ISprint>(
+export type SprintDocument = ISprint & Document;
+
+const sprintSchema = new Schema<SprintDocument>(
   {
     key: {
       type: String,
@@ -45,6 +47,6 @@ const sprintSchema = new Schema<ISprint>(
   }
 );
 
-const Sprint = model<ISprint>('Sprint', sprintSchema);
+const Sprint = model<SprintDocument>('Sprint', sprintSchema);
 
 export default Sprint;

@@ -1,11 +1,11 @@
-import { Schema, model, Document } from 'mongoose';
+import mongoose, { Schema, model, Document } from 'mongoose';
 
-interface IProject extends Document {
+export interface IProject extends Document {
   name: string;
   projectType: 'kanban' | 'scrum';
   columns: string[];
   members: {
-    user: Schema.Types.ObjectId;
+    user: mongoose.Types.ObjectId;
     role: 'member' | 'admin';
   }[];
   memberLead: Schema.Types.ObjectId;

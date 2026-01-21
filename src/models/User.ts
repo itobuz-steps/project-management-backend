@@ -51,6 +51,7 @@ const userSchema = new Schema(
 );
 
 export interface UserDocument extends Document {
+  _id: Types.ObjectId;
   name: string;
   email: string;
   password: string;

@@ -3,11 +3,11 @@ import path from 'path';
 import multer from 'multer';
 
 import TaskController from '../controllers/TaskController.ts';
-import TasksService from '../services/TasksServices.js';
+import TasksService from '../services/TasksServices.ts';
 import {
   tasksCreateValidator,
   tasksUpdateValidator,
-} from '../validators/tasksValidator.js';
+} from '../validators/tasksValidator.ts';
 import validate from '../middlewares/validate.ts';
 import checkExist from '../middlewares/checkExist.ts';
 import Tasks from '../models/Tasks.ts';
@@ -15,7 +15,8 @@ import Tasks from '../models/Tasks.ts';
 const storage = multer.diskStorage({
   destination: 'uploads/attachments',
   filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.random().toString(36).substring(2, 15);
+    const uniqueSuffix =
+      Date.now() + '-' + Math.random().toString(36).substring(2, 15);
     const ext = path.extname(file.originalname);
     const basename = path.basename(file.originalname, ext);
 

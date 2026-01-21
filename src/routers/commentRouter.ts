@@ -6,8 +6,8 @@ import checkExist from '../middlewares/checkExist.ts';
 import {
   commentsCreateSchema,
   commentUpdateSchema,
-} from '../validators/commentsValidators.js';
-import CommentsService from '../services/CommentsService.js';
+} from '../validators/commentsValidators.ts';
+import CommentsService from '../services/CommentsService.ts';
 import CommentsController from '../controllers/CommentsController.ts';
 import validate from '../middlewares/validate.ts';
 import Comments from '../models/Comments.ts';
@@ -15,7 +15,8 @@ import Comments from '../models/Comments.ts';
 const storage = multer.diskStorage({
   destination: 'uploads/commentsAttachment',
   filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + '-' + Math.random().toString(36).substring(2, 15);
+    const uniqueSuffix =
+      Date.now() + '-' + Math.random().toString(36).substring(2, 15);
     const ext = path.extname(file.originalname);
     const basename = path.basename(file.originalname, ext);
 

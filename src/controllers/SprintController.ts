@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import SprintService from '../services/SprintService.js';
+import SprintService from '../services/SprintService.ts';
 
 export default class SprintController {
   private sprintService: SprintService;
@@ -37,6 +37,10 @@ export default class SprintController {
   ): Promise<void> => {
     try {
       const sprintId = req.params.id;
+      if (!sprintId || Array.isArray(sprintId)) {
+        res.status(400);
+        return next(new Error('Invalid Sprint ID'));
+      }
       const sprint = await this.sprintService.getSprintById(
         req.user._id,
         sprintId
@@ -63,9 +67,14 @@ export default class SprintController {
     next: NextFunction
   ): Promise<void> => {
     try {
+      const sprintId = req.params.id;
+      if (!sprintId || Array.isArray(sprintId)) {
+        res.status(400);
+        return next(new Error('Invalid Sprint ID'));
+      }
       const sprint = await this.sprintService.updateSprint(
         req.user._id,
-        req.params.id,
+        sprintId,
         req.body
       );
 
@@ -86,9 +95,14 @@ export default class SprintController {
     next: NextFunction
   ): Promise<void> => {
     try {
+      const sprintId = req.params.id;
+      if (!sprintId || Array.isArray(sprintId)) {
+        res.status(400);
+        return next(new Error('Invalid Sprint ID'));
+      }
       const sprint = await this.sprintService.addTasksIntoSprint(
         req.user._id,
-        req.params.id,
+        sprintId,
         req.body.tasks
       );
 
@@ -109,9 +123,14 @@ export default class SprintController {
     next: NextFunction
   ): Promise<void> => {
     try {
+      const sprintId = req.params.id;
+      if (!sprintId || Array.isArray(sprintId)) {
+        res.status(400);
+        return next(new Error('Invalid Sprint ID'));
+      }
       const sprint = await this.sprintService.removeTaskFromSprint(
         req.user._id,
-        req.params.id,
+        sprintId,
         req.body.task
       );
 
@@ -132,9 +151,14 @@ export default class SprintController {
     next: NextFunction
   ): Promise<void> => {
     try {
+      const sprintId = req.params.id;
+      if (!sprintId || Array.isArray(sprintId)) {
+        res.status(400);
+        return next(new Error('Invalid Sprint ID'));
+      }
       const sprint = await this.sprintService.deleteSprint(
         req.user._id,
-        req.params.id
+        sprintId
       );
       if (!sprint) {
         res.status(404);

@@ -1,7 +1,7 @@
-import { Schema, model, Document } from 'mongoose';
+import { Schema, model, Types, Document } from 'mongoose';
 
-interface ITask extends Document {
-  projectId: Schema.Types.ObjectId;
+export interface ITask {
+  projectId: Types.ObjectId;
   title: string;
   description: string | null;
   type: 'bug' | 'task' | 'story';
@@ -13,17 +13,19 @@ interface ITask extends Document {
   blockedBy: string[];
   relatesTo: string[];
   dueDate: Date | null;
-  reporter: Schema.Types.ObjectId;
-  assignee: Schema.Types.ObjectId | null;
+  reporter: Types.ObjectId;
+  assignee: Types.ObjectId | null;
   storyPoint: number;
-  subTask: Schema.Types.ObjectId[];
+  subTask: Types.ObjectId[];
   attachments: string[];
-  parentTask: Schema.Types.ObjectId | null;
+  parentTask: Types.ObjectId | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
-const taskSchema = new Schema<ITask>(
+export type TaskDocument = ITask & Document;
+
+const taskSchema = new Schema<TaskDocument>(
   {
     projectId: {
       type: Schema.Types.ObjectId,
@@ -93,15 +95,12 @@ const taskSchema = new Schema<ITask>(
       type: Number,
       default: 0,
     },
-    subTask: {
-      type: [
-        {
-          type: Schema.Types.ObjectId,
-          ref: 'Task',
-        },
-      ],
-      default: [],
-    },
+    subTask: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: 'Task',
+      },
+    ],
     attachments: {
       type: [String],
       default: [],
@@ -115,6 +114,5 @@ const taskSchema = new Schema<ITask>(
   { timestamps: true }
 );
 
-const Task = model<ITask>('Task', taskSchema);
-
+const Task = model<TaskDocument>('Task', taskSchema);
 export default Task;

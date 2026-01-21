@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { UserDocument } from '../models/User.ts';
-import CommentsService from '../services/CommentsService.js';
+import CommentsService from '../services/CommentsService.ts';
 
 export default class CommentsController {
   private commentsService: CommentsService;
@@ -39,6 +39,10 @@ export default class CommentsController {
   ): Promise<void> => {
     try {
       const { id } = req.params;
+      if (!id || Array.isArray(id)) {
+        res.status(400);
+        return next(new Error('Invalid Comment ID'));
+      }
       const commentUpdate = req.body;
 
       const result = await this.commentsService.updateComments(
@@ -65,6 +69,10 @@ export default class CommentsController {
   ): Promise<void> => {
     try {
       const { id } = req.params;
+      if (!id || Array.isArray(id)) {
+        res.status(400);
+        return next(new Error('Invalid Comment ID'));
+      }
       const result = await this.commentsService.deleteComments(
         req.user._id,
         id

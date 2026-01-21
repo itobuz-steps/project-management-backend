@@ -3,12 +3,12 @@ import multer from 'multer';
 import path from 'path';
 
 import AuthController from '../controllers/AuthController.ts';
-import UserService from '../services/UserService.js';
+import UserService from '../services/UserService.ts';
 import validate from '../middlewares/validate.ts';
 import {
   userLoginValidator,
   userSignupValidator,
-} from '../validators/userValidator.js';
+} from '../validators/userValidator.ts';
 import isAuthenticated from '../middlewares/isAuthenticated.ts';
 import type { Request } from 'express';
 

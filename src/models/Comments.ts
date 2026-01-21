@@ -1,6 +1,6 @@
 import { Schema, model, Document } from 'mongoose';
 
-interface IComments extends Document {
+export interface IComments extends Document {
   taskId: Schema.Types.ObjectId;
   message: string;
   author: Schema.Types.ObjectId;

@@ -1,10 +1,27 @@
-import { Schema, model } from 'mongoose';
-import type { InferSchemaType } from 'mongoose';
+import { Schema, model, Document, Types } from 'mongoose';
 
-const notificationSchema = new Schema(
+export interface INotification extends Document<Types.ObjectId> {
+  _id: Types.ObjectId;
+
+  userId: string;
+  taskId?: string;
+  projectId?: string;
+
+  title: string;
+  message?: string;
+  profileImage?: string | null;
+
+  unread: boolean;
+
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const notificationSchema = new Schema<INotification>(
   {
     userId: {
       type: String,
+      required: true,
     },
     taskId: {
       type: String,
@@ -21,7 +38,7 @@ const notificationSchema = new Schema(
     },
     profileImage: {
       type: String,
-      default: null
+      default: null,
     },
     unread: {
       type: Boolean,
@@ -31,7 +48,6 @@ const notificationSchema = new Schema(
   { timestamps: true }
 );
 
-export type NotificationDocument = InferSchemaType<typeof notificationSchema>;
-const Notification = model < NotificationDocument > ('Notification', notificationSchema);
+const Notification = model<INotification>('Notification', notificationSchema);
 
 export default Notification;

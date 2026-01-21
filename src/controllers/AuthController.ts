@@ -1,10 +1,10 @@
 import bcrypt from 'bcrypt';
-import tokenGenerator from '../utils/tokenGenerator.js';
+import tokenGenerator from '../utils/tokenGenerator.ts';
 import { config } from '../config/config.ts';
-import { sendVerificationMail } from '../services/sendVerificationMail.js';
+import { sendVerificationMail } from '../services/sendVerificationMail.ts';
 import type { Request, Response, NextFunction } from 'express';
 import type { UserDocument } from '../models/User.ts';
-import UserService from '../services/UserService.js';
+import UserService from '../services/UserService.ts';
 import { error } from 'console';
 
 export default class AuthController {
@@ -81,13 +81,13 @@ export default class AuthController {
         success: true,
         message: 'Login successful',
         accessToken: tokenGenerator(
-          user._id,
+          user._id.toString(), // Convert ObjectId to string
           user.email,
           config.JWT_ACCESS_KEY,
           config.JWT_ACCESS_EXPIRATION
         ),
         refreshToken: tokenGenerator(
-          user._id,
+          user._id.toString(), // Convert ObjectId to string
           user.email,
           config.JWT_REFRESH_KEY,
           config.JWT_REFRESH_EXPIRATION

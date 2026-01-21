@@ -16,7 +16,7 @@
       "./src/types",
       "./node_modules/@types"
     ],
-    "allowImportingTsExtensions": true,
+    "allowImportingTsExtensions": false,
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -25,7 +25,7 @@
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
-    "emitDeclarationOnly": true,
+    "emitDeclarationOnly": false,
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,

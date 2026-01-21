@@ -1,7 +1,7 @@
 import express from 'express';
 import type { Request, Response } from 'express';
 import cors from 'cors';
-import connectDB from './config/db.js';
+import connectDB from './config/db.ts';
 import { config } from './config/config.ts';
 import loggerMiddleware from './middlewares/logger.ts';
 import errorHandler from './middlewares/errorHandler.ts';
@@ -13,9 +13,9 @@ import isAuthenticated from './middlewares/isAuthenticated.ts';
 import commentsRouter from './routers/commentRouter.ts';
 import inviteRouter from './routers/inviteRouter.ts';
 import { createServer } from 'node:http';
-import { setupSocketIo } from './services/notificationService.js';
+import { setupSocketIo } from './services/notificationService.ts';
 import notificationRouter from './routers/notificationRouter.ts';
-import { notificationSchedular } from './utils/cronJobSetup.js';
+import { notificationSchedular } from './utils/cronJobSetup.ts';
 
 connectDB();
 

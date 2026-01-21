@@ -1,21 +1,22 @@
+import { Types } from 'mongoose';
 import Comments from '../models/Comments.ts';
+import type { IComments } from '../models/Comments.ts';
 import Project from '../models/Project.ts';
 import Tasks from '../models/Tasks.ts';
 
+type ObjectIdLike = string | Types.ObjectId;
+
 export default class CommentsService {
-  async getCommentsByTasksId(userId, taskId) {
-    const comments = await Comments.find({ taskId: taskId }).populate(
-      'author',
-      'name profileImage'
-    );
-
+  async getCommentsByTasksId(
+    userId: ObjectIdLike,
+    taskId: ObjectIdLike
+  ): Promise<IComments[]> {
     const task = await Tasks.findById(taskId);
-
     if (!task) {
       throw new Error('Task id not found');
     }
 
-    const project = await Project.find({
+    const project = await Project.findOne({
       _id: task.projectId,
       'members.user': userId,
     });
@@ -24,14 +25,21 @@ export default class CommentsService {
       throw new Error('Unauthorized');
     }
 
-    return comments;
+    return Comments.find({ taskId }).populate('author', 'name profileImage');
   }
 
-  async updateComments(userId, commentId, commentUpdate = {}) {
-    const comments = await Comments.findById(commentId).populate('taskId');
+  async updateComments(
+    userId: ObjectIdLike,
+    commentId: ObjectIdLike,
+    commentUpdate: Partial<IComments>
+  ): Promise<IComments | null> {
+    const comment = await Comments.findById(commentId).populate('taskId');
+    if (!comment) {
+      throw new Error('Comment not found');
+    }
 
-    const project = await Project.find({
-      _id: comments.taskId.projectId,
+    const project = await Project.findOne({
+      _id: comment.taskId,
       'members.user': userId,
     });
 
@@ -39,20 +47,20 @@ export default class CommentsService {
       throw new Error('Unauthorized');
     }
 
-    const updateComment = await Comments.findOneAndUpdate(
-      { _id: commentId },
-      commentUpdate,
-      { new: true }
-    );
-
-    return updateComment;
+    return Comments.findByIdAndUpdate(commentId, commentUpdate, { new: true });
   }
 
-  async deleteComments(userId, commentId) {
-    const comments = await Comments.findById(commentId).populate('taskId');
+  async deleteComments(
+    userId: ObjectIdLike,
+    commentId: ObjectIdLike
+  ): Promise<IComments | null> {
+    const comment = await Comments.findById(commentId).populate('taskId');
+    if (!comment) {
+      throw new Error('Comment not found');
+    }
 
-    const project = await Project.find({
-      _id: comments.taskId.projectId,
+    const project = await Project.findOne({
+      _id: comment.taskId,
       'members.user': userId,
     });
 
@@ -60,15 +68,23 @@ export default class CommentsService {
       throw new Error('Unauthorized');
     }
 
-    const deletedComment = await Comments.findByIdAndDelete(commentId);
-
-    return deletedComment;
+    return Comments.findByIdAndDelete(commentId);
   }
 
-  async createComments(userId, comments) {
-    const task = await Tasks.findById(comments.taskId);
+  async createComments(
+    userId: ObjectIdLike,
+    commentData: {
+      taskId: ObjectIdLike;
+      message: string;
+      attachment?: string | null;
+    }
+  ): Promise<IComments> {
+    const task = await Tasks.findById(commentData.taskId);
+    if (!task) {
+      throw new Error('Task not found');
+    }
 
-    const project = await Project.find({
+    const project = await Project.findOne({
       _id: task.projectId,
       'members.user': userId,
     });
@@ -77,10 +93,12 @@ export default class CommentsService {
       throw new Error('Unauthorized');
     }
 
-    const newComments = new Comments({ ...comments, author: userId });
+    const newComment = new Comments({
+      ...commentData,
+      author: userId,
+    });
 
-    await newComments.save();
-
-    return newComments;
+    await newComment.save();
+    return newComment;
   }
 }

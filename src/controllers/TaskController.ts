@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { UserDocument } from '../models/User.ts';
-import TaskService from '../services/TasksServices.js';
+import TaskService from '../services/TasksServices.ts';
 
 export default class TaskController {
   private taskService: TaskService;
@@ -53,6 +53,10 @@ export default class TaskController {
   ): Promise<void> => {
     try {
       const { id } = req.params;
+      if (!id || Array.isArray(id)) {
+        res.status(400);
+        return next(new Error('Invalid Task ID'));
+      }
       const result = await this.taskService.getTaskById(req.user._id, id);
       res.json({ success: true, result });
     } catch (error) {
@@ -68,12 +72,10 @@ export default class TaskController {
   ): Promise<void> => {
     try {
       const { id } = req.params;
-
-      if (!id) {
+      if (!id || Array.isArray(id)) {
         res.status(400);
-        return next(new Error('UserId is missing'));
+        return next(new Error('Invalid User ID'));
       }
-
       const user = await this.taskService.getUserById(id);
 
       res.json({
@@ -121,9 +123,14 @@ export default class TaskController {
     next: NextFunction
   ): Promise<void> => {
     try {
+      const { id } = req.params;
+      if (!id || Array.isArray(id)) {
+        res.status(400);
+        return next(new Error('Invalid Task ID'));
+      }
       const result = await this.taskService.updateTask(
         req.user._id,
-        req.params.id,
+        id,
         req.body
       );
 
@@ -146,7 +153,10 @@ export default class TaskController {
   ): Promise<void> => {
     try {
       const { id } = req.params;
-
+      if (!id || Array.isArray(id)) {
+        res.status(400);
+        return next(new Error('Invalid Task ID'));
+      }
       const result = await this.taskService.deleteTask(req.user._id, id);
 
       res.json({
@@ -200,10 +210,12 @@ export default class TaskController {
     next: NextFunction
   ): Promise<void> => {
     try {
-      const task = await this.taskService.taskOfProjectId(
-        req.user._id,
-        req.params.id
-      );
+      const { id } = req.params;
+      if (!id || Array.isArray(id)) {
+        res.status(400);
+        return next(new Error('Invalid Task ID'));
+      }
+      const task = await this.taskService.taskOfProjectId(req.user._id, id);
 
       res.json({
         success: true,

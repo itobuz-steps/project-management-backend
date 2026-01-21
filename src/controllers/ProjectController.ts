@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import ProjectService from '../services/ProjectService.js';
+import ProjectService from '../services/ProjectService.ts';
 import type { UserDocument } from '../models/User.ts';
 
 export default class ProjectController {
@@ -30,6 +30,10 @@ export default class ProjectController {
   ): Promise<void> => {
     try {
       const projectId = req.params.id;
+      if (!projectId || Array.isArray(projectId)) {
+        res.status(400);
+        return next(new Error('Invalid Project ID'));
+      }
       const project = await this.projectService.getProjectById(
         req.user._id,
         projectId
@@ -56,9 +60,14 @@ export default class ProjectController {
     next: NextFunction
   ): Promise<void> => {
     try {
+      const projectId = req.params.id;
+      if (!projectId || Array.isArray(projectId)) {
+        res.status(400);
+        return next(new Error('Invalid Project ID'));
+      }
       const project = await this.projectService.updateProject(
         req.user._id,
-        req.params.id,
+        projectId,
         req.body
       );
 
@@ -79,9 +88,14 @@ export default class ProjectController {
     next: NextFunction
   ): Promise<void> => {
     try {
+      const projectId = req.params.id;
+      if (!projectId || Array.isArray(projectId)) {
+        res.status(400);
+        return next(new Error('Invalid Project ID'));
+      }
       const project = await this.projectService.deleteProject(
         req.user._id,
-        req.params.id
+        projectId
       );
       if (!project) {
         res.status(404);
@@ -127,9 +141,12 @@ export default class ProjectController {
     next: NextFunction
   ): Promise<Response | void> => {
     try {
-      const project = await this.projectService.getUserByProjectId(
-        req.params.id
-      );
+      const projectId = req.params.id;
+      if (!projectId || Array.isArray(projectId)) {
+        res.status(400);
+        return next(new Error('Invalid Project ID'));
+      }
+      const project = await this.projectService.getUserByProjectId(projectId);
 
       if (!project) {
         return res.status(404).json({

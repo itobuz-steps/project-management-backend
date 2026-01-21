@@ -31,8 +31,8 @@ export interface AppConfig {
   MAIL_SENDER: string;
   APP_PASSWORD: string;
   OTP_EXPIRATION: number;
-  PUBLIC_KEY?: string;
-  PRIVATE_KEY?: string;
+  PUBLIC_KEY?: string | undefined;
+  PRIVATE_KEY?: string | undefined;
 }
 
 export const config = {

@@ -1,10 +1,10 @@
 import express from 'express';
 import SprintController from '../controllers/SprintController.ts';
-import SprintService from '../services/SprintService.js';
+import SprintService from '../services/SprintService.ts';
 import {
   sprintCreateValidator,
   sprintUpdateValidator,
-} from '../validators/sprintValidator.js';
+} from '../validators/sprintValidator.ts';
 import validate from '../middlewares/validate.ts';
 import checkExist from '../middlewares/checkExist.ts';
 import Sprint from '../models/Sprint.ts';
