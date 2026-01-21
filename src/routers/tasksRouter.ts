@@ -2,15 +2,15 @@ import express from 'express';
 import path from 'path';
 import multer from 'multer';
 
-import TaskController from '../controllers/TaskController.ts';
-import TasksService from '../services/TasksServices.ts';
+import TaskController from '../controllers/TaskController';
+import TasksService from '../services/TasksServices';
 import {
   tasksCreateValidator,
   tasksUpdateValidator,
-} from '../validators/tasksValidator.ts';
-import validate from '../middlewares/validate.ts';
-import checkExist from '../middlewares/checkExist.ts';
-import Tasks from '../models/Tasks.ts';
+} from '../validators/tasksValidator';
+import validate from '../middlewares/validate';
+import checkExist from '../middlewares/checkExist';
+import Tasks from '../models/Tasks';
 
 const storage = multer.diskStorage({
   destination: 'uploads/attachments',

@@ -1,6 +1,6 @@
 import { Types } from 'mongoose';
-import User from '../models/User.ts';
-import mailSender from '../utils/mailSender.ts';
+import User from '../models/User';
+import mailSender from '../utils/mailSender';
 
 type ObjectIdLike = string | Types.ObjectId;
 

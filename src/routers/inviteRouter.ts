@@ -3,8 +3,8 @@ import type { Router } from 'express';
 import {
   inviteUsers,
   acceptUsersInvite,
-} from '../controllers/inviteUserController.ts';
-import isAuthenticated from '../middlewares/isAuthenticated.ts';
+} from '../controllers/inviteUserController';
+import isAuthenticated from '../middlewares/isAuthenticated';
 
 const inviteRouter: Router = express.Router();
 

@@ -3,10 +3,10 @@ import jwt from 'jsonwebtoken';
 import type { JwtPayload } from 'jsonwebtoken';
 import { Server as HttpServer } from 'http';
 
-import UserService from './UserService.ts';
-import ProjectService from './ProjectService.ts';
-import { config } from '../config/config.ts';
-import User from '../models/User.ts';
+import UserService from './UserService';
+import ProjectService from './ProjectService';
+import { config } from '../config/config';
+import User from '../models/User';
 import { Types } from 'mongoose';
 
 type ObjectIdLike = string | Types.ObjectId;

@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { UserDocument } from '../models/User.ts';
-import CommentsService from '../services/CommentsService.ts';
+import type { UserDocument } from '../models/User';
+import CommentsService from '../services/CommentsService';
 
 export default class CommentsController {
   private commentsService: CommentsService;

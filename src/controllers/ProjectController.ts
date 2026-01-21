@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
-import ProjectService from '../services/ProjectService.ts';
-import type { UserDocument } from '../models/User.ts';
+import ProjectService from '../services/ProjectService';
+import type { UserDocument } from '../models/User';
 
 export default class ProjectController {
   private projectService: ProjectService;

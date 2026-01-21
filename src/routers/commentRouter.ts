@@ -1,16 +1,16 @@
 import express from 'express';
 import path from 'path';
 import multer from 'multer';
-import checkExist from '../middlewares/checkExist.ts';
+import checkExist from '../middlewares/checkExist';
 
 import {
   commentsCreateSchema,
   commentUpdateSchema,
-} from '../validators/commentsValidators.ts';
-import CommentsService from '../services/CommentsService.ts';
-import CommentsController from '../controllers/CommentsController.ts';
-import validate from '../middlewares/validate.ts';
-import Comments from '../models/Comments.ts';
+} from '../validators/commentsValidators';
+import CommentsService from '../services/CommentsService';
+import CommentsController from '../controllers/CommentsController';
+import validate from '../middlewares/validate';
+import Comments from '../models/Comments';
 
 const storage = multer.diskStorage({
   destination: 'uploads/commentsAttachment',

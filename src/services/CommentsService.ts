@@ -1,8 +1,8 @@
 import { Types } from 'mongoose';
-import Comments from '../models/Comments.ts';
-import type { IComments } from '../models/Comments.ts';
-import Project from '../models/Project.ts';
-import Tasks from '../models/Tasks.ts';
+import Comments from '../models/Comments';
+import type { IComments } from '../models/Comments';
+import Project from '../models/Project';
+import Tasks from '../models/Tasks';
 
 type ObjectIdLike = string | Types.ObjectId;
 

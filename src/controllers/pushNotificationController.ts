@@ -1,8 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
-import Subscription from '../models/SubscriptionModel.ts';
-import User from '../models/User.ts';
-import Notification from '../models/Notification.ts';
-import Project from '../models/Project.ts';
+import Subscription from '../models/SubscriptionModel';
+import User from '../models/User';
+import Notification from '../models/Notification';
+import Project from '../models/Project';
 
 export async function saveSubscription(
   req: Request,

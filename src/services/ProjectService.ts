@@ -1,8 +1,8 @@
 import { Types } from 'mongoose';
-import Project from '../models/Project.ts';
-import type { IProject } from '../models/Project.ts';
-import User from '../models/User.ts';
-import type { UserDocument } from '../models/User.ts';
+import Project from '../models/Project';
+import type { IProject } from '../models/Project';
+import User from '../models/User';
+import type { UserDocument } from '../models/User';
 
 type ObjectIdLike = string | Types.ObjectId;
 

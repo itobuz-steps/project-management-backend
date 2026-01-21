@@ -1,8 +1,8 @@
 import cron from 'node-cron';
-import Tasks from '../models/Tasks.ts';
-import Project from '../models/Project.ts';
-import { pushNotificationToUser } from '../services/pushNotificationService.ts';
-import { sendEmailNotification } from '../services/emailNotificationService.ts';
+import Tasks from '../models/Tasks';
+import Project from '../models/Project';
+import { pushNotificationToUser } from '../services/pushNotificationService';
+import { sendEmailNotification } from '../services/emailNotificationService';
 
 export async function notificationSchedular() {
   console.log('Cron running');

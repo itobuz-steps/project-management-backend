@@ -1,13 +1,13 @@
 import { Types } from 'mongoose';
-import Project from '../models/Project.ts';
-import Sprint from '../models/Sprint.ts';
-import Tasks from '../models/Tasks.ts';
-import type { ITask, TaskDocument } from '../models/Tasks.ts';
-import User from '../models/User.ts';
-import type { UserDocument } from '../models/User.ts';
-import type { PushNotificationPayload } from '../services/pushNotificationService.ts';
-import { pushNotificationToUser } from './pushNotificationService.ts';
-import { sendEmailNotification } from './emailNotificationService.ts';
+import Project from '../models/Project';
+import Sprint from '../models/Sprint';
+import Tasks from '../models/Tasks';
+import type { ITask, TaskDocument } from '../models/Tasks';
+import User from '../models/User';
+import type { UserDocument } from '../models/User';
+import type { PushNotificationPayload } from '../services/pushNotificationService';
+import { pushNotificationToUser } from './pushNotificationService';
+import { sendEmailNotification } from './emailNotificationService';
 
 type ObjectIdLike = string | Types.ObjectId;
 

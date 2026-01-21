@@ -1,10 +1,10 @@
 import jwt from 'jsonwebtoken';
 import mongoose, { Types } from 'mongoose';
 import type { Request, Response, NextFunction } from 'express';
-import { sendInvitationMail } from '../services/sendVerificationMail.ts';
-import Project from '../models/Project.ts';
-import User from '../models/User.ts';
-import { config } from '../config/config.ts';
+import { sendInvitationMail } from '../services/sendVerificationMail';
+import Project from '../models/Project';
+import User from '../models/User';
+import { config } from '../config/config';
 
 export const inviteUsers = async (
   req: Request,

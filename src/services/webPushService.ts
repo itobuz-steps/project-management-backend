@@ -1,6 +1,6 @@
 import webPush from 'web-push';
 import type { PushSubscription } from 'web-push';
-import { config } from '../config/config.ts';
+import { config } from '../config/config';
 
 webPush.setVapidDetails(
   'mailto:shaswata@itobuz.com',

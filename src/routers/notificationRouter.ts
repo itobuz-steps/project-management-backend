@@ -1,7 +1,7 @@
 import express from 'express';
 
-import { saveSubscription } from '../controllers/pushNotificationController.ts';
-import { getAllNotificationsByProject } from '../controllers/pushNotificationController.ts';
+import { saveSubscription } from '../controllers/pushNotificationController';
+import { getAllNotificationsByProject } from '../controllers/pushNotificationController';
 
 const notificationRouter = express.Router();
 

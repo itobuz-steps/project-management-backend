@@ -1,13 +1,13 @@
 import express from 'express';
-import SprintController from '../controllers/SprintController.ts';
-import SprintService from '../services/SprintService.ts';
+import SprintController from '../controllers/SprintController';
+import SprintService from '../services/SprintService';
 import {
   sprintCreateValidator,
   sprintUpdateValidator,
-} from '../validators/sprintValidator.ts';
-import validate from '../middlewares/validate.ts';
-import checkExist from '../middlewares/checkExist.ts';
-import Sprint from '../models/Sprint.ts';
+} from '../validators/sprintValidator';
+import validate from '../middlewares/validate';
+import checkExist from '../middlewares/checkExist';
+import Sprint from '../models/Sprint';
 
 const sprintRouter = express.Router();
 const sprintService = new SprintService();

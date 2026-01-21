@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
-import Sprint from '../models/Sprint.ts';
-import type { SprintDocument } from '../models/Sprint.ts';
-import Project from '../models/Project.ts';
+import Sprint from '../models/Sprint';
+import type { SprintDocument } from '../models/Sprint';
+import Project from '../models/Project';
 
 type ObjectIdLike = string | Types.ObjectId;
 

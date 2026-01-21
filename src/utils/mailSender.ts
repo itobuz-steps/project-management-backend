@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import type { SentMessageInfo, Transporter } from 'nodemailer';
-import { config } from '../config/config.ts';
+import { config } from '../config/config';
 
 export default async function mailSender(
   email: string,

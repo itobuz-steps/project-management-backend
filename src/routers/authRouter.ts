@@ -2,14 +2,14 @@ import express from 'express';
 import multer from 'multer';
 import path from 'path';
 
-import AuthController from '../controllers/AuthController.ts';
-import UserService from '../services/UserService.ts';
-import validate from '../middlewares/validate.ts';
+import AuthController from '../controllers/AuthController';
+import UserService from '../services/UserService';
+import validate from '../middlewares/validate';
 import {
   userLoginValidator,
   userSignupValidator,
-} from '../validators/userValidator.ts';
-import isAuthenticated from '../middlewares/isAuthenticated.ts';
+} from '../validators/userValidator';
+import isAuthenticated from '../middlewares/isAuthenticated';
 import type { Request } from 'express';
 
 const storage = multer.diskStorage({

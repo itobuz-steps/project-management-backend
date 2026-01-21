@@ -1,9 +1,9 @@
 import { Types } from 'mongoose';
-import User from '../models/User.ts';
-import type { UserDocument } from '../models/User.ts';
-import Otp from '../models/Otp.ts';
+import User from '../models/User';
+import type { UserDocument } from '../models/User';
+import Otp from '../models/Otp';
 import otpGenerator from 'otp-generator';
-import { config } from '../config/config.ts';
+import { config } from '../config/config';
 
 type ObjectIdLike = string | Types.ObjectId;
 

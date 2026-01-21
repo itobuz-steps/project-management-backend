@@ -1,14 +1,14 @@
 import express from 'express';
-import ProjectController from '../controllers/ProjectController.ts';
-import ProjectService from '../services/ProjectService.ts';
+import ProjectController from '../controllers/ProjectController';
+import ProjectService from '../services/ProjectService';
 
 import {
   projectCreateValidator,
   projectUpdateValidator,
-} from '../validators/projectValidator.ts';
-import validate from '../middlewares/validate.ts';
-import checkExist from '../middlewares/checkExist.ts';
-import Project from '../models/Project.ts';
+} from '../validators/projectValidator';
+import validate from '../middlewares/validate';
+import checkExist from '../middlewares/checkExist';
+import Project from '../models/Project';
 
 const projectRouter = express.Router();
 const projectService = new ProjectService();

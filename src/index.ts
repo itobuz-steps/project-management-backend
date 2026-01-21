@@ -1,21 +1,21 @@
 import express from 'express';
 import type { Request, Response } from 'express';
 import cors from 'cors';
-import connectDB from './config/db.ts';
-import { config } from './config/config.ts';
-import loggerMiddleware from './middlewares/logger.ts';
-import errorHandler from './middlewares/errorHandler.ts';
-import authRouter from './routers/authRouter.ts';
-import taskRouter from './routers/tasksRouter.ts';
-import projectRouter from './routers/projectRouter.ts';
-import sprintRouter from './routers/sprintRouter.ts';
-import isAuthenticated from './middlewares/isAuthenticated.ts';
-import commentsRouter from './routers/commentRouter.ts';
-import inviteRouter from './routers/inviteRouter.ts';
+import connectDB from './config/db';
+import { config } from './config/config';
+import loggerMiddleware from './middlewares/logger';
+import errorHandler from './middlewares/errorHandler';
+import authRouter from './routers/authRouter';
+import taskRouter from './routers/tasksRouter';
+import projectRouter from './routers/projectRouter';
+import sprintRouter from './routers/sprintRouter';
+import isAuthenticated from './middlewares/isAuthenticated';
+import commentsRouter from './routers/commentRouter';
+import inviteRouter from './routers/inviteRouter';
 import { createServer } from 'node:http';
-import { setupSocketIo } from './services/notificationService.ts';
-import notificationRouter from './routers/notificationRouter.ts';
-import { notificationSchedular } from './utils/cronJobSetup.ts';
+import { setupSocketIo } from './services/notificationService';
+import notificationRouter from './routers/notificationRouter';
+import { notificationSchedular } from './utils/cronJobSetup';
 
 connectDB();
 

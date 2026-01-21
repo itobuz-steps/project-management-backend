@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
-import type { UserDocument } from '../models/User.ts';
-import TaskService from '../services/TasksServices.ts';
+import type { UserDocument } from '../models/User';
+import TaskService from '../services/TasksServices';
 
 export default class TaskController {
   private taskService: TaskService;

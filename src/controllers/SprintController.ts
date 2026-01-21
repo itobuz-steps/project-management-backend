@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import SprintService from '../services/SprintService.ts';
+import SprintService from '../services/SprintService';
 
 export default class SprintController {
   private sprintService: SprintService;

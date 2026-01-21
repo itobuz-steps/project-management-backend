@@ -1,4 +1,4 @@
-import mailSender from '../utils/mailSender.ts';
+import mailSender from '../utils/mailSender';
 
 export async function sendVerificationMail(
   email: string,

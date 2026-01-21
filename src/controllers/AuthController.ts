@@ -1,10 +1,10 @@
 import bcrypt from 'bcrypt';
-import tokenGenerator from '../utils/tokenGenerator.ts';
-import { config } from '../config/config.ts';
-import { sendVerificationMail } from '../services/sendVerificationMail.ts';
+import tokenGenerator from '../utils/tokenGenerator';
+import { config } from '../config/config';
+import { sendVerificationMail } from '../services/sendVerificationMail';
 import type { Request, Response, NextFunction } from 'express';
-import type { UserDocument } from '../models/User.ts';
-import UserService from '../services/UserService.ts';
+import type { UserDocument } from '../models/User';
+import UserService from '../services/UserService';
 import { error } from 'console';
 
 export default class AuthController {

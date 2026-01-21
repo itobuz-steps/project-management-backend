@@ -1,10 +1,10 @@
 import { Types } from 'mongoose';
-import User from '../models/User.ts';
-import type { UserDocument } from '../models/User.ts';
-import Notification from '../models/Notification.ts';
-import type { INotification } from '../models/Notification.ts';
-import type { ISubscription } from '../models/SubscriptionModel.ts';
-import webPushNotification from './webPushService.ts';
+import User from '../models/User';
+import type { UserDocument } from '../models/User';
+import Notification from '../models/Notification';
+import type { INotification } from '../models/Notification';
+import type { ISubscription } from '../models/SubscriptionModel';
+import webPushNotification from './webPushService';
 
 type ObjectIdLike = string | Types.ObjectId;
 
